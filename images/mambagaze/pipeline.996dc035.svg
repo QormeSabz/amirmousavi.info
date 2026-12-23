@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="IBM Plex Sans, Arial, sans-serif" fill="#252b32">
+<title>MambaGaze: from gaze data with gaps to low or high cognitive load</title>
+<text x="14" y="30" font-size="21" font-weight="600">Gaze features</text>
+<text x="14" y="56" font-size="18">10 features at 50 Hz</text>
+<rect x="26" y="90" width="224" height="262" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<rect x="20" y="84" width="224" height="262" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<rect x="14" y="78" width="224" height="262" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<text x="28" y="108" font-size="18">pupil diameter</text>
+<rect x="73.1" y="116" width="11.8" height="84" fill="#e4e7eb"/>
+<rect x="141.7" y="116" width="35.3" height="84" fill="#e4e7eb"/>
+<path d="M28.0,139.0 30.0,133.2 31.9,129.7 33.9,129.1 35.8,131.0 37.8,134.2 39.8,137.4 41.7,139.4 43.7,140.0 45.6,139.7 47.6,139.8 49.6,141.1 51.5,143.7 53.5,147.1 55.4,149.9 57.4,150.8 59.4,149.4 61.3,146.0 63.3,141.8 65.2,138.4 67.2,137.0 69.2,137.8 71.1,140.2 73.1,143.1" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84.8,157.3 86.8,164.5 88.8,172.0 90.7,178.4 92.7,182.4 94.6,183.8 96.6,183.2 98.6,181.8 100.5,180.8 102.5,180.8 104.4,181.2 106.4,181.1 108.4,179.5 110.3,175.8 112.3,170.6 114.2,164.9 116.2,160.4 118.2,158.1 120.1,158.4 122.1,160.4 124.0,162.8 126.0,164.3 128.0,164.2 129.9,162.9 131.9,161.3 133.8,160.5 135.8,161.0 137.8,162.5 139.7,163.9 141.7,164.0" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177.0,149.1 178.9,152.2 180.9,153.4 182.8,153.6 184.8,154.0 186.8,155.5 188.7,158.0 190.7,160.6 192.6,162.2 194.6,161.9 196.6,159.7 198.5,156.3 200.5,153.4 202.4,152.2 204.4,153.6 206.4,157.2 208.3,161.9 210.3,166.4 212.2,169.6 214.2,171.5 216.2,172.6 218.1,174.1 220.1,176.8 222.0,180.8 224.0,185.3" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28.0,200.0 224.0,200.0" fill="none" stroke="#c3ccd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="228" font-size="18">gaze position</text>
+<rect x="73.1" y="237" width="11.8" height="71" fill="#e4e7eb"/>
+<rect x="141.7" y="237" width="35.3" height="71" fill="#e4e7eb"/>
+<path d="M28.0,278.9 30.0,278.2 31.9,277.7 33.9,277.6 35.8,277.9 37.8,278.5 39.8,279.2 41.7,279.9 43.7,280.2 45.6,280.1 47.6,279.7 49.6,266.8 51.5,253.8 53.5,253.3 55.4,253.2 57.4,253.4 59.4,254.0 61.3,254.7 63.3,255.4 65.2,261.4 67.2,267.0 69.2,266.5 71.1,265.9 73.1,265.1" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84.8,266.5 86.8,267.0 88.8,267.0 90.7,266.6 92.7,265.9 94.6,276.8 96.6,287.7 98.6,287.5 100.5,287.6 102.5,288.2 104.4,288.9 106.4,289.6 108.4,290.0 110.3,290.1 112.3,275.9 114.2,261.4 116.2,260.7 118.2,260.1 120.1,259.8 122.1,259.9 124.0,260.4 126.0,261.1 128.0,261.8 129.9,254.7 131.9,247.2 133.8,246.9 135.8,246.3 137.8,245.6 139.7,244.9 141.7,244.6" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177.0,247.0 178.9,246.5 180.9,245.7 182.8,245.1 184.8,244.6 186.8,244.6 188.7,263.1 190.7,282.0 192.6,282.7 194.6,283.3 196.6,283.5 198.5,283.4 200.5,282.8 202.4,282.1 204.4,281.4 206.4,269.1 208.3,257.1 210.3,257.5 212.2,258.1 214.2,258.8 216.2,259.5 218.1,259.7 220.1,259.6 222.0,259.1 224.0,258.4" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M28.0,308.0 224.0,308.0" fill="none" stroke="#c3ccd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="79.0" y="329" font-size="17" text-anchor="middle">blink</text>
+<text x="159.3" y="329" font-size="17" text-anchor="middle">tracking loss</text>
+<text x="14" y="386" font-size="18">10-second window, 500 steps</text>
+<text x="300" y="30" font-size="21" font-weight="600">Three streams per feature</text>
+<text x="300" y="56" font-size="18">10 × 3 = 30 input channels</text>
+<rect x="300" y="78" width="286" height="86" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<path d="M308,78h34v86h-34a8,8 0 0 1 -8,-8v-70a8,8 0 0 1 8,-8z" fill="#eaf1fb"/>
+<text x="321" y="129" font-size="22" font-weight="700" text-anchor="middle" fill="#2459a6">X</text>
+<text x="354" y="102" font-size="18">value, gaps filled</text>
+<rect x="404.1" y="112" width="13.1" height="42" fill="#e4e7eb"/>
+<rect x="480.4" y="112" width="39.2" height="42" fill="#e4e7eb"/>
+<path d="M354.0,124.9 356.2,122.2 358.4,120.5 360.5,120.2 362.7,121.1 364.9,122.6 367.1,124.2 369.3,125.1 371.4,125.4 373.6,125.3 375.8,125.3 378.0,125.9 380.2,127.2 382.3,128.8 384.5,130.1 386.7,130.5 388.9,129.9 391.1,128.2 393.2,126.2 395.4,124.6 397.6,123.9 399.8,124.3 402.0,125.5 404.1,126.8" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M417.2,133.6 419.4,137.0 421.6,140.6 423.8,143.7 425.9,145.6 428.1,146.2 430.3,146.0 432.5,145.3 434.7,144.8 436.8,144.8 439.0,145.0 441.2,145.0 443.4,144.2 445.6,142.5 447.7,139.9 449.9,137.2 452.1,135.1 454.3,134.0 456.5,134.1 458.6,135.1 460.8,136.2 463.0,136.9 465.2,136.9 467.4,136.3 469.5,135.5 471.7,135.1 473.9,135.4 476.1,136.1 478.3,136.8 480.4,136.8" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M519.7,129.7 521.9,131.2 524.0,131.7 526.2,131.8 528.4,132.0 530.6,132.8 532.8,133.9 534.9,135.2 537.1,136.0 539.3,135.8 541.5,134.7 543.7,133.1 545.8,131.7 548.0,131.2 550.2,131.8 552.4,133.6 554.6,135.8 556.7,138.0 558.9,139.5 561.1,140.4 563.3,140.9 565.5,141.6 567.6,142.9 569.8,144.8 572.0,146.9" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M404.1,126.8 417.2,126.8" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M480.4,136.8 519.7,136.8" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 5"/>
+<rect x="300" y="172" width="286" height="86" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<path d="M308,172h34v86h-34a8,8 0 0 1 -8,-8v-70a8,8 0 0 1 8,-8z" fill="#eaf1fb"/>
+<text x="321" y="223" font-size="22" font-weight="700" text-anchor="middle" fill="#2459a6">M</text>
+<text x="354" y="196" font-size="18">mask: 1 measured, 0 filled</text>
+<rect x="404.1" y="206" width="13.1" height="42" fill="#e4e7eb"/>
+<rect x="480.4" y="206" width="39.2" height="42" fill="#e4e7eb"/>
+<path d="M354.0,211.0 404.1,211.0 404.1,245.0 417.2,245.0 417.2,211.0 480.4,211.0 480.4,245.0 519.7,245.0 519.7,211.0 572.0,211.0" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="300" y="266" width="286" height="86" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<path d="M308,266h34v86h-34a8,8 0 0 1 -8,-8v-70a8,8 0 0 1 8,-8z" fill="#eaf1fb"/>
+<text x="321" y="317" font-size="22" font-weight="700" text-anchor="middle" fill="#2459a6">D</text>
+<text x="354" y="290" font-size="18">time since last sample</text>
+<rect x="404.1" y="300" width="13.1" height="42" fill="#e4e7eb"/>
+<rect x="480.4" y="300" width="39.2" height="42" fill="#e4e7eb"/>
+<path d="M354.0,339.0 404.1,339.0 405.2,337.4 406.3,335.9 407.4,334.5 408.5,333.2 409.6,331.8 410.7,330.6 411.8,329.4 412.9,328.2 413.9,327.1 415.0,326.0 416.1,325.0 417.2,323.9 417.2,339.0 480.4,339.0 483.7,334.5 487.0,330.6 490.2,327.1 493.5,323.9 496.8,321.1 500.1,318.4 503.3,316.0 506.6,313.7 509.9,311.6 513.1,309.6 516.4,307.8 519.7,306.0 519.7,339.0 572.0,339.0" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="386" font-size="18">together: the XMD input</text>
+<text x="646" y="30" font-size="21" font-weight="600">Mamba-2 encoder</text>
+<text x="646" y="56" font-size="18">reads both ways</text>
+<rect x="656" y="88" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<rect x="651" y="83" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<rect x="646" y="78" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<text x="729.0" y="103" font-size="18" font-weight="600" text-anchor="middle">Forward stack</text>
+<text x="729.0" y="124" font-size="18" text-anchor="middle">start to end</text>
+<path d="M676.0,140.0 775.0,140.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M782.0,140.0 771.0,145.5 771.0,134.5Z" fill="#2459a6"/>
+<rect x="656" y="276" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<rect x="651" y="271" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<rect x="646" y="266" width="166" height="76" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<text x="729.0" y="291" font-size="18" font-weight="600" text-anchor="middle">Backward stack</text>
+<text x="729.0" y="312" font-size="18" text-anchor="middle">end to start</text>
+<path d="M782.0,328.0 683.0,328.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M676.0,328.0 687.0,322.5 687.0,333.5Z" fill="#2459a6"/>
+<text x="868" y="30" font-size="21" font-weight="600">Pooling and classifier</text>
+<text x="868" y="56" font-size="18">one answer per window</text>
+<rect x="868" y="90" width="150" height="62" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<text x="943.0" y="117" font-size="18" text-anchor="middle">attention</text>
+<text x="943.0" y="138" font-size="18" text-anchor="middle">pooling</text>
+<rect x="868" y="278" width="150" height="62" rx="8" fill="#fff" stroke="#c3ccd6" stroke-width="1.5"/>
+<text x="943.0" y="305" font-size="18" text-anchor="middle">attention</text>
+<text x="943.0" y="326" font-size="18" text-anchor="middle">pooling</text>
+<rect x="868" y="184" width="150" height="62" rx="8" fill="#eaf1fb" stroke="#2459a6" stroke-width="1.5"/>
+<text x="943.0" y="211" font-size="18" font-weight="600" text-anchor="middle">Classifier</text>
+<text x="943.0" y="232" font-size="17" text-anchor="middle">one linear layer</text>
+<text x="1128.0" y="146" font-size="18" text-anchor="middle">cognitive load</text>
+<rect x="1070" y="160" width="116" height="42" rx="21" fill="#fff" stroke="#2459a6" stroke-width="1.5"/>
+<text x="1128.0" y="187" font-size="18" font-weight="600" text-anchor="middle">Low</text>
+<rect x="1070" y="228" width="116" height="42" rx="21" fill="#fff" stroke="#2459a6" stroke-width="1.5"/>
+<text x="1128.0" y="255" font-size="18" font-weight="600" text-anchor="middle">High</text>
+<path d="M256.0,215.0 285.0,215.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.0,215.0 281.0,220.5 281.0,209.5Z" fill="#59616b"/>
+<path d="M590.0,121.0 608.0,121.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590.0,215.0 608.0,215.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590.0,309.0 608.0,309.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M608.0,121.0 608.0,309.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M608.0,121.0 633.0,121.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.0,121.0 629.0,126.5 629.0,115.5Z" fill="#59616b"/>
+<path d="M828.0,121.0 855.0,121.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M862.0,121.0 851.0,126.5 851.0,115.5Z" fill="#59616b"/>
+<path d="M608.0,309.0 633.0,309.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.0,309.0 629.0,314.5 629.0,303.5Z" fill="#59616b"/>
+<path d="M828.0,309.0 855.0,309.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M862.0,309.0 851.0,314.5 851.0,303.5Z" fill="#59616b"/>
+<path d="M943.0,156.0 943.0,173.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M943.0,180.0 937.5,169.0 948.5,169.0Z" fill="#59616b"/>
+<path d="M943.0,274.0 943.0,257.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M943.0,250.0 948.5,261.0 937.5,261.0Z" fill="#59616b"/>
+<path d="M1022.0,215.0 1042.0,215.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1042.0,215.0 1042.0,181.0 1057.0,181.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1064.0,181.0 1053.0,186.5 1053.0,175.5Z" fill="#59616b"/>
+<path d="M1042.0,215.0 1042.0,249.0 1057.0,249.0" fill="none" stroke="#59616b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1064.0,249.0 1053.0,254.5 1053.0,243.5Z" fill="#59616b"/>
+</svg>

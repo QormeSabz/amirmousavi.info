@@ -1,0 +1,38 @@
+# Amir Mousavi
+> Amir Mousavi, PhD candidate at UT San Antonio, estimates cognitive load via ECG and eye gaze data and studies memory for smart glasses and AR app testing.
+
+## Publications
+- [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench): WM-Bench tests 54 rules for what egocentric visual assistants keep in working memory. A small memory holds more needed objects if it selects what enters.
+- [Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods](https://amirmousavi.info/publications/llm-benchmark-contamination): A review of 55 studies on LLM benchmark contamination: test questions leak into training data, and no detection method is reliable in every setting.
+- [CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment](https://amirmousavi.info/publications/cogadapt): CogAdapt adapts a hospital ECG model to estimate cognitive load from wearable ECG. On new people, macro-F1 is 0.626 in multitasking and 0.768 in driving.
+- [MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data](https://amirmousavi.info/publications/mambagaze): MambaGaze estimates cognitive load (mental workload) from eye gaze. Marking missing samples raises macro-F1 on new people in one dataset from 44.7% to 59.2%.
+- [Improving Microservices Identification for Migration to Cloud-Native Applications](https://amirmousavi.info/publications/microservices-identification): A method that finds microservices in a monolith from four kinds of dependency. On four open-source projects it outperforms existing methods on several metrics.
+- [TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos](https://amirmousavi.info/publications/tariplay): TARIPlay tests augmented reality apps with taps on stable surfaces in ARCore recordings. It reaches 55.80% branch coverage of AR-related code; random input, 41.98%.
+- [Optimizing Task Scheduling in Fog Computing with Deadline Awareness](https://amirmousavi.info/publications/fog-computing-task-scheduling): RIGEO is a deadline-aware task scheduler for fog computing. In simulations it uses less energy and finishes all tasks sooner than four other schedulers.
+- [Heterogeneity in entity matching: A survey and experimental analysis](https://amirmousavi.info/publications/heterogeneous-entity-matching): A survey of entity matching, which finds the same thing in different datasets. Changes in the test data harm the models more than changes in the training data.
+- [Data Mining and Cloud Computing for Customer Pattern Analysis and Value Maximization](https://amirmousavi.info/publications/customer-pattern-analysis): An approach that combines data mining, cloud computing and software engineering to find customer patterns and raise what each customer is worth over time.
+- [A Comparative Evaluation of Machine Learning Algorithms for IDS in IoT network](https://amirmousavi.info/publications/iot-intrusion-detection): Five machine learning methods compared for intrusion detection in IoT networks. XGBoost, built from many decision trees, has the highest accuracy and recall.
+- [SecVanet: provably secure authentication protocol for sending emergency events in VANET](https://amirmousavi.info/publications/secvanet): SecVanet is an authentication protocol for emergency messages between vehicles (VANET). Its security is proven, and it needs less computation than similar protocols.
+
+## Research guides
+- [Cognitive load from ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg): Heart rate usually rises and most HRV measures fall with cognitive load. Compare 21 public ECG and PPG datasets, six methods and tests on new people.
+- [How to estimate mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data): Pupil size rises with mental workload in most studies. Compare eye-tracking measures, 11 public datasets, handling of missing gaze data and tests on new people.
+- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 15 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory keeps more needed objects when it selects what enters.
+- [How to test augmented reality (AR) apps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 10 tools compared, ten steps for Android and 97 public recordings.
+
+## Pages
+- [Home](https://amirmousavi.info/)
+- [Research](https://amirmousavi.info/research)
+- [Publications](https://amirmousavi.info/publications)
+- [Teaching](https://amirmousavi.info/teaching)
+- [Service](https://amirmousavi.info/service)
+- [Education](https://amirmousavi.info/education)
+- [Awards](https://amirmousavi.info/awards)
+- [News](https://amirmousavi.info/news)
+- [Gallery](https://amirmousavi.info/gallery)
+
+## Profiles
+- [Google Scholar](https://scholar.google.com/citations?user=e_YfmUIAAAAJ&hl=en)
+- [LinkedIn](https://www.linkedin.com/in/amir-mousavi-b71700328/)
+- [GitHub](https://github.com/QormeSabz)
+- [ORCID](https://orcid.org/0009-0008-1281-9861)
