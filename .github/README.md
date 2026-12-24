@@ -1,17 +1,30 @@
 # amirmousavi.info
 
-The pages of [amirmousavi.info](https://amirmousavi.info), the website of Amir Mousavi, PhD candidate in computer science at the University of Texas at San Antonio.
+The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir Mousavi, Ph.D. Candidate in Computer Science at The University of Texas at San Antonio.
 
-## Guides
-- [Cognitive load from ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg)
-- [How to estimate mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
-- [How to test augmented reality (AR) apps](https://amirmousavi.info/research/augmented-reality-app-testing)
+## Research guides
+### Cognitive load
+- [Cognitive load assessment using ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg)
+- [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
+- [CLARE and CL-Drive datasets for cognitive load: files, tests and results](https://amirmousavi.info/research/clare-cl-drive-datasets)
+
+### AR and VR testing
+- [Augmented reality app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing)
+
+### Memory for visual assistants
 - [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory)
 
 ## Papers
-- [TARIPlay](https://amirmousavi.info/publications/tariplay): a test framework for AR applications based on interactive area detection in playback videos (ICSE 2026)
-- [CogAdapt](https://amirmousavi.info/publications/cogadapt): adapting clinical ECG foundation models for wearable cognitive load assessment (BHI 2026)
-- [MambaGaze](https://amirmousavi.info/publications/mambagaze): cognitive load assessment from eye-gaze tracking data with missing data modeling
-- [WM-Bench](https://amirmousavi.info/publications/wm-bench): a diagnostic benchmark for working memory in egocentric visual assistants
+- [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench). arXiv preprint, 2026.
+- [Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods](https://amirmousavi.info/publications/llm-benchmark-contamination). Fifth Workshop on Generation, Evaluation and Metrics (GEM 2026), co-located with ACL 2026, 2026.
+- [CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment](https://amirmousavi.info/publications/cogadapt). IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI 2026), 2026.
+- [MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data](https://amirmousavi.info/publications/mambagaze). arXiv preprint, 2026.
+- [Improving Microservices Identification for Migration to Cloud-Native Applications](https://amirmousavi.info/publications/microservices-identification). IEEE Transactions on Services Computing, 2026.
+- [TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos](https://amirmousavi.info/publications/tariplay). Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE '26), Research Track, 2026.
+- [Optimizing Task Scheduling in Fog Computing with Deadline Awareness](https://amirmousavi.info/publications/fog-computing-task-scheduling). IEEE 2nd International Conference on Secure IoT, Assured and Trusted Computing (SATC 2026), 2026.
+- [Heterogeneity in entity matching: A survey and experimental analysis](https://amirmousavi.info/publications/heterogeneous-entity-matching). Data & Knowledge Engineering, 2026.
+- [Data Mining and Cloud Computing for Customer Pattern Analysis and Value Maximization](https://amirmousavi.info/publications/customer-pattern-analysis). 10th International Conference on Artificial Intelligence and Robotics (QICAR 2024), 2024.
+- [A Comparative Evaluation of Machine Learning Algorithms for IDS in IoT network](https://amirmousavi.info/publications/iot-intrusion-detection). 14th International Conference on Information and Knowledge Technology (IKT 2023), 2023.
+- [SecVanet: provably secure authentication protocol for sending emergency events in VANET](https://amirmousavi.info/publications/secvanet). 14th International Conference on Information and Knowledge Technology (IKT 2023), 2023.
 
-[All publications](https://amirmousavi.info/publications) · [BibTeX](https://amirmousavi.info/publications.bib)
+[BibTeX of all papers](https://amirmousavi.info/publications.bib)

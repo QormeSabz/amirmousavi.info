@@ -1,6 +1,6 @@
 # Amir Mousavi
 
-Amir Mousavi is a Ph.D. candidate in Computer Science at The University of Texas at San Antonio and works in the San Antonio Virtual Environment Lab with Dr. John Quarles. Amir earned a B.Sc. in Computer Engineering at Ferdowsi University of Mashhad and did research on software architecture in its Software Quality Lab.
+Amir Mousavi (also spelled Amir Moosavi) is a Ph.D. candidate in Computer Science at The University of Texas at San Antonio and works in the San Antonio Virtual Environment Lab with Dr. John Quarles. Amir earned a B.Sc. in Computer Engineering at Ferdowsi University of Mashhad and did research on software architecture in its Software Quality Lab.
 
 In the Ph.D., Amir studies when smart glasses should help a person who is learning a hands-on task. One part estimates how hard the person is thinking, which researchers call cognitive load or mental workload. CogAdapt estimates cognitive load from ECG, the electrical signal of the heart, and MambaGaze estimates mental workload from eye gaze data. Another part asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering.
 
@@ -1782,278 +1782,242 @@ On new people in CLARE, accuracy is about the same. A Transformer reaches 65.9% 
 [R66]: Pavlov YG, Kasanov D, Zaitseva AI, Kotyusov AI. *Cognitive overload and rest dataset. Simultaneous EEG + PPG + ECG + eye-tracking*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds008302.v1.0.4
 [R67]: Booth L, Mehmood A, Zeinali M. *Benchmarking Multimodal Workload Classification: Effects of Modality, Validation Protocol, and Segmentation Contrast on an Open Graded-Arithmetic Dataset*. Bioengineering 13(7):820, 2026. https://doi.org/10.3390/bioengineering13070820
 
-## Working memory for egocentric visual assistants
-https://amirmousavi.info/research/egocentric-working-memory
+## CLARE and CL-Drive datasets for cognitive load: files, tests and results
+https://amirmousavi.info/research/clare-cl-drive-datasets
 
-An egocentric visual assistant sees through a camera that its user wears, for example on smart glasses. Its working memory is the small store of what it keeps at hand, such as the names of the last objects it saw. A small store can keep more of what the user needs when the assistant selects what enters. In one test of the benchmark WM-Bench, a model lists the objects in each video frame, and the memory has room for seven names. When the memory admits only the first name of each list, the share of the named objects that it still holds when the user needs them is 0.369. When it admits every name, the share is 0.210 [@S1].
+CLARE and CL-Drive are two public datasets for estimating cognitive load, the demand that a task puts on working memory. The CLARE dataset comes from 24 people who did several computer tasks at once [@S1], and its public label files hold the ratings of 20 [@S3]. The CL-Drive dataset has 21 people who drove a car simulator [@S2]. Both hold signals of the heart (ECG), the brain (EEG), the skin (EDA) and the eyes (gaze), and a rating of mental effort every 10 seconds. Both are free for non-commercial use, and you can download them without a request [@S3; @S4].
 
-### What is working memory in an AI assistant? {#definition Definition}
+### What did the two studies record? {#what What they are}
 
-Working memory is the small store of information that an AI assistant keeps at hand while it helps with a task. It may hold object names, captions or image features (numbers that describe an image). The space is fixed, so a new item can push an old one out.
+In both studies, people rated their mental effort every 10 seconds, and this rating is the measure of cognitive load (also called mental workload). Sensors recorded four signals at the same time [@S1; @S2]:
 
-Choosing what to keep is hard: the camera sees many objects, and only the user's later actions show which of them mattered. [WM-Bench](https://amirmousavi.info/publications/wm-bench), a working memory benchmark by Mousavi and co-authors, measures this choice. A vision-language model (VLM), which reads images and text, names the objects in a video, frame by frame, and a memory with seven slots keeps some of the names. An object counts as needed if it was used before and is used again in the next five actions that start within thirty seconds. The two shares above are for a memory that removes the least recently used name when it is full [@S1].
+- the electrocardiogram (ECG), the electrical signal of the heart
+- the electroencephalogram (EEG), the electrical signal of the brain
+- electrodermal activity (EDA), how well the skin conducts electricity
+- eye gaze: where the eyes look, how wide the pupils are and when the person blinks
 
-Table: Working memory is the small part of an assistant's memory that is always at hand. The times are a guide. The benchmark EgoStream, for example, uses shorter times: it links recall after up to 30 seconds with working memory and recall after more than 30 minutes with long-term memory [@S14].
-| Term | What it holds | How long | In an assistant |
-|:--|:--|:--|:--|
-| Perception output | what the model reports now | one frame | object names, captions, image features |
-| Working memory | a few items kept ready | seconds to minutes | a list or cache of fixed size |
-| Long-term memory | everything that was archived | hours to days | a database that is searched on demand |
-| Episodic memory | past events with their time and place [@S51] | hours to days | the part of long-term memory for "when" and "where" questions |
-| Semantic memory | facts about the world [@S71] | long term | "the scissors belong in the top drawer" |
-| Procedural memory | how to do things [@S71] | long term | the weights of the model and the program code of the assistant |
+Researchers use the signals to train models, programs that learn from examples to tell low from high load. Mousavi and co-authors built two such models: [CogAdapt](https://amirmousavi.info/publications/cogadapt) reads the ECG, and [MambaGaze](https://amirmousavi.info/publications/mambagaze) reads the gaze. Below, each name stands for the model and for its paper.
 
-The assistant's working memory is what the system holds. The wearer's working memory is what the person has in mind. ProMemAssist, a system for smart glasses, models the wearer's working memory to choose the right moment for help [@S43]. Other guides on this site explain how sensors help to estimate how hard a person is thinking: [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) and [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg). ECG stands for electrocardiogram, a recording of the heart's electrical signal.
+Facts:
+24 and 21 | people in CLARE and CL-Drive [@S1; @S2]
+36 and 27 min | task time per person [@S1; @S2]
+9 | difficulty levels in each dataset [@S1; @S2]
+10 s | between two ratings on a scale from 1 to 9 [@S1; @S2]
 
-### How does an assistant's working memory work? {#how How it works}
+### Should I use CLARE or CL-Drive? {#choose Comparison}
 
-> Five steps lead from the camera to the answer, and each step can lose the object that the user needs.
+Use CLARE for desk work with several tasks at once, and CL-Drive for driving. If both fit your question, look at two differences. First, the difficulty stays the same during a whole drive in CL-Drive. In CLARE, it changes every minute, so one recording shows how the signals follow the change [@S1; @S2]. Second, the heartbeat shows the load more clearly in CL-Drive: between low and high load, the mean time between heartbeats differs by 0.65 standard deviations there and by 0.21 in CLARE [@S5]. So start with CL-Drive for a study of heart signals.
 
-1. **Perceive.** The VLM looks at sampled video frames and reports what it sees.
-2. **Admit.** The assistant lets some of these reports into its working memory, following an admission rule.
-3. **Retain or evict.** When the memory is full, the assistant removes (evicts) an item, following a replacement rule.
-4. **Archive and retrieve.** Items that were removed or never admitted go to long-term memory, and the assistant can bring them back.
-5. **Use.** The reader, a model that is often a VLM as well, receives the current frame and the remembered items. It answers a question or predicts the next step.
-
-![Diagram with four boxes from left to right: perception, working memory with seven slots, long-term memory and reader. An independent scorer below reads all four. Three kitchen frames on a six-second timeline show a bag that is not reported at 2 seconds, held at 2.75 seconds and no longer held at 5.18 seconds.](wm-bench/pipeline)
-Caption: The five steps in the benchmark WM-Bench, which scores each of them. The working memory box shows steps 2 and 3. In the example, a seven-name first-in, first-out memory drops the oldest name when it is full: it holds the name "bag" at 2.75 seconds and no longer at 5.18 seconds. Frames: EPIC-KITCHENS-100.
-
-Two signals help with step 3: how recently and how often an item appeared. Anderson and Schooler found in the New York Times, parents' speech and email that both predict whether an item is needed again, and that human memory follows the same pattern [@S52].
-
-### What should a wearable assistant remember? {#remember What to remember}
-
-A wearable assistant should remember the names of objects, their places, and events with their time.
-
-Table: The user's question determines what the assistant has to keep.
-| Question of the user | What the assistant keeps | Studied in |
+Table: CLARE and CL-Drive share sensor types, sampling rates and rating scale. They differ in task, session length, place of the EDA sensor and number of people. In this table, Hz is the number of samples (single measurements) per second. Sources [@S1; @S2; @S3; @S4], unless a row names another.
+| Property | CLARE | CL-Drive |
 |:--|:--|:--|
-| What do I need next? | names of the objects in use | WM-Bench [@S1] |
-| Where did I leave it? | the last place of each object | EMQA [@S61], OSNOM [@S12], RePin [@S63] |
-| Where is it from here? | places relative to the user | UCS-Bench [@S18] |
-| What did I do, and when? | events with their time | Ego4D [@S2], EgoMemReason [@S17] |
+| Made at | Queen's University, Kingston, Canada | Same |
+| People | 24 in the study, 20 in the label files | 21 |
+| Task | Up to four computer tasks at once: monitoring, tracking, radio calls and fuel control (NASA's Multi-Attribute Task Battery, MATB-II) | Driving in a simulator, from a highway to a narrow alley |
+| Sessions per person | Four of nine minutes | Nine drives of three minutes |
+| Rest recording | Three minutes before the first session; for some people also two minutes before later sessions | Two minutes before each drive |
+| ECG | 512 Hz, Shimmer sensor, five electrodes on chest and abdomen | Same |
+| EEG | 256 Hz, Muse S headband, four channels | Same |
+| EDA | 128 Hz, two fingers | 128 Hz, left side of the abdomen |
+| Eye gaze | 50 Hz, Tobii Pro Glasses 2 | Same |
+| Rating | 1 to 9, spoken every 10 seconds | Same |
+| People in CogAdapt (ECG) [@S5] | 20 | 21 |
+| People in MambaGaze (gaze) [@S6] | 20 | 15 |
+| Share of 5-second pieces with high load (ratings 5 to 9) in CogAdapt [@S5] | 66.7% | 58.5% |
+| License | CC BY-NC 4.0 (non-commercial) | Same |
 
-For the next step of a task, the objects in use served better than a list of everything one could touch. On forty-nine of the 101 recordings of WM-Bench, the VLM was asked only for the objects being handled or used. It reported 2.13 names per second, against 8.77 when it was asked for all touchable objects. A seven-name first-in, first-out memory then held 0.297 of all needed objects, up from 0.149, although the VLM named fewer of them (0.639 instead of 0.696) [@S1].
+### Which files are in the download? {#files Files}
 
-Current models often miss the moments that are worth storing. In the benchmark ProactEgoMem, twelve models watched egocentric video of daily life, chose on their own which frames to keep, and then answered questions from these frames. With frames from the moments that people had marked, their accuracy was at least 20 points higher in 34 of 36 comparisons, one for each model and each of three tasks [@S78].
+Each dataset has six files: one RAR archive (a packed folder, like a ZIP file) for each signal, one for the labels, and a README [@S3; @S4]. The labels are the ratings, which a model learns to predict.
 
-### Can LRU or FIFO serve as an assistant's memory? {#caches Cache policies}
+Table: ECG is the largest archive in both datasets. Sizes as shown on the download pages [@S3; @S4].
+| Archive | CLARE | CL-Drive |
+|:--|---|---|
+| ECG.rar | 443.0 MB | 647.8 MB |
+| Gaze.rar | 169.0 MB | 285.1 MB |
+| EEG.rar | 128.9 MB | 143.6 MB |
+| EDA.rar | 99.1 MB | 150.1 MB |
+| Labels.rar | 4.9 KB | 4.5 KB |
+| All files | 840.1 MB | 1.2 GB |
 
-Yes: a memory with a fixed number of slots has the same problem as a cache, the small, fast store in a computer. When the store is full, the cache policy says which entry leaves.
+A signal archive has one folder per person, named by a four-digit number. The folder holds one CSV table for each session or drive and one for each rest recording [@S3; @S8; @S10].
 
-Table: Classic cache policies rank entries by arrival, recency, frequency or a mix of them.
-| Policy | Entry that leaves first | Signal |
+Table: The file name gives the session in CLARE and the difficulty level in CL-Drive. Sources: README files [@S3; @S7] and public code [@S8; @S9; @S10], unless a row names another.
+| Item | CLARE | CL-Drive |
 |:--|:--|:--|
-| FIFO (first in, first out) | the oldest entry | arrival order |
-| LRU (least recently used) | the entry unused for the longest time | recency |
-| LFU (least frequently used) | the entry used least often | frequency |
-| LRFU (least recently/frequently used) [@S56] | the entry with the lowest combined score for recent and frequent use | recency and frequency |
-| ARC (adaptive replacement cache) [@S58] | an old or a rarely used entry; the cache tunes the balance itself | recency and frequency |
+| EEG files | `eeg_data_exp_0` to `_3` | `eeg_data_level_1` to `_9` |
+| EEG at rest | `eeg_baseline_0` to `_3` | `eeg_baseline_level_1` to `_9` |
+| EEG columns | `TP9`, `AF7`, `AF8`, `TP10` | Same |
+| ECG files | `ecg_data_experiment_0` to `_3` | `ecg_data_level_1` to `_9` |
+| ECG columns: lead II, lead I and a chest lead (a lead is one electrical view of the heart) [@S5; @S9; @S10; @S11] | `ECG LL-RA CAL`, `ECG LA-RA CAL`, `ECG Vx-RL CAL` | LL-RA, LA-RA and Vx-RL, each raw and in millivolts |
+| Gaze files [@S3; @S4] | `gaze_data_experiment_0` to `_3` | `gaze_data_level_1` to `_9` |
+| Labels of one person, one row for every 10 seconds | 54 rows, columns `level_0` to `level_3` (one person has no `level_3`) | 18 rows, columns `time` and `lvl_1` to `lvl_9` |
 
-WM-Bench compared 54 memory policies, classic caches among them, on 101 egocentric recordings [@S1]. With seven names, FIFO and LRU held about the same share of the objects that were named and needed. An admission rule made a larger difference. With first-listed admission, the memory accepts only the name that the VLM lists first for each frame, and the share for LRU rose from 0.210 to 0.369. At 192 names, plain LRU held more than LRU with this rule, so the best choice depends on the size of the memory.
+The label column `level_0` in CLARE holds the ratings of the first session. The number in its name is the session, not the difficulty level [@S3]. A rating describes the 10 seconds before it, so the first one covers seconds 0 to 10 [@S9; @S10].
 
-A list of names can help or hurt the reader. WM-Bench measures how often the reader names the next object within three guesses when the VLM's current report leaves this object out. The share was 0.095 with LRFU and first-listed admission, and 0.030 with FIFO. Without any names from memory, it was 0.111, because the current frame can still show an object that the report leaves out. With seven names chosen from the user's future actions, it was 0.388. After irrelevant names had filled this list to 192, it was 0.085 [@S1]. The page on WM-Bench lists [the main comparisons with their intervals](https://amirmousavi.info/publications/wm-bench#results).
+Check two things when you open the files:
 
-### Which datasets and benchmarks test egocentric memory? {#datasets Datasets}
+- **Time stamps.** They are in seconds, and the first one can be far above 0: up to 130 in the CLARE gaze sessions [@S3], and about 120 in most CL-Drive drives, because the clock starts with the rest recording [@S4; @S8]. Subtract the first time stamp of a file from all its time stamps before you match the ratings.
+- **Empty rows.** Most rows of a gaze file are empty: 5.5% hold a gaze sample in CLARE [@S3] and 6.4% in CL-Drive [@S4]. The ECG, EDA and gaze files of CLARE share one list of time stamps, so each of them has empty rows [@S11]. In the ECG files of CL-Drive, about every other row is empty in each ECG column [@S9]. Drop the empty rows of each signal.
 
-The data comes in two forms: collections of egocentric video, filmed by a camera on the wearer, and benchmarks that add memory tasks to such video.
+### What do the ratings mean, and how do they become classes? {#ratings Ratings}
 
-Table: Ego4D covers daily life in nine countries, EPIC-KITCHENS-100 and HD-EPIC cover cooking in detail, and EgoLife follows six people for a week.
-| Video collection | Year | Size | Content and labels |
-|:--|---|:--|:--|
-| [Ego4D](https://ego4d-data.org/) [@S2] | 2022 | 3,670 hours, 931 wearers | daily life; narrations, episodic memory queries |
-| [EPIC-KITCHENS-100](https://epic-kitchens.github.io/) [@S3] | 2022 | 100 hours, 45 kitchens | unscripted cooking; 90K action segments |
-| [Ego-Exo4D](https://ego-exo4d-data.org/) [@S5] | 2024 | 1,286 hours, 740 people | skilled activities seen by the wearer and by outside cameras |
-| [Aria Everyday Activities](https://www.projectaria.com/datasets/aea/) [@S69] | 2024 | 143 sequences, 5 places | daily activities; speech, gaze and 3D paths |
-| [HD-EPIC](https://hd-epic.github.io/) [@S4] | 2025 | 41 hours, 9 kitchens | cooking with gaze and 3D kitchen models; 59K actions, 26K questions |
-| [EgoLife](https://egolife-ai.github.io/) [@S6] | 2025 | 300 hours, 6 people | one shared week with AI glasses; captions, transcripts, questions |
+People rated their mental effort on a nine-point scale by Paas [@S17]: 1 means very, very low, 5 neither low nor high, and 9 very, very high [@S1].
 
-Table: Most of these benchmarks ask questions about earlier video, while WM-Bench scores what a small store holds.
-| Focus | Benchmark | Year | Size | What it tests |
-|:--|:--|---|:--|:--|
-| Recall over time | [EgoStream](https://coai-iplab.github.io/EgoStream/) [@S14] | 2026 | 2,245 questions | recall after set delays, for seven types of memory |
-| ^ | [EgoProbe](https://egoprobe.github.io/) [@S20] | 2026 | 1,137 questions on long gaps, 1,229 on similar events | recall over long gaps and among similar events |
-| ^ | [EgoMemReason](https://egomemreason.github.io/) [@S17] | 2026 | 500 questions | reasoning over a week of video |
-| ^ | [EgoDays](https://arxiv.org/abs/2612.32646) [@S77] | 2026 | 498.8 hours, 1,000 questions | telling similar days apart in 28 days of routine |
-| Everyday questions | [S-EMBER](https://github.com/facebookresearch/S-EMBER) [@S15] | 2026 | 388 hours, 9,448 questions | an answer and the moment that proves it, in smart-glasses video |
-| ^ | [SuperMemory-VQA](https://supermemory-vqa.github.io) [@S16] | 2026 | 52.9 hours, 4,853 questions | memory for objects, places, intentions and conversations |
-| ^ | [CapMem](https://arxiv.org/abs/2609.17688) [@S19] | 2026 | 33.7 hours, 1,000 questions | captions as episodic memory |
-| ^ | [TeleEgo](https://github.com/TeleAI-UAGI/TeleEgo) [@S13] | 2025 | 5 people, 3,291 questions | memory and understanding of video, audio and text |
-| Objects and places | [RePin](https://arxiv.org/abs/2612.01173) [@S63] | 2026 | 5,669 questions | which object was used and where it rests |
-| ^ | [UCS-Bench](https://github.com/cocowy1/UCS-Bench) [@S18] | 2026 | 170+ hours, 8.1K+ questions | where things are relative to the user |
-| ^ | [AMB](https://gabrielegoletto.github.io/AMEGO/) [@S11] | 2024 | 20K+ queries | order, overlap and timing of object use |
-| Use in later help | [StreamMemBench](https://github.com/landian60/StreamMemBench) [@S21] | 2026 | 6 people, 7 days | use of stored evidence in later tasks |
-| ^ | [MEMORA-Bench](https://aclanthology.org/2026.findings-emnlp.1211/) [@S75] | 2026 | 45 hours | correct recall, and plans based on what was remembered |
-| Acting without being asked | [ProactEgoMem](https://proactegomem.github.io/) [@S78] | 2026 | 22.47 hours, 1,500 questions | storing what signs and labels say, object states such as on or off, and object places |
-| ^ | [EgoServe](https://sitonggong.github.io/EgoServe-page/) [@S79] | 2026 | 128.5 hours, 3,437 moments for help | the right kind of help at the right moment, from the current view or from earlier events |
-| Two views | [EgoExoMem](https://arxiv.org/abs/2605.18734) [@S74] | 2026 | 2.6K questions | recall from the wearer's view and an outside view together |
-| The wearer | [EgoIntrospect](https://ego-introspect.github.io/) [@S76] | 2026 | 180 hours, 60 people | what the wearer feels, wants and remembers |
-|> A small store | [WM-Bench](https://amirmousavi.info/publications/wm-bench) [@S1] | 2026 | 101 recordings, 11.55 hours | which object names are kept, retrieved and used |
+To train a model that answers low or high, researchers cut the scale into groups of ratings, called classes. The CLARE authors put 5 on the high side, because many people said in interviews that 5 already felt relatively high [@S1].
 
-For general streaming video, which a model receives frame by frame, [StreamingBench](https://streamingbench.github.io/) [@S22] and [OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench) [@S23] test understanding while the video runs. [OVO-S-Bench](https://internlm.github.io/OVO-S-Bench/) [@S80] asks where things are and how places are laid out, also after they have left the view. [M3Eval](https://github.com/PKU-VaLuE-Lab/m3eval) [@S24] and [WorM](https://github.com/ZhangLab-DeepNeuroCogLab/WorM) [@S25] build on memory experiments from psychology. Several working memory benchmarks for language models use the n-back task, in which a model says whether the current item matches the one n steps earlier. On an n-back task with positions in a grid, the models Qwen2.5 and Qwen2.5-VL are more accurate when the grid is given as text than as an image [@S70].
+Table: Counting a rating of 5 as low instead of high lowers the share of high load by 19 to 20 percentage points. Based on the label files: 4,254 ratings of 20 people in CLARE [@S3] and 3,312 ratings of 21 people in CL-Drive [@S4].
+| Classes | High load in CLARE | High load in CL-Drive | Used, for example, in |
+|:--|---|---|:--|
+| Low 1 to 4, high 5 to 9 | 71.1% | 58.9% | Dataset papers [@S1; @S2], CogAdapt [@S5], MambaGaze [@S6] |
+| Low 1 to 5, high 6 to 9 | 52.2% | 39.0% | Later EEG papers [@S12; @S13] |
+| Low 1 to 3, medium 4 to 6, high 7 to 9 | 30.2% | 22.0% | CL-Drive paper [@S2] |
 
-The [comparison on the WM-Bench page](https://amirmousavi.info/publications/wm-bench#comparison) covers six more benchmarks: SPACE and DeltaS for video, and WritePolicyBench, FiFA, Selective Memory Retention and What Eviction Destroys for AI agents [@S1].
+The rating counts in the figures of the dataset papers give other shares of high load (ratings 5 to 9): 68.8% in CLARE and 61.9% in CL-Drive [@S1; @S2]. A gap between your score and theirs can therefore come partly from the labels. Report the share in your own data.
 
-### How do vision-language models remember streaming video? {#methods Methods}
+People use the scale differently. In CLARE, 25.5% of one person's ratings are 5 or higher, and another person has no rating below 5 [@S3].
 
-Vision-language models keep only a limited part of the video. A stream can run without end, and a model that keeps every frame needs more and more time and memory [@S67]. Seven families of methods limit what is kept.
+### How do I prepare the recordings? {#prepare Preparation}
 
-Table: Methods differ in where the memory sits, inside the model or outside, and in what it holds.
-| Family | Idea | Examples |
-|:--|:--|:--|
-| Recent window | show the model only the latest frames | SimpleStream [@S35] |
-| Several stores | combine short-term and long-term stores | XMem [@S27], MovieChat [@S26], StreamChat [@S30] |
-| Compressed model state | shrink the key-value cache, in which a model keeps what it has read | StreamMem [@S32], InfiniPot-V [@S33], HERMES [@S34] |
-| Offloaded model state | store old states in main memory or on disk and reload those that fit the question | ReKV [@S31] |
-| Text memory | turn video into captions or names and search them | Encode-Store-Retrieve [@S44], Lando et al. [@S62] |
-| Object and place memory | track objects and where they were left | AMEGO [@S11], OSNOM [@S12], EMQA [@S61] |
-| Human-inspired memory | borrow forgetting curves, importance or event boundaries | MemoryBank [@S37], Generative Agents [@S38], EM-LLM [@S40] |
+After the steps below, a model can read the signal itself or measures such as heart rate and pupil size. The guides to [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg) and [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) explain these measures.
 
-A recent window is a strong baseline. With only four recent frames, SimpleStream scored 67.7% on OVO-Bench and 80.59% on StreamingBench. HERMES, the best of the other streaming models in the same tests, scored 59.2% and 79.44% [@S35]. The memories in WM-Bench belong to the text family: they hold object names, and every policy receives the same recorded input [@S1].
+1. **Choose people.** Keep everybody who has both ratings and the signal you study. Some drives are missing in CL-Drive: the paper names three people with four to six of the nine drives [@S2]. In the public files, three people have six or seven drives with EEG [@S8], and five have four to seven with gaze [@S4].
+2. **Check each recording.** In some CL-Drive drives, an ECG signal is empty or nearly empty [@S9]. In the CLARE gaze files, a position of -1 means that the eye tracker lost the eye. A pupil size of exactly 5.0 looks like a fill-in value, written when nothing was measured [@S3]. Treat both as missing. In the median session, the eye tracker lost the eye in 1.5% of the samples (77 sessions of 20 people). In ten sessions, it lost the eye in more than 20% of the samples, and in five other sessions, the pupil size is always 5.0 [@S3].
+3. **Mark or fill the gaps.** MambaGaze first notes which gaze values were measured. It then fills a gap with the last value and reads two more inputs: whether the value was measured, and the time since the last measurement [@S6]. CogAdapt drops ECG samples that are missing in all leads and sets other gaps to zero [@S5].
+4. **Make the time between samples equal.** MambaGaze uses 50 gaze samples per second [@S6]. CogAdapt converts the ECG to 500 samples per second and keeps frequencies from 0.5 to 40 Hz (cycles per second) [@S5].
+5. **Cut windows.** A window is a short piece of a recording with one label. MambaGaze uses 10 seconds, the time between two ratings [@S6]. CogAdapt uses 5 seconds and gives each window the rating of the 10-second interval in which the middle of the window lies [@S5].
+6. **Scale the values** so that people become comparable: subtract a mean and divide by a standard deviation. The CLARE paper takes both from the person's own signals [@S1], MambaGaze from the person's rest recording [@S6], and CogAdapt from each window [@S5]. For a test on new people, use the rest recording or the window. The mean of a whole recording also depends on data from after the window, which a model in live use does not have yet.
+7. **Balance the classes.** MambaGaze gives errors in the smaller class more weight in training [@S6].
 
-Memory tools for chat assistants, such as Mem0 and Hindsight, take facts out of conversations and find them again later [@S83; @S84]. A wearable assistant starts from video and sound instead [@S72]. The authors of StreamMemBench fed the recordings of EgoLife to eight memory systems as text: captions for the video and transcripts for the speech. Soon after a fact appeared in the text, they asked for help that depended on it. Run with three different language models, Mem0 used the fact in 18%, 26% and 35% of its first answers, and no system reached more than 42% in these runs [@S21].
+### How do I test a model on new people? {#testing New people}
 
-### What does research on human memory add? {#human Human memory}
+Split the data by person: the model learns from some people (the training data) and is tested on others (the test data). The usual test is leave-one-subject-out: a model trains on everybody except one person and is tested on that person, once for each person.
 
-Working memory is a term from psychology. In 1968, Atkinson and Shiffrin described separate stores for short-term and long-term memory [@S49]. Baddeley and Hitch proposed a working memory with three parts in 1974 [@S45]. Baddeley later added the episodic buffer, a limited store that binds information from several sources [@S46]. People can hold only a few items at once. Miller wrote of seven, plus or minus two [@S48], and Cowan argued for three to five chunks, which are groups that a person remembers as one unit [@S47]. In visual working memory, Luck and Vogel found room for about four colors or orientations [@S50].
+A model that saw the test person in training can recognize the person and repeat that person's usual rating. In CL-Drive, a model that always gives a person's more frequent class would have 73.9% accuracy, the share of right answers. A model that always answers high would have 59.1% (both computed from the label files [@S4], means over 21 people).
 
-AI systems borrow ideas from this research, such as separate short-term and long-term stores in XMem [@S27] and a forgetting curve in MemoryBank [@S37]. A fair test compares such an idea with its matched cache: a plain cache that uses the same information without the idea. In WM-Bench, eleven of sixteen cognitively inspired policies behaved as their original study or model predicts. With seven names, however, none of the sixteen held more than its matched cache. The mean difference in the held share, policy minus cache, was −0.084 [@S1].
+In the next table, CNN (a convolutional network) and Transformer are neural networks, and XGBoost combines decision trees.
 
-### How do you evaluate an assistant's memory? {#evaluate Evaluation}
+Table: Accuracy is lower on new people than in 10-fold cross-validation, which splits the data into ten parts and tests on each part once. Values in percent; classes 1 to 4 and 5 to 9. Shaded rows: models by Mousavi and co-authors.
+| Model | Signals | 10-fold | New people |
+|:--|:--|---|---|
+| CLARE | < | < | < |
+| CNN [@S1] | ECG | 78.45 | 63.28 |
+| Transformer [@S1] | All four | 85.58 | 72.70 |
+|> CogAdapt [@S5] | ECG | 81.3 | 73.6 |
+| CL-Drive | < | < | < |
+| XGBoost [@S2] | All four | 83.67 | 71.48 |
+|> CogAdapt [@S5] | ECG | 86.2 | 83.1 |
 
-Score each of the five steps on its own, because a wrong answer can start at any of them. To score the admission rule, compare the same memory with and without it [@S1].
+In the 10-fold tests of CogAdapt and of the model CogMoE, the windows of one person are in several parts [@S5; @S14], so the model has already seen the test person. The ten parts can also be groups of people, as in the second test of the MambaGaze paper [@S6].
 
-Table: Eleven measures separate errors of perception, memory, retrieval and use, and a twelfth gives the time per frame. In the first four rows, a needed object was used before and is used again in the next five actions that start within thirty seconds [@S1].
-| Question | Measure | How it is computed |
-|:--|:--|:--|
-| Did the model report the needed object? | Delivery Coverage [@S1] | share of the needed objects that were reported |
-| Is a reported object still held? | Retention after Delivery [@S1] | share of the needed and reported objects that are still held |
-| Is a needed object held now? | End-to-End Availability [@S1] | share of all needed objects that are held now |
-| Can the assistant bring it back? | Availability after retrieval [@S1] | share of all needed objects that are held or retrieved |
-| Does the reader name the next object? | hit@3 [@S1] | share of tests with the right object among three guesses |
-| How does recall change with time? | Accuracy by delay [@S14] | right answers per delay, while the answer is still true |
-| Does a similar event mislead the model? | Event-linked error rate [@S20] | share of questions answered with a detail from a similar event |
-| Can the assistant show the evidence? | Grounded QnA [@S15] | right answer and right time interval |
-| Does the answer come in time? | Real-Time Accuracy [@S13] | right answers inside a time window |
-| How long does a fact last? | Memory Persistence Time [@S13] | time from the first right answer to the first failure |
-| Did eviction cause the error? | Restore test [@S60] | the evidence is put back and the question asked again |
-| Does the assistant keep up with the camera? | Processing time per frame [@S14] | average seconds to process one frame of the video |
+- **Add a model without sensors.** It shows how much the task alone tells about the rating. In CL-Drive, such a model knows only the driving level and the time within the drive. It has 73.7% accuracy on new people (classes 1 to 4 and 5 to 9) [@S15].
+- **Report macro-F1 beside accuracy.** Macro-F1 is the mean of the F1 scores of the classes: 100% is perfect, and both missed cases and false alarms lower it. A model that always answers high has a low macro-F1, because its F1 score for low load is 0.
+- **Choose without the test person's data:** the measures you compute, the length of training, and the threshold (the model score from which the answer is high). Only scaling may use that person's data (step 6 above).
+- **Keep each 10-second interval whole.** All data between two ratings share one label. When you split the recordings of one person, put all data of one interval in the training data or all in the test data.
 
-Five rules keep the comparison fair:
+### Which results are published? {#results Results}
 
-- **Same input.** Give every method the same recorded reports, so that a difference comes from the memory [@S1].
-- **Time order.** Show the assistant only the past. LifeDialBench, which tests memory for continuous recordings of daily life, calls access to later data "temporal leakage" [@S59].
-- **Simple baselines.** Include FIFO, LRU and a recent window [@S1; @S35].
-- **Several sizes.** WM-Bench uses 7, 20, 64, 192 and 448 names [@S1].
-- **Whole recordings.** Keep complete recordings apart for the final test, and average over independent groups of recordings [@S1].
+The two tables below group the results by test and classes. Compare rows only within a group, and check first that people and windows match. For example, a CNN on ECG has 63.28% accuracy on new people in the CLARE paper and 73.5% in the CogAdapt paper [@S1; @S5]. Windows last 10 seconds, except in CogAdapt, where they last 5 [@S5]. All tests on new people here use leave-one-subject-out.
 
-### How to build and test a working memory step by step {#steps Step by step}
+The rows "Always answering high" are computed from the share of high load in CogAdapt's windows [@S5]. In the label files, the share is 71.1% for CLARE and 58.9% for CL-Drive [@S3; @S4]. Compare your macro-F1 only with these rows, the CogAdapt paper and the MambaGaze paper, because other papers may average F1 over the classes in another way. VGG and ResNet are CNNs.
 
-1. Write down which questions the assistant must answer and how long each fact has to last.
-2. Choose video that fits: EPIC-KITCHENS-100 or HD-EPIC for kitchens, Ego4D for daily life, EgoLife for a whole week. Ego4D asks for a license agreement before the download.
-3. Ask the VLM for the objects in use.
-4. Run the VLM once with this prompt and once with a prompt for all touchable objects, and save the reports with their times. Every later test replays these two files.
-5. Start with FIFO and LRU in a small memory, and add a recent window as a baseline.
-6. For a small memory, first add a rule for what enters, and test it with and without the prompt of step 3. Then try a more complex rule for what leaves. At 192 names, LRU held more without first-listed admission [@S1].
-7. To choose what leaves, combine recency and frequency, as LRFU does.
-8. Archive what leaves and what was never admitted, and use the held items as cues to bring a few items back.
-9. Give the reader a short list only if it answers better with the list than without one.
-10. Score every step on recordings that you kept apart, with several memory sizes.
+Table: CLARE. In the CLARE paper, the Transformer scores higher on new people with all four signals together than with any single signal. Values in percent; shaded rows: models by Mousavi and co-authors.
+| Paper and model | Signals | Accuracy | F1 |
+|:--|:--|---|---|
+| New people, classes 1-4 and 5-9 | < | < | < |
+| Always answering high | None | 66.7 | 40 |
+| CLARE paper, Transformer [@S1] | All four | 72.70 | 69.46 |
+| ^ | EEG | 67.77 | 57.03 |
+| ^ | ECG | 66.15 | 54.20 |
+| ^ | Gaze | 65.87 | 51.73 |
+| ^ | EDA | 63.73 | 54.43 |
+| CLARE paper, CNN [@S1] | EDA | 64.08 | 54.80 |
+| CogAdapt paper, CNN [@S5] | ECG | 73.5 | 51.4 |
+|> CogAdapt [@S5] | ECG | 73.6 | 62.6 |
+| MambaGaze paper, Transformer [@S6] | Gaze | 74.0 | 49.3 |
+|> MambaGaze [@S6] | Gaze | 77.1 | 59.2 |
+| New people, classes 1-5 and 6-9 | < | < | < |
+| Angkan et al., 2026 [@S12] | EEG | 74.96 | 61.62 |
+| GEEGA [@S13] | EEG | 73.29 | 60.68 |
+| 10-fold, classes 1-4 and 5-9 | < | < | < |
+| CLARE paper, Transformer [@S1] | All four | 85.58 | 81.18 |
+|> CogAdapt [@S5] | ECG | 81.3 | 78.5 |
 
-### Questions and answers {#questions Questions}
+Table: CL-Drive. In the CL-Drive paper, the VGG network scores higher on new people with EEG, ECG and EDA than with EEG alone. Values in percent; shaded rows: models by Mousavi and co-authors.
+| Paper and model | Signals | Accuracy | F1 |
+|:--|:--|---|---|
+| New people, classes 1-4 and 5-9 | < | < | < |
+| Always answering high | None | 58.5 | 37 |
+| CL-Drive paper, VGG [@S2] | EEG, ECG, EDA | 76.17 | 71.72 |
+| ^ | All four | 75.52 | 72.44 |
+| ^ | EEG | 70.70 | 64.22 |
+| UniPhyNet [@S16] | EEG, ECG, EDA | 73.94 | 74.59 |
+| CogAdapt paper, CNN [@S5] | ECG | 71.6 | 60.7 |
+|> CogAdapt [@S5] | ECG | 83.1 | 76.8 |
+| MambaGaze paper, CNN [@S6] | Gaze | 64.3 | 54.6 |
+|> MambaGaze [@S6] | Gaze | 69.4 | 51.5 |
+| New people, classes 1-5 and 6-9 | < | < | < |
+| Angkan et al., 2026 [@S12] | EEG | 75.40 | 66.00 |
+| GEEGA [@S13] | EEG | 74.64 | 64.53 |
+| New people, classes 1-3, 4-6 and 7-9 | < | < | < |
+| CL-Drive paper, ResNet [@S2] | EEG, ECG, gaze | 64.53 | 51.40 |
+| UniPhyNet [@S16] | EEG, ECG, EDA | 63.76 | 63.58 |
+| 10-fold, classes 1-4 and 5-9 | < | < | < |
+| CL-Drive paper, XGBoost [@S2] | All four | 83.67 | 82.05 |
+| CogMoE [@S14] | All four | 94.52 | 93.25 |
+|> CogAdapt [@S5] | ECG | 86.2 | 86.0 |
 
-### What is the difference between working memory and long-term memory in an AI assistant?
-Working memory is small and always at hand, while long-term memory stores much more and has to be searched. For a language model, the context window (the text and images that it can read at once) is the closest match to working memory. On the 101 recordings of WM-Bench, retrieval from long-term memory raised the share of all needed objects available from 0.170 to 0.375 for a seven-name FIFO working memory [@S1].
+Averaged over the two datasets, MambaGaze has the highest macro-F1 of the ten models in its paper (arXiv version 3): 55.3%, against 54.3% for the next model [@S6]. On CL-Drive alone, the CNN has the highest macro-F1 [@S6].
 
-### Do large language models have a working memory?
-Only in a loose sense: the context window works like one, but the model keeps nothing from one request to the next [@S71]. Huang and co-authors told 17 models to think of a number from one to ten and asked, in separate conversations, whether it was one, two and so on. Most models said no almost every time, as if they had no number in mind [@S81]. Models also confuse old values with new ones: the more often a text changed the value of an entry, the less often they returned the last value, and most errors were old values [@S82].
+### How do I download and cite the datasets? {#download Download}
 
-### Is episodic memory the same as working memory?
-No. Episodic memory is about past events: what happened, where and when [@S51]. Ego4D tests it with questions about the wearer's own earlier video [@S2]. Working memory is what the assistant holds now for the current task.
+Download [CLARE](https://doi.org/10.5683/SP3/H0AELT) and [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) from Borealis, a Canadian repository for research data. All files are public. For each dataset, you can download the six files together as one ZIP file, with the RAR archives inside, or one by one.
 
-### Can smart glasses remember where I left my keys?
-Partly. In research, EMQA asks an assistant where an object was last seen [@S61], and OSNOM tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
+The license, CC BY-NC 4.0, lets you use and share the data for non-commercial purposes if you give credit [@S3; @S4]. Cite the paper and the data record (full titles in the source list):
 
-### Why does an assistant not store everything?
-Space is limited, and a model makes poorer use of a list that contains many irrelevant names. WM-Bench built a good list of seven names from the user's future actions. With this list, the share of test moments at which the reader found the next object within three guesses was 0.388. After irrelevant names had filled the list to 192, the share was 0.085 [@S1].
+- **CLARE paper:** Bhatti et al., IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025, [doi.org/10.1109/TCDS.2025.3555517](https://doi.org/10.1109/TCDS.2025.3555517)
+- **CLARE data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/H0AELT](https://doi.org/10.5683/SP3/H0AELT)
+- **CL-Drive paper:** Angkan et al., IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024, [doi.org/10.1109/TITS.2023.3345846](https://doi.org/10.1109/TITS.2023.3345846)
+- **CL-Drive data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/JJ2YZZ](https://doi.org/10.5683/SP3/JJ2YZZ)
 
-A system can also save space before anything is stored. A prototype for augmented reality glasses kept six color images from 648 observations in a recording of 131 seconds [@S73].
+### What else should I know? {#questions Questions}
 
-### Which cache policy should I start with?
-For a small memory, start with LRU or FIFO and add a rule for what may enter. In WM-Bench, admitting only the name that the model lists first for each frame raised the held share of the named and needed objects from 0.210 to 0.369 for a seven-name LRU memory. At 192 names, plain LRU held more [@S1]. A policy that mixes recency and frequency, such as LRFU, is a good next step.
+### How many people are in CLARE: 24, 20 or 19?
+The study had 24 people [@S1]. The public label files hold ratings of 20 [@S3], and CogAdapt and MambaGaze use 20 people [@S5; @S6]. In a later paper, authors of the dataset count 19 people with public data [@S12]. Count the people in your download, and report that number.
 
-### Which benchmark should I use for egocentric memory?
-Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how recall changes with delay [@S14]. The page on WM-Bench explains [how the two differ](https://amirmousavi.info/publications/wm-bench#how-does-wm-bench-differ-from-egostream). S-EMBER fits systems that must show evidence in smart-glasses video [@S15]. EgoMemReason fits reasoning over a week [@S17], and EgoDays fits daily routines: the best memory method is right on 43.4% of its questions, and a model that gets the video frames with the answer is right on 77.7% [@S77].
+### Does CLARE give the difficulty of each minute?
+For the first session, yes: the difficulty rises from level 1 to level 9, one level per minute [@S1]. For the other three sessions, no: the nine levels come in a mixed order [@S1], and the label files hold only the ratings [@S3]. Use the ratings as labels.
+
+### Can I train on one dataset and test on the other?
+In part from CLARE to CL-Drive, and hardly in the other direction. CogAdapt trained on CLARE reaches a macro-F1 of 58.9% on CL-Drive, against 76.8% when it is trained on CL-Drive itself [@S5]. Trained on CL-Drive, it reaches 45.1% on CLARE, against 62.6% when it is trained on CLARE itself [@S5]. The 45.1% is close to the 40% of always answering high, so include recordings from your own setting in the training data.
+
+### Is there code for CLARE and CL-Drive on GitHub?
+Yes, from other people: public code reads the files of CLARE [@S10; @S11] and of CL-Drive [@S8; @S9]. The dataset authors have a page for [CLARE](https://github.com/Prithila05/CLARE) and one for [CL-Drive](https://github.com/Prithila05/CL-Drive), with the folder structure and the link to the download.
+
+### Are there other datasets for cognitive load?
+Yes. The guide to cognitive load from ECG compares [datasets with heart signals](https://amirmousavi.info/research/cognitive-load-ecg#datasets), and the guide to mental workload from gaze data compares [eye-tracking datasets](https://amirmousavi.info/research/mental-workload-gaze-data#datasets).
 
 ### Sources {#sources}
 
-[S1]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
-[S2]: Grauman K, et al. *Ego4D: Around the World in 3,000 Hours of Egocentric Video*. CVPR, 18973-18990, 2022. https://doi.org/10.1109/CVPR52688.2022.01842
-[S3]: Damen D, Doughty H, Farinella GM, Furnari A, et al. *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*. International Journal of Computer Vision 130(1), 33-55, 2022. https://doi.org/10.1007/s11263-021-01531-2
-[S4]: Perrett T, Darkhalil A, Sinha S, et al. *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*. CVPR, 23901-23913, 2025. https://doi.org/10.1109/CVPR52734.2025.02226
-[S5]: Grauman K, Westbury A, Torresani L, et al. *Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives*. CVPR, 2024. https://arxiv.org/abs/2311.18259
-[S6]: Yang J, Liu S, Guo H, et al. *EgoLife: Towards Egocentric Life Assistant*. arXiv:2503.03803, 2025. https://arxiv.org/abs/2503.03803
-[S11]: Goletto G, Nagarajan T, Averta G, Damen D. *AMEGO: Active Memory from Long EGOcentric Videos*. ECCV, 92-110, 2024. https://doi.org/10.1007/978-3-031-72624-8_6
-[S12]: Plizzari C, Goel S, Perrett T, Chalk J, Kanazawa A, Damen D. *Spatial Cognition from Egocentric Video: Out of Sight, Not Out of Mind*. 3DV, 2025. https://arxiv.org/abs/2404.05072
-[S13]: Yan J, Ren R, Liu J, et al. *TeleEgo: Benchmarking Egocentric AI Assistants in the Wild*. arXiv:2510.23981, 2025. https://arxiv.org/abs/2510.23981
-[S14]: Forte R, Lando G, Furnari A. *EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision*. NeurIPS, 2026. https://arxiv.org/abs/2605.31557
-[S15]: Wang X, Zhao X, Rodriguez P, et al. *S-EMBER: A Large-Scale Benchmark for Streaming Egocentric Memory Retrieval*. arXiv:2607.02689, 2026. https://arxiv.org/abs/2607.02689
-[S16]: Alam S, Siam SI, Proulx MJ, Fort J, Newcombe R, Kim HJ, et al. *SuperMemory-VQA: An Egocentric Visual Question-Answering Benchmark for Long-Horizon Memory*. arXiv:2606.00825, 2026. https://arxiv.org/abs/2606.00825
-[S17]: Wang Z, Zhang Y, Yu S, et al. *EgoMemReason: A Memory-Driven Reasoning Benchmark for Long-Horizon Egocentric Video Understanding*. COLM, 2026. https://arxiv.org/abs/2605.09874
-[S18]: Wang Y, Xiao J, Lyu H, et al. *Keep It in Mind: User Centric Continual Spatial Intelligence Reasoning in Egocentric Video Streams*. ICML, 2026. https://arxiv.org/abs/2606.15200
-[S19]: Liang D, Xie Y, Huang Y, et al. *CapMem: A Benchmark for Caption-Based Episodic Memory in Egocentric Video*. EMNLP, 2026. https://arxiv.org/abs/2609.17688
-[S20]: Pang H, Fu Y, Wang Y, et al. *EgoProbe: Benchmarking Long-Range and Exact Memory in Streaming Egocentric Videos*. arXiv:2610.17128, 2026. https://arxiv.org/abs/2610.17128
-[S21]: Liu G, Ren Y, Gu H, et al. *StreamMemBench: Streaming Evaluation of Agent Memory for Future-Oriented Assistance*. Findings of EMNLP, 20947-20960, 2026. https://doi.org/10.18653/2026.findings-emnlp.992
-[S22]: Lin J, Fang Z, Chen C, et al. *StreamingBench: Assessing the Gap for MLLMs to Achieve Streaming Video Understanding*. arXiv:2411.03628, 2024. https://arxiv.org/abs/2411.03628
-[S23]: Niu J, Li Y, Miao Z, et al. *OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?* CVPR, 18902-18913, 2025. https://arxiv.org/abs/2501.05510
-[S24]: Huang J, Liu R, Sun S, et al. *M3Eval: Multi-Modal Memory Evaluation through Cognitively-Grounded Video Tasks*. arXiv:2606.05008, 2026. https://arxiv.org/abs/2606.05008
-[S25]: Sikarwar A, Zhang M. *Decoding the Enigma: Benchmarking Humans and AIs on the Many Facets of Working Memory*. NeurIPS, 2023. https://arxiv.org/abs/2307.10768
-[S26]: Song E, Chai W, Wang G, et al. *MovieChat: From Dense Token to Sparse Memory for Long Video Understanding*. CVPR, 2024. https://arxiv.org/abs/2307.16449
-[S27]: Cheng HK, Schwing AG. *XMem: Long-Term Video Object Segmentation with an Atkinson-Shiffrin Memory Model*. ECCV, 640-658, 2022. https://doi.org/10.1007/978-3-031-19815-1_37
-[S30]: Xiong H, Yang Z, Yu J, et al. *Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge*. ICLR, 2025. https://arxiv.org/abs/2501.13468
-[S31]: Di S, Yu Z, Zhang G, et al. *Streaming Video Question-Answering with In-context Video KV-Cache Retrieval*. ICLR, 2025. https://arxiv.org/abs/2503.00540
-[S32]: Yang Y, Zhao Z, Shukla SN, et al. *StreamMem: Query-Agnostic KV Cache Memory for Streaming Video Understanding*. arXiv:2508.15717, 2025. https://arxiv.org/abs/2508.15717
-[S33]: Kim M, Shim K, Choi J, Chang S. *InfiniPot-V: Memory-Constrained KV Cache Compression for Streaming Video Understanding*. NeurIPS, 2025. https://arxiv.org/abs/2506.15745
-[S34]: Zhang H, Yang S, Fu J, Ng SK, Qiu X. *HERMES: KV Cache as Hierarchical Memory for Efficient Streaming Video Understanding*. ACL, 2026. https://aclanthology.org/2026.acl-long.381
-[S35]: Shen Y, Tian S, Yang J, Liu Z. *A Simple Baseline for Streaming Video Understanding*. arXiv:2604.02317, 2026. https://arxiv.org/abs/2604.02317
-[S37]: Zhong W, Guo L, Gao Q, Ye H, Wang Y. *MemoryBank: Enhancing Large Language Models with Long-Term Memory*. AAAI 38(17), 19724-19731, 2024. https://doi.org/10.1609/aaai.v38i17.29946
-[S38]: Park JS, O'Brien J, Cai CJ, Morris MR, Liang P, Bernstein MS. *Generative Agents: Interactive Simulacra of Human Behavior*. UIST, 2023. https://doi.org/10.1145/3586183.3606763
-[S40]: Fountas Z, Benfeghoul MA, Oomerjee A, et al. *Human-inspired Episodic Memory for Infinite Context LLMs*. ICLR, 2025. https://arxiv.org/abs/2407.09450
-[S43]: Pu K, Zhang T, Sendhilnathan N, Freitag S, Sodhi R, Jonker TR. *ProMemAssist: Exploring Timely Proactive Assistance Through Working Memory Modeling in Multi-Modal Wearable Devices*. UIST, 2025. https://doi.org/10.1145/3746059.3747770
-[S44]: Shen J, Dudley J, Kristensson PO. *Encode-Store-Retrieve: Augmenting Human Memory through Language-Encoded Egocentric Perception*. arXiv:2308.05822, 2023. https://arxiv.org/abs/2308.05822
-[S45]: Baddeley AD, Hitch G. *Working Memory*. Psychology of Learning and Motivation, 47-89, 1974. https://doi.org/10.1016/S0079-7421(08)60452-1
-[S46]: Baddeley A. *The episodic buffer: a new component of working memory?* Trends in Cognitive Sciences 4(11), 417-423, 2000. https://doi.org/10.1016/S1364-6613(00)01538-2
-[S47]: Cowan N. *The magical number 4 in short-term memory: A reconsideration of mental storage capacity*. Behavioral and Brain Sciences 24(1), 87-114, 2001. https://doi.org/10.1017/S0140525X01003922
-[S48]: Miller GA. *The magical number seven, plus or minus two: Some limits on our capacity for processing information*. Psychological Review 63(2), 81-97, 1956. https://doi.org/10.1037/h0043158
-[S49]: Atkinson RC, Shiffrin RM. *Human Memory: A Proposed System and its Control Processes*. Psychology of Learning and Motivation, 89-195, 1968. https://doi.org/10.1016/S0079-7421(08)60422-3
-[S50]: Luck SJ, Vogel EK. *The capacity of visual working memory for features and conjunctions*. Nature 390(6657), 279-281, 1997. https://doi.org/10.1038/36846
-[S51]: Tulving E. *Episodic Memory: From Mind to Brain*. Annual Review of Psychology 53(1), 1-25, 2002. https://doi.org/10.1146/annurev.psych.53.100901.135114
-[S52]: Anderson JR, Schooler LJ. *Reflections of the Environment in Memory*. Psychological Science 2(6), 396-408, 1991. https://doi.org/10.1111/j.1467-9280.1991.tb00174.x
-[S56]: Lee D, Choi J, Kim JH, Noh SH, Min SL, Cho Y, Kim CS. *LRFU: a spectrum of policies that subsumes the least recently used and least frequently used policies*. IEEE Transactions on Computers 50(12), 1352-1361, 2001. https://doi.org/10.1109/TC.2001.970573
-[S58]: Megiddo N, Modha DS. *ARC: A Self-Tuning, Low Overhead Replacement Cache*. USENIX FAST, 2003. https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache
-[S59]: Zheng J, Liu Z, Shen Z, et al. *Evaluating Memory Capability in Continuous Lifelog Scenario*. Findings of ACL, 2026. https://arxiv.org/abs/2604.11182
-[S60]: Shen C. *What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory*. arXiv:2609.08279, 2026. https://arxiv.org/abs/2609.08279
-[S61]: Datta S, Dharur S, Cartillier V, et al. *Episodic Memory Question Answering*. CVPR, 2022. https://arxiv.org/abs/2205.01652
-[S62]: Lando G, Forte R, Farinella GM, Furnari A. *How Far Can Off-the-Shelf Multimodal Large Language Models Go in Online Episodic Memory Question Answering?* arXiv:2506.16450, 2025. https://arxiv.org/abs/2506.16450
-[S63]: Jia W, Kim J, Rehg JM. *RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video*. arXiv:2612.01173, 2026. https://arxiv.org/abs/2612.01173
-[S67]: Xu R, Xiao G, Chen Y, He L, Lu Y, Han S. *StreamingVLM: Real-Time Understanding for Infinite Video Streams*. ICLR, 2026. https://arxiv.org/abs/2510.09608
-[S69]: Lv Z, Charron N, Moulon P, et al. *Aria Everyday Activities Dataset*. arXiv:2402.13349, 2024. https://arxiv.org/abs/2402.13349
-[S70]: Liang S, Zhu H, Wang W, Zhou D. *Can Vision Replace Text in Working Memory? Evidence from Spatial n-Back in Vision-Language Models*. arXiv:2602.04355, 2026. https://arxiv.org/abs/2602.04355
-[S71]: Sumers TR, Yao S, Narasimhan K, Griffiths TL. *Cognitive Architectures for Language Agents*. arXiv:2309.02427, 2023. https://arxiv.org/abs/2309.02427
-[S72]: Chen Y, Xiao B, Zhao Y, et al. *LightMem-Ego: Your AI Memory for Everyday Life*. arXiv:2607.11487, 2026. https://arxiv.org/abs/2607.11487
-[S73]: Zhu T, Huang D. *Spatial Memory for AR Glasses: Hierarchical Visual Acquisition and Source-Linked Recall*. arXiv:2611.04494, 2026. https://arxiv.org/abs/2611.04494
-[S74]: Liu R, Zheng J, Chen Y, et al. *EgoExoMem: Cross-View Memory Reasoning over Synchronized Egocentric and Exocentric Videos*. arXiv:2605.18734, 2026. https://arxiv.org/abs/2605.18734
-[S75]: Yu Z, Yuan X, Zhang C. *MEMORA: Embodied Action Memory from Egocentric Videos for Reasoning and Planning*. Findings of EMNLP, 2026. https://aclanthology.org/2026.findings-emnlp.1211/
-[S76]: Wang Z, Liu C, Tjitrahardja E, et al. *EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning*. arXiv:2605.17262, 2026. https://arxiv.org/abs/2605.17262
-[S77]: Park J, Jang H, Lim S, et al. *Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences*. arXiv:2612.32646, 2026. https://arxiv.org/abs/2612.32646
-[S78]: Liao R, Kokowski M, Sun X, et al. *ProactEgoMem: Benchmarking Proactive Memory in Streaming Egocentric Video*. arXiv:2610.30089, 2026. https://arxiv.org/abs/2610.30089
-[S79]: Gong S, Yan T, Kang C, et al. *Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos*. ECCV, 156-174, 2026. https://arxiv.org/abs/2607.11523
-[S80]: Li Y, Liu P, Zang Y, et al. *OVO-S-Bench: A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs*. EMNLP, 53894-53941, 2026. https://arxiv.org/abs/2606.03890
-[S81]: Huang J, Sun K, Wang W, Dredze M. *On the Failure of Latent State Persistence in Large Language Models*. arXiv:2505.10571, 2025. https://arxiv.org/abs/2505.10571
-[S82]: Wang C, Sun JV. *Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length*. COLM, 322-349, 2026. https://arxiv.org/abs/2506.08184
-[S83]: Chhikara P, Khant D, Aryan S, Singh T, Yadav D. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. ECAI, 2993-3000, 2025. https://arxiv.org/abs/2504.19413
-[S84]: Latimer C, Boschi N, Neeser A, et al. *Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects*. ACL System Demonstrations, 275-285, 2026. https://aclanthology.org/2026.acl-demo.27/
+[S1]: Bhatti A, Angkan P, Behinaein B, Mahmud Z, Rodenburg D, Braund H, Mclellan PJ, Ruberto A, Harrison G, Wilson D, Szulewski A, Howes D, Etemad A, Hungler P. *CLARE: Cognitive Load Assessment in Real-Time With Multimodal Data*. IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025. Preprint, version 2. https://arxiv.org/abs/2404.17098
+[S2]: Angkan P, Behinaein B, Mahmud Z, Bhatti A, Rodenburg D, Hungler P, Etemad A. *Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines*. IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024. Preprint, version 2. https://arxiv.org/abs/2304.04273
+[S3]: Angkan P. *CLARE: Cognitive Load Assessment in REaltime with Multimodal Data*. Data record with README, label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/H0AELT
+[S4]: Angkan P. *CL-Drive (Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines)*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/JJ2YZZ
+[S5]: Mousavi A, Nourbakhsh E, Sirjani MS, Xie M, Slavin R, Neely L, Davis J, Quarles J. *CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment*. arXiv, 2026. https://doi.org/10.48550/arXiv.2605.22774
+[S6]: Mousavi A, Sirjani MS, Nourbakhsh E, Xie M, Slavin R, Neely L, Davis J, Quarles J. *MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data*. arXiv, version 3, 2026. https://doi.org/10.48550/arXiv.2605.22775
+[S7]: Angkan P. *CL-Drive*. README with the folder structure. GitHub. https://github.com/Prithila05/CL-Drive
+[S8]: BHARATHRAJ-2996. *CL_DRIVE_EEG*. Notebook that reads the EEG and label files of CL-Drive. GitHub. https://github.com/BHARATHRAJ-2996/CL_DRIVE_EEG
+[S9]: shailendra-cloud. *cldrive-eeg-ecg-fusion*. Code that reads the EEG, ECG and label files of CL-Drive. GitHub. https://github.com/shailendra-cloud/shailendra-cloud-cldrive-eeg-ecg-fusion
+[S10]: harshitha689. *cognitive-load-classificcation*. Code that reads the files of CLARE. GitHub. https://github.com/harshitha689/cognitive-load-classificcation
+[S11]: m-ausm. *Clare-Cognitive-Load-Pipeline-v2*. Code that reads the files of CLARE. GitHub. https://github.com/m-ausm/Clare-Cognitive-Load-Pipeline-v2
+[S12]: Angkan P, Jalali A, Hungler P, Etemad A. *Multidomain EEG Representation Learning With Orthogonal Mapping and Attention-Based Fusion for Cognitive Load Classification*. IEEE Transactions on Human-Machine Systems 56(2):343-355, 2026. Preprint. https://arxiv.org/abs/2511.12394
+[S13]: Angkan P, Jalali A, Hungler P, Etemad A. *Graph-Based Learning of Spectro-Topographical EEG Representations with Gradient Alignment for Brain-Computer Interfaces* (GEEGA). ICASSP, 2026. https://arxiv.org/abs/2512.07820
+[S14]: Shah A, Wen Y, Hu R, Chen J, Contreras-Vidal J, Wu X, Fu X. *CogMoE: Signal-Quality-Guided Multimodal MoE for Cognitive Load Prediction*. ICLR, 2026. https://proceedings.iclr.cc/paper_files/paper/2026/hash/b360fd42ced877429882a2a68b4a4343-Abstract-Conference.html
+[S15]: Jeribi F, Khubrani MM. *MTEP: A Matched Temporal Evaluation Protocol for Cognitive Fatigue Detection from In-Task Self-Reports*. Diagnostics 16(21):3556, 2026. https://doi.org/10.3390/diagnostics16213556
+[S16]: Qiu R, Selvan R. *UniPhyNet: A Unified Network For Multimodal Physiological Raw Signal Classification*. IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2025. https://arxiv.org/abs/2507.14163
+[S17]: Paas FGWC. *Training Strategies for Attaining Transfer of Problem-Solving Skill in Statistics: A Cognitive-Load Approach*. Journal of Educational Psychology 84(4):429-434, 1992. https://doi.org/10.1037/0022-0663.84.4.429
 
-## Augmented reality (AR) app testing: tools, checklist and ten steps
+## Augmented reality app testing: tools, checklist and ten steps
 https://amirmousavi.info/research/augmented-reality-app-testing
 
 To test an augmented reality (AR) app, use a simulator for quick checks, replay recorded AR sessions for the tests that you repeat after each change, and use real phones before a release. ARCore, Google's AR framework, can record a session as camera video with motion sensor data and play it to the app in place of the live camera [@T1]. The test framework TARIPlay finds the screen areas in which a surface stays stable while such a recording plays, and sends taps and drags only there [@P1].
@@ -2333,238 +2297,274 @@ Measure the distance between the object and the plane in code, then look at scre
 [T35]: Unity. *AR Foundation*. Version 6.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.7/manual/index.html
 [T37]: Google. *WebXR*. ARCore documentation. https://developers.google.com/ar/develop/webxr
 
-## CLARE and CL-Drive datasets for cognitive load: files, tests and results
-https://amirmousavi.info/research/clare-cl-drive-datasets
+## Working memory for egocentric visual assistants
+https://amirmousavi.info/research/egocentric-working-memory
 
-CLARE and CL-Drive are two public datasets for estimating cognitive load, the demand that a task puts on working memory. The CLARE dataset comes from 24 people who did several computer tasks at once [@S1], and its public label files hold the ratings of 20 [@S3]. The CL-Drive dataset has 21 people who drove a car simulator [@S2]. Both hold signals of the heart (ECG), the brain (EEG), the skin (EDA) and the eyes (gaze), and a rating of mental effort every 10 seconds. Both are free for non-commercial use, and you can download them without a request [@S3; @S4].
+An egocentric visual assistant sees through a camera that its user wears, for example on smart glasses. Its working memory is the small store of what it keeps at hand, such as the names of the last objects it saw. A small store can keep more of what the user needs when the assistant selects what enters. In one test of the benchmark WM-Bench, a model lists the objects in each video frame, and the memory has room for seven names. When the memory admits only the first name of each list, the share of the named objects that it still holds when the user needs them is 0.369. When it admits every name, the share is 0.210 [@S1].
 
-### What did the two studies record? {#what What they are}
+### What is working memory in an AI assistant? {#definition Definition}
 
-In both studies, people rated their mental effort every 10 seconds, and this rating is the measure of cognitive load (also called mental workload). Sensors recorded four signals at the same time [@S1; @S2]:
+Working memory is the small store of information that an AI assistant keeps at hand while it helps with a task. It may hold object names, captions or image features (numbers that describe an image). The space is fixed, so a new item can push an old one out.
 
-- the electrocardiogram (ECG), the electrical signal of the heart
-- the electroencephalogram (EEG), the electrical signal of the brain
-- electrodermal activity (EDA), how well the skin conducts electricity
-- eye gaze: where the eyes look, how wide the pupils are and when the person blinks
+Choosing what to keep is hard: the camera sees many objects, and only the user's later actions show which of them mattered. [WM-Bench](https://amirmousavi.info/publications/wm-bench), a working memory benchmark by Mousavi and co-authors, measures this choice. A vision-language model (VLM), which reads images and text, names the objects in a video, frame by frame, and a memory with seven slots keeps some of the names. An object counts as needed if it was used before and is used again in the next five actions that start within thirty seconds. The two shares above are for a memory that removes the least recently used name when it is full [@S1].
 
-Researchers use the signals to train models, programs that learn from examples to tell low from high load. Mousavi and co-authors built two such models: [CogAdapt](https://amirmousavi.info/publications/cogadapt) reads the ECG, and [MambaGaze](https://amirmousavi.info/publications/mambagaze) reads the gaze. Below, each name stands for the model and for its paper.
+Table: Working memory is the small part of an assistant's memory that is always at hand. The times are a guide. The benchmark EgoStream, for example, uses shorter times: it links recall after up to 30 seconds with working memory and recall after more than 30 minutes with long-term memory [@S14].
+| Term | What it holds | How long | In an assistant |
+|:--|:--|:--|:--|
+| Perception output | what the model reports now | one frame | object names, captions, image features |
+| Working memory | a few items kept ready | seconds to minutes | a list or cache of fixed size |
+| Long-term memory | everything that was archived | hours to days | a database that is searched on demand |
+| Episodic memory | past events with their time and place [@S51] | hours to days | the part of long-term memory for "when" and "where" questions |
+| Semantic memory | facts about the world [@S71] | long term | "the scissors belong in the top drawer" |
+| Procedural memory | how to do things [@S71] | long term | the weights of the model and the program code of the assistant |
 
-Facts:
-24 and 21 | people in CLARE and CL-Drive [@S1; @S2]
-36 and 27 min | task time per person [@S1; @S2]
-9 | difficulty levels in each dataset [@S1; @S2]
-10 s | between two ratings on a scale from 1 to 9 [@S1; @S2]
+The assistant's working memory is what the system holds. The wearer's working memory is what the person has in mind. ProMemAssist, a system for smart glasses, models the wearer's working memory to choose the right moment for help [@S43]. Other guides on this site explain how sensors help to estimate how hard a person is thinking: [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) and [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg). ECG stands for electrocardiogram, a recording of the heart's electrical signal.
 
-### Should I use CLARE or CL-Drive? {#choose Comparison}
+### How does an assistant's working memory work? {#how How it works}
 
-Use CLARE for desk work with several tasks at once, and CL-Drive for driving. If both fit your question, look at two differences. First, the difficulty stays the same during a whole drive in CL-Drive. In CLARE, it changes every minute, so one recording shows how the signals follow the change [@S1; @S2]. Second, the heartbeat shows the load more clearly in CL-Drive: between low and high load, the mean time between heartbeats differs by 0.65 standard deviations there and by 0.21 in CLARE [@S5]. So start with CL-Drive for a study of heart signals.
+> Five steps lead from the camera to the answer, and each step can lose the object that the user needs.
 
-Table: CLARE and CL-Drive share sensor types, sampling rates and rating scale. They differ in task, session length, place of the EDA sensor and number of people. In this table, Hz is the number of samples (single measurements) per second. Sources [@S1; @S2; @S3; @S4], unless a row names another.
-| Property | CLARE | CL-Drive |
+1. **Perceive.** The VLM looks at sampled video frames and reports what it sees.
+2. **Admit.** The assistant lets some of these reports into its working memory, following an admission rule.
+3. **Retain or evict.** When the memory is full, the assistant removes (evicts) an item, following a replacement rule.
+4. **Archive and retrieve.** Items that were removed or never admitted go to long-term memory, and the assistant can bring them back.
+5. **Use.** The reader, a model that is often a VLM as well, receives the current frame and the remembered items. It answers a question or predicts the next step.
+
+![Diagram with four boxes from left to right: perception, working memory with seven slots, long-term memory and reader. An independent scorer below reads all four. Three kitchen frames on a six-second timeline show a bag that is not reported at 2 seconds, held at 2.75 seconds and no longer held at 5.18 seconds.](wm-bench/pipeline)
+Caption: The five steps in the benchmark WM-Bench, which scores each of them. The working memory box shows steps 2 and 3. In the example, a seven-name first-in, first-out memory drops the oldest name when it is full: it holds the name "bag" at 2.75 seconds and no longer at 5.18 seconds. Frames: EPIC-KITCHENS-100.
+
+Two signals help with step 3: how recently and how often an item appeared. Anderson and Schooler found in the New York Times, parents' speech and email that both predict whether an item is needed again, and that human memory follows the same pattern [@S52].
+
+### What should a wearable assistant remember? {#remember What to remember}
+
+A wearable assistant should remember the names of objects, their places, and events with their time.
+
+Table: The user's question determines what the assistant has to keep.
+| Question of the user | What the assistant keeps | Studied in |
 |:--|:--|:--|
-| Made at | Queen's University, Kingston, Canada | Same |
-| People | 24 in the study, 20 in the label files | 21 |
-| Task | Up to four computer tasks at once: monitoring, tracking, radio calls and fuel control (NASA's Multi-Attribute Task Battery, MATB-II) | Driving in a simulator, from a highway to a narrow alley |
-| Sessions per person | Four of nine minutes | Nine drives of three minutes |
-| Rest recording | Three minutes before the first session; for some people also two minutes before later sessions | Two minutes before each drive |
-| ECG | 512 Hz, Shimmer sensor, five electrodes on chest and abdomen | Same |
-| EEG | 256 Hz, Muse S headband, four channels | Same |
-| EDA | 128 Hz, two fingers | 128 Hz, left side of the abdomen |
-| Eye gaze | 50 Hz, Tobii Pro Glasses 2 | Same |
-| Rating | 1 to 9, spoken every 10 seconds | Same |
-| People in CogAdapt (ECG) [@S5] | 20 | 21 |
-| People in MambaGaze (gaze) [@S6] | 20 | 15 |
-| Share of 5-second pieces with high load (ratings 5 to 9) in CogAdapt [@S5] | 66.7% | 58.5% |
-| License | CC BY-NC 4.0 (non-commercial) | Same |
+| What do I need next? | names of the objects in use | WM-Bench [@S1] |
+| Where did I leave it? | the last place of each object | EMQA [@S61], OSNOM [@S12], RePin [@S63] |
+| Where is it from here? | places relative to the user | UCS-Bench [@S18] |
+| What did I do, and when? | events with their time | Ego4D [@S2], EgoMemReason [@S17] |
 
-### Which files are in the download? {#files Files}
+For the next step of a task, the objects in use served better than a list of everything one could touch. On forty-nine of the 101 recordings of WM-Bench, the VLM was asked only for the objects being handled or used. It reported 2.13 names per second, against 8.77 when it was asked for all touchable objects. A seven-name first-in, first-out memory then held 0.297 of all needed objects, up from 0.149, although the VLM named fewer of them (0.639 instead of 0.696) [@S1].
 
-Each dataset has six files: one RAR archive (a packed folder, like a ZIP file) for each signal, one for the labels, and a README [@S3; @S4]. The labels are the ratings, which a model learns to predict.
+Current models often miss the moments that are worth storing. In the benchmark ProactEgoMem, twelve models watched egocentric video of daily life, chose on their own which frames to keep, and then answered questions from these frames. With frames from the moments that people had marked, their accuracy was at least 20 points higher in 34 of 36 comparisons, one for each model and each of three tasks [@S78].
 
-Table: ECG is the largest archive in both datasets. Sizes as shown on the download pages [@S3; @S4].
-| Archive | CLARE | CL-Drive |
-|:--|---|---|
-| ECG.rar | 443.0 MB | 647.8 MB |
-| Gaze.rar | 169.0 MB | 285.1 MB |
-| EEG.rar | 128.9 MB | 143.6 MB |
-| EDA.rar | 99.1 MB | 150.1 MB |
-| Labels.rar | 4.9 KB | 4.5 KB |
-| All files | 840.1 MB | 1.2 GB |
+### Can LRU or FIFO serve as an assistant's memory? {#caches Cache policies}
 
-A signal archive has one folder per person, named by a four-digit number. The folder holds one CSV table for each session or drive and one for each rest recording [@S3; @S8; @S10].
+Yes: a memory with a fixed number of slots has the same problem as a cache, the small, fast store in a computer. When the store is full, the cache policy says which entry leaves.
 
-Table: The file name gives the session in CLARE and the difficulty level in CL-Drive. Sources: README files [@S3; @S7] and public code [@S8; @S9; @S10], unless a row names another.
-| Item | CLARE | CL-Drive |
+Table: Classic cache policies rank entries by arrival, recency, frequency or a mix of them.
+| Policy | Entry that leaves first | Signal |
 |:--|:--|:--|
-| EEG files | `eeg_data_exp_0` to `_3` | `eeg_data_level_1` to `_9` |
-| EEG at rest | `eeg_baseline_0` to `_3` | `eeg_baseline_level_1` to `_9` |
-| EEG columns | `TP9`, `AF7`, `AF8`, `TP10` | Same |
-| ECG files | `ecg_data_experiment_0` to `_3` | `ecg_data_level_1` to `_9` |
-| ECG columns: lead II, lead I and a chest lead (a lead is one electrical view of the heart) [@S5; @S9; @S10; @S11] | `ECG LL-RA CAL`, `ECG LA-RA CAL`, `ECG Vx-RL CAL` | LL-RA, LA-RA and Vx-RL, each raw and in millivolts |
-| Gaze files [@S3; @S4] | `gaze_data_experiment_0` to `_3` | `gaze_data_level_1` to `_9` |
-| Labels of one person, one row for every 10 seconds | 54 rows, columns `level_0` to `level_3` (one person has no `level_3`) | 18 rows, columns `time` and `lvl_1` to `lvl_9` |
+| FIFO (first in, first out) | the oldest entry | arrival order |
+| LRU (least recently used) | the entry unused for the longest time | recency |
+| LFU (least frequently used) | the entry used least often | frequency |
+| LRFU (least recently/frequently used) [@S56] | the entry with the lowest combined score for recent and frequent use | recency and frequency |
+| ARC (adaptive replacement cache) [@S58] | an old or a rarely used entry; the cache tunes the balance itself | recency and frequency |
 
-The label column `level_0` in CLARE holds the ratings of the first session. The number in its name is the session, not the difficulty level [@S3]. A rating describes the 10 seconds before it, so the first one covers seconds 0 to 10 [@S9; @S10].
+WM-Bench compared 54 memory policies, classic caches among them, on 101 egocentric recordings [@S1]. With seven names, FIFO and LRU held about the same share of the objects that were named and needed. An admission rule made a larger difference. With first-listed admission, the memory accepts only the name that the VLM lists first for each frame, and the share for LRU rose from 0.210 to 0.369. At 192 names, plain LRU held more than LRU with this rule, so the best choice depends on the size of the memory.
 
-Check two things when you open the files:
+A list of names can help or hurt the reader. WM-Bench measures how often the reader names the next object within three guesses when the VLM's current report leaves this object out. The share was 0.095 with LRFU and first-listed admission, and 0.030 with FIFO. Without any names from memory, it was 0.111, because the current frame can still show an object that the report leaves out. With seven names chosen from the user's future actions, it was 0.388. After irrelevant names had filled this list to 192, it was 0.085 [@S1]. The page on WM-Bench lists [the main comparisons with their intervals](https://amirmousavi.info/publications/wm-bench#results).
 
-- **Time stamps.** They are in seconds, and the first one can be far above 0: up to 130 in the CLARE gaze sessions [@S3], and about 120 in most CL-Drive drives, because the clock starts with the rest recording [@S4; @S8]. Subtract the first time stamp of a file from all its time stamps before you match the ratings.
-- **Empty rows.** Most rows of a gaze file are empty: 5.5% hold a gaze sample in CLARE [@S3] and 6.4% in CL-Drive [@S4]. The ECG, EDA and gaze files of CLARE share one list of time stamps, so each of them has empty rows [@S11]. In the ECG files of CL-Drive, about every other row is empty in each ECG column [@S9]. Drop the empty rows of each signal.
+### Which datasets and benchmarks test egocentric memory? {#datasets Datasets}
 
-### What do the ratings mean, and how do they become classes? {#ratings Ratings}
+The data comes in two forms: collections of egocentric video, filmed by a camera on the wearer, and benchmarks that add memory tasks to such video.
 
-People rated their mental effort on a nine-point scale by Paas [@S17]: 1 means very, very low, 5 neither low nor high, and 9 very, very high [@S1].
+Table: Ego4D covers daily life in nine countries, EPIC-KITCHENS-100 and HD-EPIC cover cooking in detail, and EgoLife follows six people for a week.
+| Video collection | Year | Size | Content and labels |
+|:--|---|:--|:--|
+| [Ego4D](https://ego4d-data.org/) [@S2] | 2022 | 3,670 hours, 931 wearers | daily life; narrations, episodic memory queries |
+| [EPIC-KITCHENS-100](https://epic-kitchens.github.io/) [@S3] | 2022 | 100 hours, 45 kitchens | unscripted cooking; 90K action segments |
+| [Ego-Exo4D](https://ego-exo4d-data.org/) [@S5] | 2024 | 1,286 hours, 740 people | skilled activities seen by the wearer and by outside cameras |
+| [Aria Everyday Activities](https://www.projectaria.com/datasets/aea/) [@S69] | 2024 | 143 sequences, 5 places | daily activities; speech, gaze and 3D paths |
+| [HD-EPIC](https://hd-epic.github.io/) [@S4] | 2025 | 41 hours, 9 kitchens | cooking with gaze and 3D kitchen models; 59K actions, 26K questions |
+| [EgoLife](https://egolife-ai.github.io/) [@S6] | 2025 | 300 hours, 6 people | one shared week with AI glasses; captions, transcripts, questions |
 
-To train a model that answers low or high, researchers cut the scale into groups of ratings, called classes. The CLARE authors put 5 on the high side, because many people said in interviews that 5 already felt relatively high [@S1].
+Table: Most of these benchmarks ask questions about earlier video, while WM-Bench scores what a small store holds.
+| Focus | Benchmark | Year | Size | What it tests |
+|:--|:--|---|:--|:--|
+| Recall over time | [EgoStream](https://coai-iplab.github.io/EgoStream/) [@S14] | 2026 | 2,245 questions | recall after set delays, for seven types of memory |
+| ^ | [EgoProbe](https://egoprobe.github.io/) [@S20] | 2026 | 1,137 questions on long gaps, 1,229 on similar events | recall over long gaps and among similar events |
+| ^ | [EgoMemReason](https://egomemreason.github.io/) [@S17] | 2026 | 500 questions | reasoning over a week of video |
+| ^ | [EgoDays](https://arxiv.org/abs/2612.32646) [@S77] | 2026 | 498.8 hours, 1,000 questions | telling similar days apart in 28 days of routine |
+| Everyday questions | [S-EMBER](https://github.com/facebookresearch/S-EMBER) [@S15] | 2026 | 388 hours, 9,448 questions | an answer and the moment that proves it, in smart-glasses video |
+| ^ | [SuperMemory-VQA](https://supermemory-vqa.github.io) [@S16] | 2026 | 52.9 hours, 4,853 questions | memory for objects, places, intentions and conversations |
+| ^ | [CapMem](https://arxiv.org/abs/2609.17688) [@S19] | 2026 | 33.7 hours, 1,000 questions | captions as episodic memory |
+| ^ | [TeleEgo](https://github.com/TeleAI-UAGI/TeleEgo) [@S13] | 2025 | 5 people, 3,291 questions | memory and understanding of video, audio and text |
+| Objects and places | [RePin](https://arxiv.org/abs/2612.01173) [@S63] | 2026 | 5,669 questions | which object was used and where it rests |
+| ^ | [UCS-Bench](https://github.com/cocowy1/UCS-Bench) [@S18] | 2026 | 170+ hours, 8.1K+ questions | where things are relative to the user |
+| ^ | [AMB](https://gabrielegoletto.github.io/AMEGO/) [@S11] | 2024 | 20K+ queries | order, overlap and timing of object use |
+| Use in later help | [StreamMemBench](https://github.com/landian60/StreamMemBench) [@S21] | 2026 | 6 people, 7 days | use of stored evidence in later tasks |
+| ^ | [MEMORA-Bench](https://aclanthology.org/2026.findings-emnlp.1211/) [@S75] | 2026 | 45 hours | correct recall, and plans based on what was remembered |
+| Acting without being asked | [ProactEgoMem](https://proactegomem.github.io/) [@S78] | 2026 | 22.47 hours, 1,500 questions | storing what signs and labels say, object states such as on or off, and object places |
+| ^ | [EgoServe](https://sitonggong.github.io/EgoServe-page/) [@S79] | 2026 | 128.5 hours, 3,437 moments for help | the right kind of help at the right moment, from the current view or from earlier events |
+| Two views | [EgoExoMem](https://arxiv.org/abs/2605.18734) [@S74] | 2026 | 2.6K questions | recall from the wearer's view and an outside view together |
+| The wearer | [EgoIntrospect](https://ego-introspect.github.io/) [@S76] | 2026 | 180 hours, 60 people | what the wearer feels, wants and remembers |
+|> A small store | [WM-Bench](https://amirmousavi.info/publications/wm-bench) [@S1] | 2026 | 101 recordings, 11.55 hours | which object names are kept, retrieved and used |
 
-Table: Counting a rating of 5 as low instead of high lowers the share of high load by 19 to 20 percentage points. Based on the label files: 4,254 ratings of 20 people in CLARE [@S3] and 3,312 ratings of 21 people in CL-Drive [@S4].
-| Classes | High load in CLARE | High load in CL-Drive | Used, for example, in |
-|:--|---|---|:--|
-| Low 1 to 4, high 5 to 9 | 71.1% | 58.9% | Dataset papers [@S1; @S2], CogAdapt [@S5], MambaGaze [@S6] |
-| Low 1 to 5, high 6 to 9 | 52.2% | 39.0% | Later EEG papers [@S12; @S13] |
-| Low 1 to 3, medium 4 to 6, high 7 to 9 | 30.2% | 22.0% | CL-Drive paper [@S2] |
+For general streaming video, which a model receives frame by frame, [StreamingBench](https://streamingbench.github.io/) [@S22] and [OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench) [@S23] test understanding while the video runs. [OVO-S-Bench](https://internlm.github.io/OVO-S-Bench/) [@S80] asks where things are and how places are laid out, also after they have left the view. [M3Eval](https://github.com/PKU-VaLuE-Lab/m3eval) [@S24] and [WorM](https://github.com/ZhangLab-DeepNeuroCogLab/WorM) [@S25] build on memory experiments from psychology. Several working memory benchmarks for language models use the n-back task, in which a model says whether the current item matches the one n steps earlier. On an n-back task with positions in a grid, the models Qwen2.5 and Qwen2.5-VL are more accurate when the grid is given as text than as an image [@S70].
 
-The rating counts in the figures of the dataset papers give other shares of high load (ratings 5 to 9): 68.8% in CLARE and 61.9% in CL-Drive [@S1; @S2]. A gap between your score and theirs can therefore come partly from the labels. Report the share in your own data.
+The [comparison on the WM-Bench page](https://amirmousavi.info/publications/wm-bench#comparison) covers six more benchmarks: SPACE and DeltaS for video, and WritePolicyBench, FiFA, Selective Memory Retention and What Eviction Destroys for AI agents [@S1].
 
-People use the scale differently. In CLARE, 25.5% of one person's ratings are 5 or higher, and another person has no rating below 5 [@S3].
+### How do vision-language models remember streaming video? {#methods Methods}
 
-### How do I prepare the recordings? {#prepare Preparation}
+Vision-language models keep only a limited part of the video. A stream can run without end, and a model that keeps every frame needs more and more time and memory [@S67]. Seven families of methods limit what is kept.
 
-After the steps below, a model can read the signal itself or measures such as heart rate and pupil size. The guides to [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg) and [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) explain these measures.
+Table: Methods differ in where the memory sits, inside the model or outside, and in what it holds.
+| Family | Idea | Examples |
+|:--|:--|:--|
+| Recent window | show the model only the latest frames | SimpleStream [@S35] |
+| Several stores | combine short-term and long-term stores | XMem [@S27], MovieChat [@S26], StreamChat [@S30] |
+| Compressed model state | shrink the key-value cache, in which a model keeps what it has read | StreamMem [@S32], InfiniPot-V [@S33], HERMES [@S34] |
+| Offloaded model state | store old states in main memory or on disk and reload those that fit the question | ReKV [@S31] |
+| Text memory | turn video into captions or names and search them | Encode-Store-Retrieve [@S44], Lando et al. [@S62] |
+| Object and place memory | track objects and where they were left | AMEGO [@S11], OSNOM [@S12], EMQA [@S61] |
+| Human-inspired memory | borrow forgetting curves, importance or event boundaries | MemoryBank [@S37], Generative Agents [@S38], EM-LLM [@S40] |
 
-1. **Choose people.** Keep everybody who has both ratings and the signal you study. Some drives are missing in CL-Drive: the paper names three people with four to six of the nine drives [@S2]. In the public files, three people have six or seven drives with EEG [@S8], and five have four to seven with gaze [@S4].
-2. **Check each recording.** In some CL-Drive drives, an ECG signal is empty or nearly empty [@S9]. In the CLARE gaze files, a position of -1 means that the eye tracker lost the eye. A pupil size of exactly 5.0 looks like a fill-in value, written when nothing was measured [@S3]. Treat both as missing. In the median session, the eye tracker lost the eye in 1.5% of the samples (77 sessions of 20 people). In ten sessions, it lost the eye in more than 20% of the samples, and in five other sessions, the pupil size is always 5.0 [@S3].
-3. **Mark or fill the gaps.** MambaGaze first notes which gaze values were measured. It then fills a gap with the last value and reads two more inputs: whether the value was measured, and the time since the last measurement [@S6]. CogAdapt drops ECG samples that are missing in all leads and sets other gaps to zero [@S5].
-4. **Make the time between samples equal.** MambaGaze uses 50 gaze samples per second [@S6]. CogAdapt converts the ECG to 500 samples per second and keeps frequencies from 0.5 to 40 Hz (cycles per second) [@S5].
-5. **Cut windows.** A window is a short piece of a recording with one label. MambaGaze uses 10 seconds, the time between two ratings [@S6]. CogAdapt uses 5 seconds and gives each window the rating of the 10-second interval in which the middle of the window lies [@S5].
-6. **Scale the values** so that people become comparable: subtract a mean and divide by a standard deviation. The CLARE paper takes both from the person's own signals [@S1], MambaGaze from the person's rest recording [@S6], and CogAdapt from each window [@S5]. For a test on new people, use the rest recording or the window. The mean of a whole recording also depends on data from after the window, which a model in live use does not have yet.
-7. **Balance the classes.** MambaGaze gives errors in the smaller class more weight in training [@S6].
+A recent window is a strong baseline. With only four recent frames, SimpleStream scored 67.7% on OVO-Bench and 80.59% on StreamingBench. HERMES, the best of the other streaming models in the same tests, scored 59.2% and 79.44% [@S35]. The memories in WM-Bench belong to the text family: they hold object names, and every policy receives the same recorded input [@S1].
 
-### How do I test a model on new people? {#testing New people}
+Memory tools for chat assistants, such as Mem0 and Hindsight, take facts out of conversations and find them again later [@S83; @S84]. A wearable assistant starts from video and sound instead [@S72]. The authors of StreamMemBench fed the recordings of EgoLife to eight memory systems as text: captions for the video and transcripts for the speech. Soon after a fact appeared in the text, they asked for help that depended on it. Run with three different language models, Mem0 used the fact in 18%, 26% and 35% of its first answers, and no system reached more than 42% in these runs [@S21].
 
-Split the data by person: the model learns from some people (the training data) and is tested on others (the test data). The usual test is leave-one-subject-out: a model trains on everybody except one person and is tested on that person, once for each person.
+### What does research on human memory add? {#human Human memory}
 
-A model that saw the test person in training can recognize the person and repeat that person's usual rating. In CL-Drive, a model that always gives a person's more frequent class would have 73.9% accuracy, the share of right answers. A model that always answers high would have 59.1% (both computed from the label files [@S4], means over 21 people).
+Working memory is a term from psychology. In 1968, Atkinson and Shiffrin described separate stores for short-term and long-term memory [@S49]. Baddeley and Hitch proposed a working memory with three parts in 1974 [@S45]. Baddeley later added the episodic buffer, a limited store that binds information from several sources [@S46]. People can hold only a few items at once. Miller wrote of seven, plus or minus two [@S48], and Cowan argued for three to five chunks, which are groups that a person remembers as one unit [@S47]. In visual working memory, Luck and Vogel found room for about four colors or orientations [@S50].
 
-In the next table, CNN (a convolutional network) and Transformer are neural networks, and XGBoost combines decision trees.
+AI systems borrow ideas from this research, such as separate short-term and long-term stores in XMem [@S27] and a forgetting curve in MemoryBank [@S37]. A fair test compares such an idea with its matched cache: a plain cache that uses the same information without the idea. In WM-Bench, eleven of sixteen cognitively inspired policies behaved as their original study or model predicts. With seven names, however, none of the sixteen held more than its matched cache. The mean difference in the held share, policy minus cache, was −0.084 [@S1].
 
-Table: Accuracy is lower on new people than in 10-fold cross-validation, which splits the data into ten parts and tests on each part once. Values in percent; classes 1 to 4 and 5 to 9. Shaded rows: models by Mousavi and co-authors.
-| Model | Signals | 10-fold | New people |
-|:--|:--|---|---|
-| CLARE | < | < | < |
-| CNN [@S1] | ECG | 78.45 | 63.28 |
-| Transformer [@S1] | All four | 85.58 | 72.70 |
-|> CogAdapt [@S5] | ECG | 81.3 | 73.6 |
-| CL-Drive | < | < | < |
-| XGBoost [@S2] | All four | 83.67 | 71.48 |
-|> CogAdapt [@S5] | ECG | 86.2 | 83.1 |
+### How do you evaluate an assistant's memory? {#evaluate Evaluation}
 
-In the 10-fold tests of CogAdapt and of the model CogMoE, the windows of one person are in several parts [@S5; @S14], so the model has already seen the test person. The ten parts can also be groups of people, as in the second test of the MambaGaze paper [@S6].
+Score each of the five steps on its own, because a wrong answer can start at any of them. To score the admission rule, compare the same memory with and without it [@S1].
 
-- **Add a model without sensors.** It shows how much the task alone tells about the rating. In CL-Drive, such a model knows only the driving level and the time within the drive. It has 73.7% accuracy on new people (classes 1 to 4 and 5 to 9) [@S15].
-- **Report macro-F1 beside accuracy.** Macro-F1 is the mean of the F1 scores of the classes: 100% is perfect, and both missed cases and false alarms lower it. A model that always answers high has a low macro-F1, because its F1 score for low load is 0.
-- **Choose without the test person's data:** the measures you compute, the length of training, and the threshold (the model score from which the answer is high). Only scaling may use that person's data (step 6 above).
-- **Keep each 10-second interval whole.** All data between two ratings share one label. When you split the recordings of one person, put all data of one interval in the training data or all in the test data.
+Table: Eleven measures separate errors of perception, memory, retrieval and use, and a twelfth gives the time per frame. In the first four rows, a needed object was used before and is used again in the next five actions that start within thirty seconds [@S1].
+| Question | Measure | How it is computed |
+|:--|:--|:--|
+| Did the model report the needed object? | Delivery Coverage [@S1] | share of the needed objects that were reported |
+| Is a reported object still held? | Retention after Delivery [@S1] | share of the needed and reported objects that are still held |
+| Is a needed object held now? | End-to-End Availability [@S1] | share of all needed objects that are held now |
+| Can the assistant bring it back? | Availability after retrieval [@S1] | share of all needed objects that are held or retrieved |
+| Does the reader name the next object? | hit@3 [@S1] | share of tests with the right object among three guesses |
+| How does recall change with time? | Accuracy by delay [@S14] | right answers per delay, while the answer is still true |
+| Does a similar event mislead the model? | Event-linked error rate [@S20] | share of questions answered with a detail from a similar event |
+| Can the assistant show the evidence? | Grounded QnA [@S15] | right answer and right time interval |
+| Does the answer come in time? | Real-Time Accuracy [@S13] | right answers inside a time window |
+| How long does a fact last? | Memory Persistence Time [@S13] | time from the first right answer to the first failure |
+| Did eviction cause the error? | Restore test [@S60] | the evidence is put back and the question asked again |
+| Does the assistant keep up with the camera? | Processing time per frame [@S14] | average seconds to process one frame of the video |
 
-### Which results are published? {#results Results}
+Five rules keep the comparison fair:
 
-The two tables below group the results by test and classes. Compare rows only within a group, and check first that people and windows match. For example, a CNN on ECG has 63.28% accuracy on new people in the CLARE paper and 73.5% in the CogAdapt paper [@S1; @S5]. Windows last 10 seconds, except in CogAdapt, where they last 5 [@S5]. All tests on new people here use leave-one-subject-out.
+- **Same input.** Give every method the same recorded reports, so that a difference comes from the memory [@S1].
+- **Time order.** Show the assistant only the past. LifeDialBench, which tests memory for continuous recordings of daily life, calls access to later data "temporal leakage" [@S59].
+- **Simple baselines.** Include FIFO, LRU and a recent window [@S1; @S35].
+- **Several sizes.** WM-Bench uses 7, 20, 64, 192 and 448 names [@S1].
+- **Whole recordings.** Keep complete recordings apart for the final test, and average over independent groups of recordings [@S1].
 
-The rows "Always answering high" are computed from the share of high load in CogAdapt's windows [@S5]. In the label files, the share is 71.1% for CLARE and 58.9% for CL-Drive [@S3; @S4]. Compare your macro-F1 only with these rows, the CogAdapt paper and the MambaGaze paper, because other papers may average F1 over the classes in another way. VGG and ResNet are CNNs.
+### How to build and test a working memory step by step {#steps Step by step}
 
-Table: CLARE. In the CLARE paper, the Transformer scores higher on new people with all four signals together than with any single signal. Values in percent; shaded rows: models by Mousavi and co-authors.
-| Paper and model | Signals | Accuracy | F1 |
-|:--|:--|---|---|
-| New people, classes 1-4 and 5-9 | < | < | < |
-| Always answering high | None | 66.7 | 40 |
-| CLARE paper, Transformer [@S1] | All four | 72.70 | 69.46 |
-| ^ | EEG | 67.77 | 57.03 |
-| ^ | ECG | 66.15 | 54.20 |
-| ^ | Gaze | 65.87 | 51.73 |
-| ^ | EDA | 63.73 | 54.43 |
-| CLARE paper, CNN [@S1] | EDA | 64.08 | 54.80 |
-| CogAdapt paper, CNN [@S5] | ECG | 73.5 | 51.4 |
-|> CogAdapt [@S5] | ECG | 73.6 | 62.6 |
-| MambaGaze paper, Transformer [@S6] | Gaze | 74.0 | 49.3 |
-|> MambaGaze [@S6] | Gaze | 77.1 | 59.2 |
-| New people, classes 1-5 and 6-9 | < | < | < |
-| Angkan et al., 2026 [@S12] | EEG | 74.96 | 61.62 |
-| GEEGA [@S13] | EEG | 73.29 | 60.68 |
-| 10-fold, classes 1-4 and 5-9 | < | < | < |
-| CLARE paper, Transformer [@S1] | All four | 85.58 | 81.18 |
-|> CogAdapt [@S5] | ECG | 81.3 | 78.5 |
+1. Write down which questions the assistant must answer and how long each fact has to last.
+2. Choose video that fits: EPIC-KITCHENS-100 or HD-EPIC for kitchens, Ego4D for daily life, EgoLife for a whole week. Ego4D asks for a license agreement before the download.
+3. Ask the VLM for the objects in use.
+4. Run the VLM once with this prompt and once with a prompt for all touchable objects, and save the reports with their times. Every later test replays these two files.
+5. Start with FIFO and LRU in a small memory, and add a recent window as a baseline.
+6. For a small memory, first add a rule for what enters, and test it with and without the prompt of step 3. Then try a more complex rule for what leaves. At 192 names, LRU held more without first-listed admission [@S1].
+7. To choose what leaves, combine recency and frequency, as LRFU does.
+8. Archive what leaves and what was never admitted, and use the held items as cues to bring a few items back.
+9. Give the reader a short list only if it answers better with the list than without one.
+10. Score every step on recordings that you kept apart, with several memory sizes.
 
-Table: CL-Drive. In the CL-Drive paper, the VGG network scores higher on new people with EEG, ECG and EDA than with EEG alone. Values in percent; shaded rows: models by Mousavi and co-authors.
-| Paper and model | Signals | Accuracy | F1 |
-|:--|:--|---|---|
-| New people, classes 1-4 and 5-9 | < | < | < |
-| Always answering high | None | 58.5 | 37 |
-| CL-Drive paper, VGG [@S2] | EEG, ECG, EDA | 76.17 | 71.72 |
-| ^ | All four | 75.52 | 72.44 |
-| ^ | EEG | 70.70 | 64.22 |
-| UniPhyNet [@S16] | EEG, ECG, EDA | 73.94 | 74.59 |
-| CogAdapt paper, CNN [@S5] | ECG | 71.6 | 60.7 |
-|> CogAdapt [@S5] | ECG | 83.1 | 76.8 |
-| MambaGaze paper, CNN [@S6] | Gaze | 64.3 | 54.6 |
-|> MambaGaze [@S6] | Gaze | 69.4 | 51.5 |
-| New people, classes 1-5 and 6-9 | < | < | < |
-| Angkan et al., 2026 [@S12] | EEG | 75.40 | 66.00 |
-| GEEGA [@S13] | EEG | 74.64 | 64.53 |
-| New people, classes 1-3, 4-6 and 7-9 | < | < | < |
-| CL-Drive paper, ResNet [@S2] | EEG, ECG, gaze | 64.53 | 51.40 |
-| UniPhyNet [@S16] | EEG, ECG, EDA | 63.76 | 63.58 |
-| 10-fold, classes 1-4 and 5-9 | < | < | < |
-| CL-Drive paper, XGBoost [@S2] | All four | 83.67 | 82.05 |
-| CogMoE [@S14] | All four | 94.52 | 93.25 |
-|> CogAdapt [@S5] | ECG | 86.2 | 86.0 |
+### Questions and answers {#questions Questions}
 
-Averaged over the two datasets, MambaGaze has the highest macro-F1 of the ten models in its paper (arXiv version 3): 55.3%, against 54.3% for the next model [@S6]. On CL-Drive alone, the CNN has the highest macro-F1 [@S6].
+### What is the difference between working memory and long-term memory in an AI assistant?
+Working memory is small and always at hand, while long-term memory stores much more and has to be searched. For a language model, the context window (the text and images that it can read at once) is the closest match to working memory. On the 101 recordings of WM-Bench, retrieval from long-term memory raised the share of all needed objects available from 0.170 to 0.375 for a seven-name FIFO working memory [@S1].
 
-### How do I download and cite the datasets? {#download Download}
+### Do large language models have a working memory?
+Only in a loose sense: the context window works like one, but the model keeps nothing from one request to the next [@S71]. Huang and co-authors told 17 models to think of a number from one to ten and asked, in separate conversations, whether it was one, two and so on. Most models said no almost every time, as if they had no number in mind [@S81]. Models also confuse old values with new ones: the more often a text changed the value of an entry, the less often they returned the last value, and most errors were old values [@S82].
 
-Download [CLARE](https://doi.org/10.5683/SP3/H0AELT) and [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) from Borealis, a Canadian repository for research data. All files are public. For each dataset, you can download the six files together as one ZIP file, with the RAR archives inside, or one by one.
+### Is episodic memory the same as working memory?
+No. Episodic memory is about past events: what happened, where and when [@S51]. Ego4D tests it with questions about the wearer's own earlier video [@S2]. Working memory is what the assistant holds now for the current task.
 
-The license, CC BY-NC 4.0, lets you use and share the data for non-commercial purposes if you give credit [@S3; @S4]. Cite the paper and the data record (full titles in the source list):
+### Can smart glasses remember where I left my keys?
+Partly. In research, EMQA asks an assistant where an object was last seen [@S61], and OSNOM tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
 
-- **CLARE paper:** Bhatti et al., IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025, [doi.org/10.1109/TCDS.2025.3555517](https://doi.org/10.1109/TCDS.2025.3555517)
-- **CLARE data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/H0AELT](https://doi.org/10.5683/SP3/H0AELT)
-- **CL-Drive paper:** Angkan et al., IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024, [doi.org/10.1109/TITS.2023.3345846](https://doi.org/10.1109/TITS.2023.3345846)
-- **CL-Drive data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/JJ2YZZ](https://doi.org/10.5683/SP3/JJ2YZZ)
+### Why does an assistant not store everything?
+Space is limited, and a model makes poorer use of a list that contains many irrelevant names. WM-Bench built a good list of seven names from the user's future actions. With this list, the share of test moments at which the reader found the next object within three guesses was 0.388. After irrelevant names had filled the list to 192, the share was 0.085 [@S1].
 
-### What else should I know? {#questions Questions}
+A system can also save space before anything is stored. A prototype for augmented reality glasses kept six color images from 648 observations in a recording of 131 seconds [@S73].
 
-### How many people are in CLARE: 24, 20 or 19?
-The study had 24 people [@S1]. The public label files hold ratings of 20 [@S3], and CogAdapt and MambaGaze use 20 people [@S5; @S6]. In a later paper, authors of the dataset count 19 people with public data [@S12]. Count the people in your download, and report that number.
+### Which cache policy should I start with?
+For a small memory, start with LRU or FIFO and add a rule for what may enter. In WM-Bench, admitting only the name that the model lists first for each frame raised the held share of the named and needed objects from 0.210 to 0.369 for a seven-name LRU memory. At 192 names, plain LRU held more [@S1]. A policy that mixes recency and frequency, such as LRFU, is a good next step.
 
-### Does CLARE give the difficulty of each minute?
-For the first session, yes: the difficulty rises from level 1 to level 9, one level per minute [@S1]. For the other three sessions, no: the nine levels come in a mixed order [@S1], and the label files hold only the ratings [@S3]. Use the ratings as labels.
-
-### Can I train on one dataset and test on the other?
-In part from CLARE to CL-Drive, and hardly in the other direction. CogAdapt trained on CLARE reaches a macro-F1 of 58.9% on CL-Drive, against 76.8% when it is trained on CL-Drive itself [@S5]. Trained on CL-Drive, it reaches 45.1% on CLARE, against 62.6% when it is trained on CLARE itself [@S5]. The 45.1% is close to the 40% of always answering high, so include recordings from your own setting in the training data.
-
-### Is there code for CLARE and CL-Drive on GitHub?
-Yes, from other people: public code reads the files of CLARE [@S10; @S11] and of CL-Drive [@S8; @S9]. The dataset authors have a page for [CLARE](https://github.com/Prithila05/CLARE) and one for [CL-Drive](https://github.com/Prithila05/CL-Drive), with the folder structure and the link to the download.
-
-### Are there other datasets for cognitive load?
-Yes. The guide to cognitive load from ECG compares [datasets with heart signals](https://amirmousavi.info/research/cognitive-load-ecg#datasets), and the guide to mental workload from gaze data compares [eye-tracking datasets](https://amirmousavi.info/research/mental-workload-gaze-data#datasets).
+### Which benchmark should I use for egocentric memory?
+Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how recall changes with delay [@S14]. The page on WM-Bench explains [how the two differ](https://amirmousavi.info/publications/wm-bench#how-does-wm-bench-differ-from-egostream). S-EMBER fits systems that must show evidence in smart-glasses video [@S15]. EgoMemReason fits reasoning over a week [@S17], and EgoDays fits daily routines: the best memory method is right on 43.4% of its questions, and a model that gets the video frames with the answer is right on 77.7% [@S77].
 
 ### Sources {#sources}
 
-[S1]: Bhatti A, Angkan P, Behinaein B, Mahmud Z, Rodenburg D, Braund H, Mclellan PJ, Ruberto A, Harrison G, Wilson D, Szulewski A, Howes D, Etemad A, Hungler P. *CLARE: Cognitive Load Assessment in Real-Time With Multimodal Data*. IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025. Preprint, version 2. https://arxiv.org/abs/2404.17098
-[S2]: Angkan P, Behinaein B, Mahmud Z, Bhatti A, Rodenburg D, Hungler P, Etemad A. *Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines*. IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024. Preprint, version 2. https://arxiv.org/abs/2304.04273
-[S3]: Angkan P. *CLARE: Cognitive Load Assessment in REaltime with Multimodal Data*. Data record with README, label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/H0AELT
-[S4]: Angkan P. *CL-Drive (Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines)*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/JJ2YZZ
-[S5]: Mousavi A, Nourbakhsh E, Sirjani MS, Xie M, Slavin R, Neely L, Davis J, Quarles J. *CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment*. arXiv, 2026. https://doi.org/10.48550/arXiv.2605.22774
-[S6]: Mousavi A, Sirjani MS, Nourbakhsh E, Xie M, Slavin R, Neely L, Davis J, Quarles J. *MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data*. arXiv, version 3, 2026. https://doi.org/10.48550/arXiv.2605.22775
-[S7]: Angkan P. *CL-Drive*. README with the folder structure. GitHub. https://github.com/Prithila05/CL-Drive
-[S8]: BHARATHRAJ-2996. *CL_DRIVE_EEG*. Notebook that reads the EEG and label files of CL-Drive. GitHub. https://github.com/BHARATHRAJ-2996/CL_DRIVE_EEG
-[S9]: shailendra-cloud. *cldrive-eeg-ecg-fusion*. Code that reads the EEG, ECG and label files of CL-Drive. GitHub. https://github.com/shailendra-cloud/shailendra-cloud-cldrive-eeg-ecg-fusion
-[S10]: harshitha689. *cognitive-load-classificcation*. Code that reads the files of CLARE. GitHub. https://github.com/harshitha689/cognitive-load-classificcation
-[S11]: m-ausm. *Clare-Cognitive-Load-Pipeline-v2*. Code that reads the files of CLARE. GitHub. https://github.com/m-ausm/Clare-Cognitive-Load-Pipeline-v2
-[S12]: Angkan P, Jalali A, Hungler P, Etemad A. *Multidomain EEG Representation Learning With Orthogonal Mapping and Attention-Based Fusion for Cognitive Load Classification*. IEEE Transactions on Human-Machine Systems 56(2):343-355, 2026. Preprint. https://arxiv.org/abs/2511.12394
-[S13]: Angkan P, Jalali A, Hungler P, Etemad A. *Graph-Based Learning of Spectro-Topographical EEG Representations with Gradient Alignment for Brain-Computer Interfaces* (GEEGA). ICASSP, 2026. https://arxiv.org/abs/2512.07820
-[S14]: Shah A, Wen Y, Hu R, Chen J, Contreras-Vidal J, Wu X, Fu X. *CogMoE: Signal-Quality-Guided Multimodal MoE for Cognitive Load Prediction*. ICLR, 2026. https://proceedings.iclr.cc/paper_files/paper/2026/hash/b360fd42ced877429882a2a68b4a4343-Abstract-Conference.html
-[S15]: Jeribi F, Khubrani MM. *MTEP: A Matched Temporal Evaluation Protocol for Cognitive Fatigue Detection from In-Task Self-Reports*. Diagnostics 16(21):3556, 2026. https://doi.org/10.3390/diagnostics16213556
-[S16]: Qiu R, Selvan R. *UniPhyNet: A Unified Network For Multimodal Physiological Raw Signal Classification*. IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2025. https://arxiv.org/abs/2507.14163
-[S17]: Paas FGWC. *Training Strategies for Attaining Transfer of Problem-Solving Skill in Statistics: A Cognitive-Load Approach*. Journal of Educational Psychology 84(4):429-434, 1992. https://doi.org/10.1037/0022-0663.84.4.429
+[S1]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
+[S2]: Grauman K, et al. *Ego4D: Around the World in 3,000 Hours of Egocentric Video*. CVPR, 18973-18990, 2022. https://doi.org/10.1109/CVPR52688.2022.01842
+[S3]: Damen D, Doughty H, Farinella GM, Furnari A, et al. *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*. International Journal of Computer Vision 130(1), 33-55, 2022. https://doi.org/10.1007/s11263-021-01531-2
+[S4]: Perrett T, Darkhalil A, Sinha S, et al. *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*. CVPR, 23901-23913, 2025. https://doi.org/10.1109/CVPR52734.2025.02226
+[S5]: Grauman K, Westbury A, Torresani L, et al. *Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives*. CVPR, 2024. https://arxiv.org/abs/2311.18259
+[S6]: Yang J, Liu S, Guo H, et al. *EgoLife: Towards Egocentric Life Assistant*. arXiv:2503.03803, 2025. https://arxiv.org/abs/2503.03803
+[S11]: Goletto G, Nagarajan T, Averta G, Damen D. *AMEGO: Active Memory from Long EGOcentric Videos*. ECCV, 92-110, 2024. https://doi.org/10.1007/978-3-031-72624-8_6
+[S12]: Plizzari C, Goel S, Perrett T, Chalk J, Kanazawa A, Damen D. *Spatial Cognition from Egocentric Video: Out of Sight, Not Out of Mind*. 3DV, 2025. https://arxiv.org/abs/2404.05072
+[S13]: Yan J, Ren R, Liu J, et al. *TeleEgo: Benchmarking Egocentric AI Assistants in the Wild*. arXiv:2510.23981, 2025. https://arxiv.org/abs/2510.23981
+[S14]: Forte R, Lando G, Furnari A. *EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision*. NeurIPS, 2026. https://arxiv.org/abs/2605.31557
+[S15]: Wang X, Zhao X, Rodriguez P, et al. *S-EMBER: A Large-Scale Benchmark for Streaming Egocentric Memory Retrieval*. arXiv:2607.02689, 2026. https://arxiv.org/abs/2607.02689
+[S16]: Alam S, Siam SI, Proulx MJ, Fort J, Newcombe R, Kim HJ, et al. *SuperMemory-VQA: An Egocentric Visual Question-Answering Benchmark for Long-Horizon Memory*. arXiv:2606.00825, 2026. https://arxiv.org/abs/2606.00825
+[S17]: Wang Z, Zhang Y, Yu S, et al. *EgoMemReason: A Memory-Driven Reasoning Benchmark for Long-Horizon Egocentric Video Understanding*. COLM, 2026. https://arxiv.org/abs/2605.09874
+[S18]: Wang Y, Xiao J, Lyu H, et al. *Keep It in Mind: User Centric Continual Spatial Intelligence Reasoning in Egocentric Video Streams*. ICML, 2026. https://arxiv.org/abs/2606.15200
+[S19]: Liang D, Xie Y, Huang Y, et al. *CapMem: A Benchmark for Caption-Based Episodic Memory in Egocentric Video*. EMNLP, 2026. https://arxiv.org/abs/2609.17688
+[S20]: Pang H, Fu Y, Wang Y, et al. *EgoProbe: Benchmarking Long-Range and Exact Memory in Streaming Egocentric Videos*. arXiv:2610.17128, 2026. https://arxiv.org/abs/2610.17128
+[S21]: Liu G, Ren Y, Gu H, et al. *StreamMemBench: Streaming Evaluation of Agent Memory for Future-Oriented Assistance*. Findings of EMNLP, 20947-20960, 2026. https://doi.org/10.18653/2026.findings-emnlp.992
+[S22]: Lin J, Fang Z, Chen C, et al. *StreamingBench: Assessing the Gap for MLLMs to Achieve Streaming Video Understanding*. arXiv:2411.03628, 2024. https://arxiv.org/abs/2411.03628
+[S23]: Niu J, Li Y, Miao Z, et al. *OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?* CVPR, 18902-18913, 2025. https://arxiv.org/abs/2501.05510
+[S24]: Huang J, Liu R, Sun S, et al. *M3Eval: Multi-Modal Memory Evaluation through Cognitively-Grounded Video Tasks*. arXiv:2606.05008, 2026. https://arxiv.org/abs/2606.05008
+[S25]: Sikarwar A, Zhang M. *Decoding the Enigma: Benchmarking Humans and AIs on the Many Facets of Working Memory*. NeurIPS, 2023. https://arxiv.org/abs/2307.10768
+[S26]: Song E, Chai W, Wang G, et al. *MovieChat: From Dense Token to Sparse Memory for Long Video Understanding*. CVPR, 2024. https://arxiv.org/abs/2307.16449
+[S27]: Cheng HK, Schwing AG. *XMem: Long-Term Video Object Segmentation with an Atkinson-Shiffrin Memory Model*. ECCV, 640-658, 2022. https://doi.org/10.1007/978-3-031-19815-1_37
+[S30]: Xiong H, Yang Z, Yu J, et al. *Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge*. ICLR, 2025. https://arxiv.org/abs/2501.13468
+[S31]: Di S, Yu Z, Zhang G, et al. *Streaming Video Question-Answering with In-context Video KV-Cache Retrieval*. ICLR, 2025. https://arxiv.org/abs/2503.00540
+[S32]: Yang Y, Zhao Z, Shukla SN, et al. *StreamMem: Query-Agnostic KV Cache Memory for Streaming Video Understanding*. arXiv:2508.15717, 2025. https://arxiv.org/abs/2508.15717
+[S33]: Kim M, Shim K, Choi J, Chang S. *InfiniPot-V: Memory-Constrained KV Cache Compression for Streaming Video Understanding*. NeurIPS, 2025. https://arxiv.org/abs/2506.15745
+[S34]: Zhang H, Yang S, Fu J, Ng SK, Qiu X. *HERMES: KV Cache as Hierarchical Memory for Efficient Streaming Video Understanding*. ACL, 2026. https://aclanthology.org/2026.acl-long.381
+[S35]: Shen Y, Tian S, Yang J, Liu Z. *A Simple Baseline for Streaming Video Understanding*. arXiv:2604.02317, 2026. https://arxiv.org/abs/2604.02317
+[S37]: Zhong W, Guo L, Gao Q, Ye H, Wang Y. *MemoryBank: Enhancing Large Language Models with Long-Term Memory*. AAAI 38(17), 19724-19731, 2024. https://doi.org/10.1609/aaai.v38i17.29946
+[S38]: Park JS, O'Brien J, Cai CJ, Morris MR, Liang P, Bernstein MS. *Generative Agents: Interactive Simulacra of Human Behavior*. UIST, 2023. https://doi.org/10.1145/3586183.3606763
+[S40]: Fountas Z, Benfeghoul MA, Oomerjee A, et al. *Human-inspired Episodic Memory for Infinite Context LLMs*. ICLR, 2025. https://arxiv.org/abs/2407.09450
+[S43]: Pu K, Zhang T, Sendhilnathan N, Freitag S, Sodhi R, Jonker TR. *ProMemAssist: Exploring Timely Proactive Assistance Through Working Memory Modeling in Multi-Modal Wearable Devices*. UIST, 2025. https://doi.org/10.1145/3746059.3747770
+[S44]: Shen J, Dudley J, Kristensson PO. *Encode-Store-Retrieve: Augmenting Human Memory through Language-Encoded Egocentric Perception*. arXiv:2308.05822, 2023. https://arxiv.org/abs/2308.05822
+[S45]: Baddeley AD, Hitch G. *Working Memory*. Psychology of Learning and Motivation, 47-89, 1974. https://doi.org/10.1016/S0079-7421(08)60452-1
+[S46]: Baddeley A. *The episodic buffer: a new component of working memory?* Trends in Cognitive Sciences 4(11), 417-423, 2000. https://doi.org/10.1016/S1364-6613(00)01538-2
+[S47]: Cowan N. *The magical number 4 in short-term memory: A reconsideration of mental storage capacity*. Behavioral and Brain Sciences 24(1), 87-114, 2001. https://doi.org/10.1017/S0140525X01003922
+[S48]: Miller GA. *The magical number seven, plus or minus two: Some limits on our capacity for processing information*. Psychological Review 63(2), 81-97, 1956. https://doi.org/10.1037/h0043158
+[S49]: Atkinson RC, Shiffrin RM. *Human Memory: A Proposed System and its Control Processes*. Psychology of Learning and Motivation, 89-195, 1968. https://doi.org/10.1016/S0079-7421(08)60422-3
+[S50]: Luck SJ, Vogel EK. *The capacity of visual working memory for features and conjunctions*. Nature 390(6657), 279-281, 1997. https://doi.org/10.1038/36846
+[S51]: Tulving E. *Episodic Memory: From Mind to Brain*. Annual Review of Psychology 53(1), 1-25, 2002. https://doi.org/10.1146/annurev.psych.53.100901.135114
+[S52]: Anderson JR, Schooler LJ. *Reflections of the Environment in Memory*. Psychological Science 2(6), 396-408, 1991. https://doi.org/10.1111/j.1467-9280.1991.tb00174.x
+[S56]: Lee D, Choi J, Kim JH, Noh SH, Min SL, Cho Y, Kim CS. *LRFU: a spectrum of policies that subsumes the least recently used and least frequently used policies*. IEEE Transactions on Computers 50(12), 1352-1361, 2001. https://doi.org/10.1109/TC.2001.970573
+[S58]: Megiddo N, Modha DS. *ARC: A Self-Tuning, Low Overhead Replacement Cache*. USENIX FAST, 2003. https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache
+[S59]: Zheng J, Liu Z, Shen Z, et al. *Evaluating Memory Capability in Continuous Lifelog Scenario*. Findings of ACL, 2026. https://arxiv.org/abs/2604.11182
+[S60]: Shen C. *What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory*. arXiv:2609.08279, 2026. https://arxiv.org/abs/2609.08279
+[S61]: Datta S, Dharur S, Cartillier V, et al. *Episodic Memory Question Answering*. CVPR, 2022. https://arxiv.org/abs/2205.01652
+[S62]: Lando G, Forte R, Farinella GM, Furnari A. *How Far Can Off-the-Shelf Multimodal Large Language Models Go in Online Episodic Memory Question Answering?* arXiv:2506.16450, 2025. https://arxiv.org/abs/2506.16450
+[S63]: Jia W, Kim J, Rehg JM. *RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video*. arXiv:2612.01173, 2026. https://arxiv.org/abs/2612.01173
+[S67]: Xu R, Xiao G, Chen Y, He L, Lu Y, Han S. *StreamingVLM: Real-Time Understanding for Infinite Video Streams*. ICLR, 2026. https://arxiv.org/abs/2510.09608
+[S69]: Lv Z, Charron N, Moulon P, et al. *Aria Everyday Activities Dataset*. arXiv:2402.13349, 2024. https://arxiv.org/abs/2402.13349
+[S70]: Liang S, Zhu H, Wang W, Zhou D. *Can Vision Replace Text in Working Memory? Evidence from Spatial n-Back in Vision-Language Models*. arXiv:2602.04355, 2026. https://arxiv.org/abs/2602.04355
+[S71]: Sumers TR, Yao S, Narasimhan K, Griffiths TL. *Cognitive Architectures for Language Agents*. arXiv:2309.02427, 2023. https://arxiv.org/abs/2309.02427
+[S72]: Chen Y, Xiao B, Zhao Y, et al. *LightMem-Ego: Your AI Memory for Everyday Life*. arXiv:2607.11487, 2026. https://arxiv.org/abs/2607.11487
+[S73]: Zhu T, Huang D. *Spatial Memory for AR Glasses: Hierarchical Visual Acquisition and Source-Linked Recall*. arXiv:2611.04494, 2026. https://arxiv.org/abs/2611.04494
+[S74]: Liu R, Zheng J, Chen Y, et al. *EgoExoMem: Cross-View Memory Reasoning over Synchronized Egocentric and Exocentric Videos*. arXiv:2605.18734, 2026. https://arxiv.org/abs/2605.18734
+[S75]: Yu Z, Yuan X, Zhang C. *MEMORA: Embodied Action Memory from Egocentric Videos for Reasoning and Planning*. Findings of EMNLP, 2026. https://aclanthology.org/2026.findings-emnlp.1211/
+[S76]: Wang Z, Liu C, Tjitrahardja E, et al. *EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning*. arXiv:2605.17262, 2026. https://arxiv.org/abs/2605.17262
+[S77]: Park J, Jang H, Lim S, et al. *Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences*. arXiv:2612.32646, 2026. https://arxiv.org/abs/2612.32646
+[S78]: Liao R, Kokowski M, Sun X, et al. *ProactEgoMem: Benchmarking Proactive Memory in Streaming Egocentric Video*. arXiv:2610.30089, 2026. https://arxiv.org/abs/2610.30089
+[S79]: Gong S, Yan T, Kang C, et al. *Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos*. ECCV, 156-174, 2026. https://arxiv.org/abs/2607.11523
+[S80]: Li Y, Liu P, Zang Y, et al. *OVO-S-Bench: A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs*. EMNLP, 53894-53941, 2026. https://arxiv.org/abs/2606.03890
+[S81]: Huang J, Sun K, Wang W, Dredze M. *On the Failure of Latent State Persistence in Large Language Models*. arXiv:2505.10571, 2025. https://arxiv.org/abs/2505.10571
+[S82]: Wang C, Sun JV. *Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length*. COLM, 322-349, 2026. https://arxiv.org/abs/2506.08184
+[S83]: Chhikara P, Khant D, Aryan S, Singh T, Yadav D. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. ECAI, 2993-3000, 2025. https://arxiv.org/abs/2504.19413
+[S84]: Latimer C, Boschi N, Neeser A, et al. *Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects*. ACL System Demonstrations, 275-285, 2026. https://aclanthology.org/2026.acl-demo.27/
 

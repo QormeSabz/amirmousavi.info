@@ -10,8 +10,10 @@ EP  - 3923
 PB  - ACM
 DO  - 10.1145/3744916.3787817
 UR  - https://doi.org/10.1145/3744916.3787817
-KW  - Augmented reality
+KW  - Augmented reality testing
+KW  - AR GUI testing
 KW  - Automated testing
+KW  - Record and replay
 KW  - ARCore
 KW  - Playback videos
 KW  - Code coverage

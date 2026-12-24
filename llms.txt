@@ -17,9 +17,9 @@
 ## Research guides
 - [Cognitive load assessment using ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg): Heart rate usually rises and most HRV measures fall with cognitive load. Compare 31 public ECG and PPG datasets, six methods and tests on new people.
 - [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data): Pupil size rises with mental workload in most studies. Compare eye-tracking measures, 14 public datasets, handling of missing gaze data and tests on new people.
-- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory can keep more needed objects if it selects what enters.
-- [Augmented reality (AR) app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 16 tools compared, ten steps for Android and 97 public recordings.
 - [CLARE and CL-Drive datasets for cognitive load: files, tests and results](https://amirmousavi.info/research/clare-cl-drive-datasets): CLARE (24 people, multitasking) and CL-Drive (21 people, driving): heart (ECG), brain (EEG), skin (EDA) and eye-gaze data with a load rating every 10 seconds.
+- [Augmented reality app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 16 tools compared, ten steps for Android and 97 public recordings.
+- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory can keep more needed objects if it selects what enters.
 
 ## Pages
 - [Home](https://amirmousavi.info/)
@@ -31,6 +31,7 @@
 - [Awards](https://amirmousavi.info/awards)
 - [News](https://amirmousavi.info/news)
 - [Gallery](https://amirmousavi.info/gallery)
+- [About](https://amirmousavi.info/about)
 
 ## Profiles
 - [Google Scholar](https://scholar.google.com/citations?user=e_YfmUIAAAAJ&hl=en)
