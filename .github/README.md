@@ -15,6 +15,10 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 
 ### AR and VR testing
 - [Augmented reality app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing)
+- [AR GUI testing: automated tests through the interface of an AR app](https://amirmousavi.info/research/ar-gui-testing)
+- [AR playback: how to record and replay AR sessions](https://amirmousavi.info/research/ar-playback)
+- [VR testing: how to test virtual reality apps and their GUI](https://amirmousavi.info/research/vr-testing)
+- [Testing AR and VR apps: methods, tools and test cases](https://amirmousavi.info/research/ar-vr-testing)
 
 ### Memory for visual assistants
 - [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory)

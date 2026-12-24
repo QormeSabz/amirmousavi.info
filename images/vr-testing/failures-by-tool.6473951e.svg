@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Arial,Liberation Sans,Roboto,sans-serif" font-size="15" fill="#252b32">
+<title>Different failures found in the same ten VR apps</title><rect width="640" height="330" fill="#fff"/>
+<text x="8" y="28" font-weight="700" font-size="19">Different failures found in the same ten VR apps</text>
+<text x="8" y="52" fill="#59616b">20 minutes per app; XRintTest and VRExplorer 10 minutes</text>
+<text x="8" y="89" font-weight="700">UltraInstinctVR</text><text x="8" y="107" fill="#59616b" font-size="14">checks the outcome</text><rect x="190" y="76" width="396.0" height="30" rx="4" fill="#2459a6"/><text x="596.0" y="97" font-weight="700" font-size="17">30</text>
+<text x="8" y="139" font-weight="700">VRGreed</text><text x="8" y="157" fill="#59616b" font-size="14">nearest object first</text><rect x="190" y="126" width="224.4" height="30" rx="4" fill="#c3d3ea"/><text x="424.4" y="147" font-weight="700" font-size="17">17</text>
+<text x="8" y="189" font-weight="700">VRGuide</text><text x="8" y="207" fill="#59616b" font-size="14">uncovers hidden objects</text><rect x="190" y="176" width="211.2" height="30" rx="4" fill="#c3d3ea"/><text x="411.2" y="197" font-weight="700" font-size="17">16</text>
+<text x="8" y="239" font-weight="700">XRintTest</text><text x="8" y="257" fill="#59616b" font-size="14">graph of interactions</text><rect x="190" y="226" width="171.6" height="30" rx="4" fill="#c3d3ea"/><text x="371.6" y="247" font-weight="700" font-size="17">13</text>
+<text x="8" y="289" font-weight="700">VRExplorer</text><text x="8" y="307" fill="#59616b" font-size="14">path on the scene map</text><rect x="190" y="276" width="105.6" height="30" rx="4" fill="#c3d3ea"/><text x="305.6" y="297" font-weight="700" font-size="17">8</text>
+<path d="M190 68V318" stroke="#59616b" stroke-width="1.4"/>
+</svg>

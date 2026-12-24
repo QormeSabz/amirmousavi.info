@@ -4,7 +4,7 @@ Amir Mousavi (also spelled Amir Moosavi) is a Ph.D. candidate in Computer Scienc
 
 In the Ph.D., Amir studies when smart glasses should help a person who is learning a hands-on task. One part is about predicting cognitive load, also called mental workload: how hard the person is thinking. CogAdapt estimates cognitive load from ECG, the electrical signal of the heart, with a foundation model that learned from hospital recordings. MambaGaze estimates mental workload from eye gaze data. Both were tested on new people in two public cognitive load datasets, CLARE and CL-Drive.
 
-Another part of the Ph.D. asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering.
+Another part of the Ph.D. asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods. It appeared at ICSE 2026, the International Conference on Software Engineering.
 
 The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
 
@@ -804,7 +804,7 @@ Table: The default thresholds keep recall above 92% in both counts. Cells compar
 ### Which playback videos are good for AR testing? {#videos Choosing videos}
 > Coverage is higher on videos in which the detected areas last longer.
 
-The paper relates coverage to eight properties of the nine videos with Spearman's rho, a rank correlation between −1 and 1. Branch coverage rises with plane duration, the average life span of the visible boxes (rho = 0.72). It falls with the size of the place (rho = −0.82) and is lower outdoors (rho = −0.71). Lighting has little relation with it (rho = 0.10). Compact scenes in which surfaces stay in view are therefore a good start for new recordings.
+The paper relates coverage to eight properties of the nine videos with Spearman's rho, a rank correlation between −1 and 1. Branch coverage rises with plane duration, the average life span of the visible boxes (rho = 0.72). It falls with the size of the place (rho = −0.82) and is lower outdoors (rho = −0.71). Lighting has little relation with it (rho = 0.10). Compact scenes in which surfaces stay in view are therefore a good start for new recordings. The guide to [AR playback](https://amirmousavi.info/research/ar-playback#timing) shows for each of the nine videos when a surface can be tapped.
 
 ![Heat map with four coverage types as rows and eight video properties as columns. Plane duration is dark red, with values from 0.69 to 0.72, and environment size is dark blue, with values from −0.73 to −0.82.](tariplay/video-factors)
 Caption: Coverage rises with plane duration and falls with environment size. Cells give Spearman's rho over nine videos, with the p-value in brackets. Exogenous factors describe the recorded place; endogenous factors describe the areas that TARIPlay found.
@@ -843,7 +843,7 @@ TARIPlay also draws the areas as a Gantt chart, a timeline that shows when and w
 TARIPlay runs the app on a recorded ARCore session and sends random taps and gestures only to surfaces that are visible, large and stable at that moment. On four open-source apps and nine recordings, it reached 55.80% mean branch coverage of AR-related code. The guide to [augmented reality app testing](https://amirmousavi.info/research/augmented-reality-app-testing) has a complete example test.
 
 ### Does Android Monkey work for testing AR apps?
-Monkey runs on AR apps, and its taps succeed in 96% to 99% of attempts. It cannot locate placed objects, so its drags succeed in 41% to 48%.
+Monkey runs on AR apps, and its taps succeed in 96% to 99% of attempts. It cannot locate placed objects, so its drags succeed in 41% to 48%. The guide to [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing) explains how a test can find them.
 
 ### What is a test opportunity in an AR playback video?
 A test opportunity is a screen area that stays visible, large and stable long enough to receive input: by default, at least 10% of the screen for at least two seconds.
@@ -3917,7 +3917,7 @@ ARCore can save the camera stream and the motion sensor data of a session to an 
 ![Three screenshots of an AR app. White marks cover a dark table top that fills the first screen, moves up in the second and is almost gone in the third, where the app asks for a new scan.](tariplay/plane-dynamics)
 Caption: Surfaces move and disappear within two seconds of a recording. White marks show the planes that ARCore detects.
 
-On iOS, record in Reality Composer, export the file, and choose it in Xcode under Scheme, Run, Options, ARKit, Replay data [@T4]. In a Unity build for Android, load a recording with `ARPlaybackManager.SetPlaybackDatasetUri()` from Google's package ARCore Extensions [@T3].
+On iOS, record in Reality Composer, export the file, and choose it in Xcode under Scheme, Run, Options, ARKit, Replay data [@T4]. In a Unity build for Android, load a recording with `ARPlaybackManager.SetPlaybackDatasetUri()` from Google's package ARCore Extensions [@T3]. The guide to [AR playback](https://amirmousavi.info/research/ar-playback) compares 13 ways to record and replay a session and has code for each platform.
 
 ### How do you automate an AR test on Android? {#steps Ten steps}
 
@@ -3982,7 +3982,7 @@ Table: Public data for testing AR and other XR apps.
 
 ### Research methods for automated AR testing {#research Research}
 
-A literature survey from 2025 covers 34 papers on software testing for XR. About 59% of them address VR and about 26% address AR [@P5].
+A literature survey from 2025 covers 34 papers on software testing for XR. About 59% of them address VR and about 26% address AR [@P5]. Two more guides cover [VR testing](https://amirmousavi.info/research/vr-testing) and the [differences between AR and VR testing](https://amirmousavi.info/research/ar-vr-testing).
 
 - **Random gestures.** ARTRIP sends each sequence of gestures to one small area of the screen. On four apps in a simulated scene, its method coverage is 2.3 to 10.3 percentage points higher than Monkey's [@P4].
 - **Playback-guided input.** TARIPlay finds stable surfaces in a recording and acts only there [@P1].
@@ -4058,7 +4058,7 @@ Start on a desktop with the Immersive Web Emulator, which simulates a headset, i
 No. The camera images are the same, but the detected surfaces can differ in number, time and place [@T2]. Repeat each test.
 
 ### Can Android Monkey test AR apps?
-Monkey runs on AR apps and finds crashes. In the TARIPlay study, 96% to 99% of its taps succeed, but fewer than half of its drags, because it cannot locate placed objects [@P1].
+Monkey runs on AR apps and finds crashes. In the TARIPlay study, 96% to 99% of its taps succeed, but fewer than half of its drags, because it cannot locate placed objects [@P1]. The guide to [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing) shows how a test finds a virtual object and taps it.
 
 ### Is Appium enough to test an AR app?
 No. Appium can lock the phone, move the app to the background and answer dialogs [@T29], but it does not control the room. It finds no surfaces, because they are in no layout [@P1], and it sets camera images and sensor values only on an Android emulator [@T29]. On a real Android phone, let Appium copy the recorded MP4 file to the phone, start the app with the path of the file (step 3), and tap at the places and times from step 4 [@T29].
@@ -4124,6 +4124,1356 @@ Measure the distance between the object and the plane in code, then look at scre
 [T34]: GameDriver. *XR Driver*. Product page. https://gamedriver.ai/products/xr-driver
 [T35]: Unity. *AR Foundation*. Version 6.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.7/manual/index.html
 [T37]: Google. *WebXR*. ARCore documentation. https://developers.google.com/ar/develop/webxr
+
+## AR GUI testing: automated tests through the interface of an AR app
+https://amirmousavi.info/research/ar-gui-testing
+
+AR GUI testing checks an augmented reality (AR) app through its graphical user interface (GUI): a script taps and drags on the screen like a user and checks what the app did. The script has to find three kinds of targets. It finds buttons and menus by name, as in any app. For a virtual object, such as a chair in the camera view, the app has to report the place, because no other program knows its 3D scene. A real surface, such as the floor, can be tapped only while the camera sees it, so the test replays a recorded session and looks up place and time. In four Android apps, 41% to 48% of random drags worked, against 92% to 96% of drags on surfaces found in recordings [@S1].
+
+### What does the GUI of an AR app consist of? {#parts Parts}
+> It has flat widgets on top of the camera picture, and virtual objects and real surfaces inside it.
+
+![Drawing of a phone that shows an AR app. A blue chair stands on a floor area with a dashed outline, and two buttons, Chair and Lamp, lie below. Labels name the tools for each target: UiAutomator, Espresso, XCUITest and Appium for the widget; AltTester, Airtest and, once the app lists the object for screen readers, UiAutomator, XCUITest and Appium for the virtual object; TARIPlay and AltTester for the real surface](ar-gui-testing/screen-targets)
+Caption: A tap can aim at a widget, a virtual object or a real surface, and different tools find each of them.
+
+A widget is a flat control such as a button or a menu. These tools can find one or more of the three targets:
+
+- **UiAutomator, Espresso, XCUITest and Appium** find an element by its name. UiAutomator and Espresso are Google's GUI test tools for Android, XCUITest is Apple's for iOS, and Appium drives UiAutomator and XCUITest from one script. UiAutomator, XCUITest and Appium read the accessibility tree, the list of elements that the system also gives to screen readers. Espresso reads the views inside an Android app [@S45].
+- **Airtest** looks for a small picture on the screen.
+- **AltTester** is a plugin for apps made with the 3D engine Unity.
+- **A vision-language model** is an AI model that answers questions about a picture.
+- **TARIPlay**, by Mousavi and Wang, searches a recorded AR session, which holds the camera picture and the motion data of the phone, for surfaces that a test can tap.
+
+Table: Only widgets can be found by name without extra work. Each row says how a tool finds the target or what it needs for that.
+| | Widget | Virtual object | Real surface |
+|:--|:--|:--|:--|
+| Example | "Add chair" button | Chair that stands on the floor | Floor, table top |
+| Where its position comes from | Layout of the app | 3D scene and position of the phone | Surface detection and position of the phone |
+| UiAutomator, XCUITest, Appium | Name, except for buttons drawn by a game engine | An entry that the app adds to the accessibility tree [@S2; @S46] | The same kind of entry |
+| Espresso | Name or text of the view | Position of the object, reported by the app | Position of the surface, reported by the app |
+| Airtest | Picture of the widget [@S3] | Picture of the object from a similar angle | Picture of a printed marker on the surface |
+| AltTester (Unity) | Name in the Unity scene [@S4] | The same | Object that Unity creates for each detected surface [@S5] |
+| Vision-language model | Description in words, plus a second model for the exact place [@S6] | The same | The same |
+|> TARIPlay | Used together with a layout tool | Surface on which the object stands | Recorded session, in which it finds screen areas with a start and an end time [@S1] |
+
+### Why is the layout tree not enough for an AR app? {#layout-tree Layout tree}
+> The layout tree lists the camera picture as one element, without the objects and surfaces in it.
+
+Android and iOS describe the visible screen as a tree of elements with names and positions. This is the accessibility tree that screen readers and most GUI test tools read. A standard button is in the tree because the system knows it. The app draws the camera picture and the virtual objects itself, with a graphics interface such as OpenGL or with a 3D engine, and the system does not know what they show.
+
+- **In Unity and Unreal apps**, the engine renders to one surface that fills the screen. Appium "typically sees a single opaque view", in the words of the documentation of the test service Sauce Labs [@S7]. In an AR game, this view also contains the buttons, because the engine draws them too. Poco, an open-source framework from the makers of Airtest, reads the elements of such apps once its code library is built into the app [@S47].
+- **In Android views drawn with OpenGL**, the parts do not report their positions by default, and the focus of a screen reader can end up on the outline of the whole screen [@S8].
+- **In published apps**, a study at the University of York tried 37 mobile AR apps with the screen readers of Android and iOS. The screen readers worked in 15 of them, and in a third of the 15 they reached the widgets but not the AR content. In the apps without support, Android's screen reader said "Game view" on every screen [@S9].
+
+A test tool that reads the same tree gets no more than the screen reader. The tree also says nothing about time. A button waits until the test is ready, but a surface is a target only while the camera sees it. The nine benchmark recordings of ARTBank, a public collection, contain 74 areas that cover at least 10% of the screen for at least 3 seconds. Half of these areas last less than 6 seconds, computed from the area files of the public TARIPlay package [@S10]. The authors of TARIPlay compare its list of areas with the layout that UiAutomator reads; in addition, each area has a start and an end [@S1].
+
+### What does each AR gesture need to succeed? {#gestures Gestures}
+> A tap needs one correct point at the right moment. A drag, a scaling or a rotation needs a correct path on an object as well.
+
+In a study of 105 AR apps for iOS, 80% asked users to scan the room for surfaces, 70.5% let them place objects, and 68% let them move, turn, resize or delete an object [@S11].
+
+Table: A tap needs one point, the other touches need a path, and moving the phone needs new camera images. The commands belong to UiAutomator [@S12; @S13] and XCUITest [@S14; @S15].
+| Gesture | What it does in the app | What has to be right | UiAutomator | XCUITest |
+|:--|:--|:--|:--|:--|
+| Tap | Places or selects an object | The point lies on a surface or object at this moment | `click(x, y)` | `tap()` on a coordinate |
+| Drag | Moves an object | The finger starts on the object, stays down, and ends on a surface | `drag(x1, y1, x2, y2, steps)` | `press(forDuration:thenDragTo:)` |
+| Scaling (pinch) | Resizes an object | Two fingers start near the object and change their distance | `performTwoPointerGesture(…)` | `pinch(withScale:velocity:)` |
+| Rotation (twist) | Turns an object | Two fingers keep their distance and change their angle | `performTwoPointerGesture(…)` | `rotate(_:withVelocity:)` |
+| Moving the phone | Finds surfaces and changes the view | The camera picture and the motion data fit together | A recorded session | A recorded session |
+
+The first four gestures are touches, so a test tool can send them. `performTwoPointerGesture` is called on the AR view and takes a start and an end point for each finger. Moving the phone changes the input of the camera and the motion sensors, and no touch command does that. A [recorded AR session](https://amirmousavi.info/research/ar-playback) supplies both inputs.
+
+![Range chart of gesture success in AR apps. Taps: Monkey 96 to 99%, TARIPlay 100%. Drags: Monkey 41 to 48%, TARIPlay 92 to 96%. Rotation: Monkey 32 to 39%, TARIPlay 86 to 91%. Scaling: Monkey 28 to 34%, TARIPlay 89 to 93%](ar-gui-testing/gesture-success)
+Caption: Random taps mostly work, but random drags, rotations and scalings fail in more than half of the attempts. Each bar runs from the app with the lowest rate to the app with the highest [@S1].
+
+Monkey is Android's tool for random input. Mousavi and Wang name three reasons for its failures: Monkey does not know where objects stand, its simulated fingers move erratically, and their movement often does not meet the conditions under which an app recognizes a gesture [@S1]. A test script does better when it starts the gesture on the object, moves in a straight line, and finishes while the surface is still in view. The [results for each app](https://amirmousavi.info/publications/tariplay#gestures) are on the page of the paper.
+
+### How do you turn a point in the room into a tap on the screen? {#projection Room to screen}
+> Multiply the point by the view matrix and the projection matrix, divide by the last component, and scale to pixels.
+
+An AR app stores positions in meters in the room. A test tool taps in pixels. Two matrices connect them, and the AR framework supplies both for every camera image. The **view matrix** moves a point from room coordinates to coordinates seen from the camera. The **projection matrix** describes the lens: how wide the camera sees. Their product gives four numbers, and the fourth, called w, is the distance in front of the camera.
+
+This Python program does the steps for one example. A phone with an upright screen of 1080 × 2400 pixels is held 1.4 m above the floor and tilted down by 40 degrees. Its picture spans 65 degrees from top to bottom. A chair stands on the floor 1.6 m ahead and 0.2 m to the right.
+
+```python
+import numpy as np
+
+W, H = 1080, 2400                        # screen in pixels
+phone = np.array([0, 1.4, 0])            # meters; y points up, the camera looks along -z
+chair = np.array([0.2, 0, -1.6])
+
+a = np.radians(-40)                      # tilt of the phone
+R = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+view = np.eye(4)
+view[:3, :3], view[:3, 3] = R.T, -R.T @ phone
+
+f = 1 / np.tan(np.radians(65) / 2)       # opening angle of the picture
+near, far = 0.1, 100
+proj = np.array([[f * H / W, 0, 0, 0], [0, f, 0, 0],
+                 [0, 0, (far + near) / (near - far), 2 * far * near / (near - far)],
+                 [0, 0, -1, 0]])
+
+cx, cy, _, w = proj @ view @ np.append(chair, 1)
+assert w > 0                             # otherwise the point is behind the phone
+print(round((cx / w + 1) / 2 * W), round((1 - cy / w) / 2 * H))   # 717 1239
+```
+
+The product is 0.698 for x, −0.069 for y and 2.126 for w. Division by w gives 0.328 and −0.032, on a scale from −1 to 1 across the screen. In pixels, the foot of the chair is at (717, 1239): right of the middle and slightly below it.
+
+The same example shows how fast such a point goes out of date. If the phone turns sideways by 1 degree, the point moves by 25 pixels, and with a turn of 5 degrees by about 125. A step of 10 cm to the side moves it by 89 pixels, which is also the width of a 10 cm object at this distance. A test therefore computes the point in the frame in which it taps.
+
+### In an ARCore app
+
+ARCore, Google's AR framework, returns both matrices through its `Camera` object. Both already take the rotation of the display into account [@S16]. `Matrix` is Android's `android.opengl.Matrix`.
+
+```kotlin
+/** Screen pixel of a point in the room, or null if the point is behind the phone. */
+fun worldToScreen(point: FloatArray, camera: Camera, arView: View): PointF? {
+    val view = FloatArray(16)
+    val proj = FloatArray(16)
+    val both = FloatArray(16)
+    val clip = FloatArray(4)
+    camera.getViewMatrix(view, 0)
+    camera.getProjectionMatrix(proj, 0, 0.1f, 100f)
+    Matrix.multiplyMM(both, 0, proj, 0, view, 0)
+    Matrix.multiplyMV(clip, 0, both, 0, floatArrayOf(point[0], point[1], point[2], 1f), 0)
+    if (clip[3] <= 0f) return null
+    val corner = IntArray(2).also(arView::getLocationOnScreen)
+    return PointF(
+        corner[0] + (clip[0] / clip[3] + 1) / 2 * arView.width,
+        corner[1] + (1 - clip[1] / clip[3]) / 2 * arView.height)
+}
+```
+
+For a placed object, `point` is `anchor.pose.translation`. The position of the view on the screen is added at the end because UiAutomator counts pixels from the corner of the display. The test tap is then `device.click(p.x.roundToInt(), p.y.roundToInt())`.
+
+### In a Unity app
+
+Unity has the whole calculation in one call, `Camera.WorldToScreenPoint`. In its result, y counts from the bottom of the screen, and z is the distance in front of the camera [@S17]. Android counts from the top, so the script turns y around.
+
+```csharp
+Vector3 p = arCamera.WorldToScreenPoint(chair.transform.position);
+if (p.z > 0) Debug.Log($"TARGET Chair 1 {p.x:F0} {Screen.height - p.y:F0}");
+```
+
+A test outside the app, for example with Appium, reads this line from the log and taps there. AltTester needs no log: its objects have `GetScreenPosition()`, and `altDriver.Tap()` accepts the result [@S18]. For apps with Apple's RealityKit, `ARView.project(_:)` does the same calculation [@S19].
+
+### How do you make an AR app easy to test? {#testable-app Testable app}
+> Give every virtual object a name and an entry in the accessibility tree, and let the app log what it did.
+
+The entry helps people who use a screen reader, and a test tool can find the object by the same name.
+
+Table: Android, RealityKit and Unity can all describe a virtual object to a screen reader.
+| App built with | What to add | What the entry holds |
+|:--|:--|:--|
+| Android views | `ExploreByTouchHelper` on the AR view [@S2; @S20] | Name, rectangle and actions of each virtual object |
+| Jetpack Compose | `Modifier.semantics` on an element placed over the object [@S21] | Name, role and actions |
+| RealityKit (iOS) | `AccessibilityComponent` on the entity [@S22] | Label, value and actions |
+| Unity | `AccessibilityHierarchy` with one node per object [@S23] | Label, role and a `frameGetter` that keeps the rectangle current [@S24] |
+
+On Android, one class does this for the whole AR view. The app fills `targets` with rectangles that it computes as in `worldToScreen`, but without adding `corner`, because this class counts pixels from the corner of the AR view.
+
+```kotlin
+class ArTargets(view: View, val onClick: (Int) -> Boolean) : ExploreByTouchHelper(view) {
+    class Target(val id: Int, val name: String, val box: Rect)   // pixels inside the AR view
+    var targets = listOf<Target>()
+
+    override fun getVirtualViewAt(x: Float, y: Float) =
+        targets.firstOrNull { it.box.contains(x.toInt(), y.toInt()) }?.id ?: HOST_ID
+
+    override fun getVisibleVirtualViews(ids: MutableList<Int>) {
+        targets.mapTo(ids) { it.id }
+    }
+
+    override fun onPopulateNodeForVirtualView(id: Int, node: AccessibilityNodeInfoCompat) {
+        val target = targets.firstOrNull { it.id == id }
+        node.contentDescription = target?.name ?: "removed"
+        setBoundsInScreenFromBoundsInParent(node, target?.box ?: Rect(0, 0, 1, 1))
+        node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
+    }
+
+    override fun onPerformActionForVirtualView(id: Int, action: Int, args: Bundle?) =
+        action == AccessibilityNodeInfoCompat.ACTION_CLICK && onClick(id)
+}
+```
+
+Attach it with `ViewCompat.setAccessibilityDelegate(arView, arTargets)`. Call `invalidateRoot()` when an object appears or disappears, and `invalidateVirtualView(id)` when its rectangle changes. The method `setBoundsInScreenFromBoundsInParent` needs version 1.2.0 of the library `androidx.customview` [@S20]. A test can then find "Chair 1" like a button.
+
+Unity keeps its hierarchy only while a screen reader is on, and the app has to assign it again each time the reader starts [@S23]. A test without a screen reader therefore finds Unity objects through AltTester.
+
+Four more habits help:
+
+- **Stable names.** Name objects by type and order, such as "Chair 1" and "Chair 2". A name with a random number changes with every run, and the test no longer finds it.
+- **Log events.** Write one line when a surface is found, an object is placed, a gesture is recognized or tracking is lost, with the time and the name of the object.
+- **A switch for recorded input.** Let the debug version accept the path of a recording at its start. The [ten steps for Android](https://amirmousavi.info/research/augmented-reality-app-testing#steps) show this switch.
+- **Marks inside the recording.** ARCore can store the app's own data next to the camera images and returns the data at the same moment during playback [@S25]. If a tester marks "floor ready" while recording, the file holds the time for the tap.
+
+### Which research methods automate GUI testing for AR and other XR apps? {#methods Research methods}
+> One group of methods finds or chooses the input and is measured by what it reaches. The other group judges the picture and is measured against the judgment of people.
+
+Extended reality (XR) includes AR and virtual reality (VR), in which the whole scene is virtual. Coverage is the share of code or of objects that a test reaches.
+
+Table: Each method beat its baseline on its own data. The rows use different apps and measures, so compare a result only with the baseline beside it.
+| Method | What it looks at | What it does | Test data | Result | Baseline |
+|:--|:--|:--|:--|:--|:--|
+| **Methods that find or choose the input** | < | < | < | < | < |
+|> TARIPlay (AR) [@S1] | Detected surfaces in a recorded session | Sends gestures to areas while they are stable | 4 Android apps, 9 recordings | 55.80% branch coverage of AR code | 41.98%, Enhanced Monkey |
+| ARTRIP (AR) [@S26] | Screen of the app in a simulated room | Sends 2 to 4 gestures in a row within one small box | 4 open-source Android apps | 43.2% to 75.4% method coverage | 40.9% to 68.5%, Monkey |
+| Orienter (VR and other XR) [@S6] | Screenshots | Names objects with a vision-language model and locates them with a detector | 458 images from 24 XR apps | F1 of 46.00% for finding objects that accept input | 31.05%, Faster R-CNN |
+| AutoVR (VR) [@S27] | Events inside the Unity app | Triggers button events and collisions of objects | 366 Quest apps | 390 distinct exposures of sensitive data found | 117, Monkey |
+| XRintTest (VR) [@S28] | Graph of the interactions in a scene | Walks to objects and grabs them, fires them or puts them into their place | 373 interactions in 10 scenes | 93% of interactions covered | 8%, random |
+| **Methods that judge the picture** | < | < | < | < | < |
+| PredART (AR) [@S29] | Screenshot and camera data | Predicts how realistic people find a placement | 480 screenshots of simulated rooms | 85.0% accuracy | 28.1%, ResNet |
+| VOPA (AR) [@S30] | Screenshot and camera data | Finds misplaced objects | 304 screenshots from real apps | 99.34% accuracy | 89.47%, ResNet |
+| ViDDAR (AR) [@S31] | View with and without the virtual content | Detects content that hides an important real object | 306 image pairs | 92.15% accuracy | 88.89%, variant that checks all important objects |
+| RateAR study (AR) [@S32] | Screenshot | Asks GPT-5, a vision-language model, to rate the placement | 221 images rated by people | Rank correlation of 0.834 with people | 0.697, best trained quality model |
+
+Branch coverage counts the outcomes of decisions, such as the two sides of an `if` statement, and method coverage counts the methods that ran. F1 combines precision, the share of reported objects that are correct, and recall, the share of correct objects that are found. In the Orienter row, an object counts as found when the reported box and the true box overlap by at least 75%, and the 24 apps belong to genres that Faster R-CNN did not see in training. Enhanced Monkey sends only taps, swipes and pinches, 100 ms apart. ResNet is an image classifier and Faster R-CNN an object detector.
+
+The table also shows what is specific to AR. TARIPlay decides **when** to touch, because surfaces come and go. XRintTest, in VR, decides **where to go**, because the scene is complete from the start and the test can steer the camera. The page on [VR testing](https://amirmousavi.info/research/vr-testing) covers the VR methods, and [AR and VR testing](https://amirmousavi.info/research/ar-vr-testing) compares the two fields.
+
+### How does the GUI of an AR app fail? {#faults Faults}
+> In browser-based XR projects, two thirds of the bugs are functional: the app runs but does the wrong thing.
+
+Li and co-authors sorted 368 bugs from 33 open-source XR projects for the web by what the user sees [@S33].
+
+Table: A crash check alone would miss most of these bugs, because 37 of 368 are crashes or exceptions. The last column gives the check that fits each kind.
+| What the user sees | Bugs | Share, % | Check in a GUI test |
+|:--|---|---|:--|
+| Wrong behavior specific to the app, such as a menu that the pointer passes through | 162 | 44.0 | State of the app after each step |
+| Object drawn wrongly | 63 | 17.1 | Screenshot judged by a model or a person |
+| Object absent | 22 | 6.0 | List of placed objects compared with the screenshot |
+| Crash or exception | 37 | 10.1 | Process still running, log free of exceptions |
+| Slow, frozen, low resolution or high memory use | 36 | 9.8 | Frame rate and memory during the test |
+| Rare or unclear | 48 | 13.0 | Manual review |
+
+Two causes stand out in the same study: devices, browsers or libraries that do not fit together (78 bugs) and wrong handling of events (76 bugs). Of the second group, 56 concern the life cycle of a component, such as its start, update and pause [@S33]. A GUI test should therefore also leave the AR view and come back.
+
+For mobile AR, Rafi and co-authors studied user reviews and bugs of Android apps. Hangs and crashes affect users most, and the most common cause is wrong use of a programming interface, most often an error in setting a property [@S34]. In XR apps that several people use together, 294 of 2,649 bug reports (11.1%) concern interaction and control. In 152 of the 294, a user loses control, for example the ability to move after another user joins [@S35].
+
+One fault comes from the way in which ARCore finds the surface under a tap. `Frame.hitTest()` can return a surface when the tap only came close to it. The app has to ask `Plane.isPoseInPolygon()` whether the point is inside the detected outline [@S36]. A tap just outside a table edge tests this.
+
+### How do you check the result of a GUI step? {#checks Checks}
+> Ask the app for its state first. Then use screenshots for faults that the state does not show.
+
+Table: Every check overlooks something that another check sees.
+| Check | Question it answers | Weak point |
+|:--|:--|:--|
+| State of the app | Does the chair exist, and at which position? | A correct state can be drawn wrongly |
+| Pixel comparison | Do menus and buttons look as before? | Surfaces and objects shift from run to run, even with a recording |
+| Placement model (PredART, VOPA) | Does the object look attached to the surface? | Less reliable in rooms unlike the training images |
+| Vision-language model | Does the picture match a description in words? | Overlooks objects that blend in with the room |
+
+**Pixel comparison** takes a screenshot and compares it with an approved one [@S37]. It works for the flat widgets. In the camera picture it fails even with a recorded session, because two plays of one ARCore recording can detect surfaces at different times and in different positions [@S38], and the virtual objects on these surfaces shift too. Crop the comparison to the widgets, or draw the virtual objects on a plain background in the debug version.
+
+**Placement models** learn from screenshots that people have judged. VOPA reaches 100% recall when training and test screenshots come from the same apps and scenes. For apps absent from the training data its recall is 83.86%, and for new scenes 65.80%, so VOPA misses about one bad placement in three there [@S30]. Add training images from your own rooms.
+
+**Vision-language models** answer questions about an image. In a test with 298 AR images, Google's model Gemini noticed the virtual content in 93.3% of them when the question mentioned AR, and in 61.4% with a general question. With the general question, the rate of OpenAI's GPT-4o fell from 71.4% on easy images to 11.4% on images in which the content blends in [@S39]. So name the object and the expected place in the question: "Does the blue chair stand on the floor, left of the table?"
+
+A fifth check compares two runs by a rule, such as "when the camera moves closer to an object, the object looks larger". This is called metamorphic testing. In one study, a language model read the code of AR apps and proposed such rules. Tests made from five of the rules found 16 of 30 faults planted in the code; the other 14 faults broke none of the five rules [@S40].
+
+### What does a complete AR GUI test look like? {#example Example test}
+> This Kotlin test chooses a chair in the menu, taps on the floor at second 12 of a recording, and checks where the chair stands.
+
+The app needs a small helper in its debug version. The helper knows the current second of the recording and the pixel at which each object was first drawn.
+
+```kotlin
+object ArProbe {
+    private var first = 0L
+    @Volatile var seconds = 0.0
+    val firstPixel = ConcurrentHashMap<String, PointF>()   // filled with worldToScreen()
+
+    fun onFrame(frame: Frame) {                            // call after session.update()
+        if (frame.timestamp == 0L) return
+        if (first == 0L) first = frame.timestamp
+        seconds = (frame.timestamp - first) / 1e9          // nanoseconds to seconds
+    }
+
+    fun waitUntil(second: Double) {
+        val limit = SystemClock.uptimeMillis() + 60_000
+        while (seconds < second) {
+            check(SystemClock.uptimeMillis() < limit) { "recording stopped at $seconds s" }
+            SystemClock.sleep(10)
+        }
+    }
+}
+```
+
+The test (imports left out) runs on the phone in the same process as the app, so it can read the helper directly. In this recording, the floor around pixel (540, 1500) is stable from second 9 to second 15. TARIPlay writes such times and areas to a file.
+
+```kotlin
+@RunWith(AndroidJUnit4::class)
+class PlaceChairTest {
+    @get:Rule
+    val permissions: GrantPermissionRule =
+        GrantPermissionRule.grant(permission.CAMERA, permission.READ_MEDIA_VIDEO)
+
+    @Test
+    fun chairStandsWhereTheFloorWasTapped() {
+        val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        Configurator.getInstance().setWaitForIdleTimeout(0)
+        val intent = Intent(ApplicationProvider.getApplicationContext(), ArActivity::class.java)
+            .putExtra("VIDEO_PATH", "/storage/emulated/0/Download/ARVideos/room.mp4")
+
+        ActivityScenario.launch<ArActivity>(intent).use {
+            // 1. Widget: choose the chair in the menu
+            device.wait(Until.findObject(By.desc("Add chair")), 5_000).click()
+
+            // 2. Real surface: tap the floor in the middle of its stable time
+            ArProbe.waitUntil(12.0)
+            device.click(540, 1500)
+
+            // 3. Virtual object: it exists, and it was drawn where the finger was
+            assertNotNull(device.wait(Until.findObject(By.desc("Chair 1")), 3_000))
+            val p = ArProbe.firstPixel.getValue("Chair 1")
+            assertTrue("chair at $p", hypot(p.x - 540, p.y - 1500) < 40)
+        }
+    }
+}
+```
+
+The calls belong to UiAutomator 2.3 and ARCore 1.53. For new tests, Android recommends the shorter notation of UiAutomator 2.4, which is still under development [@S50]. Three points are specific to AR:
+
+- `setWaitForIdleTimeout(0)` switches off UiAutomator's wait for a quiet screen before each action [@S41]. An AR view changes with every camera image.
+- `waitUntil(12.0)` uses the clock of the recording. ARCore plays a recording in real time, and its speed cannot be changed [@S38]. A fixed `sleep` would also count the time in which the app starts.
+- `< 40` leaves room for the movement of the phone between the tap and the first drawing. In the example above, a turn of 1 degree shifted a point by 25 pixels.
+
+The widget and the chair have names because the app gave them names: the button through its content description, the chair through the `ArTargets` class. `READ_MEDIA_VIDEO` applies to Android 13 and later; older versions use `READ_EXTERNAL_STORAGE` [@S48].
+
+### Questions and answers {#questions Questions}
+
+### What is AR GUI testing?
+
+It is testing an AR app from the outside, through its screen. A person or a program performs the gestures of a user and compares the reaction of the app with the expected one. It differs from a unit test, which calls single functions, and from [AR testing as a whole](https://amirmousavi.info/research/augmented-reality-app-testing), which also covers tracking, light, battery use and real devices.
+
+### Can Appium test the GUI of an AR app?
+
+Yes, for the buttons and menus, and with help for the rest. Appium taps on any screen coordinate, so a test can aim at a virtual object once the app reports its pixel. It can also search the screen for a small reference picture and tap on the center of the match [@S42]. On Android its commands include drags and pinches [@S43]. Appium can set the camera picture only on an Android emulator [@S43], so on a phone the camera input has to come from a recording.
+
+### How do I tap a virtual object from a test?
+
+Get its pixel, then send a normal tap. In Unity, `Camera.WorldToScreenPoint` returns the pixel. In ARCore, multiply the position by the two camera matrices, as in the [Kotlin function above](#projection). If the object has an entry in the accessibility tree, UiAutomator finds it by name and clicks on its center. Send the tap right after you read the pixel, because the point moves on the screen with every movement of the phone.
+
+### Can a screenshot test check an AR app?
+
+Yes, for menus, buttons and hints. For the camera picture, replace the exact comparison with a question that has a tolerance: is there a chair in this region, and does it touch the floor? A placement model or a vision-language model answers it, and its verdict needs a sample check by a person.
+
+### Which AR gestures are hard to automate?
+
+Gestures with two fingers and gestures that depend on a selected object. Even with stable surfaces, rotation succeeds in 86% to 91% of attempts, the lowest range of the four gestures in the TARIPlay study [@S1]. Walking around an object is harder still, because it needs new camera images. Record that walk once and replay it.
+
+### Can a vision-language model test an AR app?
+
+It can name what is on the screen and judge a result, and it needs a second tool for precise taps. In the Orienter study, GPT-4o and Gemini 1.5 Pro recognized objects in XR screenshots, but the boxes that they drew alone were so inaccurate that F1 stayed below 0.01% [@S6]. In a VR game, GPT-4o identified 41.67% of the objects with a simple prompt and 71.30% with a more detailed one [@S44]. ExploreAI, a test agent for VR and 3D apps, divides the work: a language model chooses the next object, and separate modules locate it and move there. With GPT-5.4, it inspected 97.9% of the objects in six scenes on average [@S49]. For an AR app, let the model choose the object, and take the pixel from the app.
+
+### How does AR GUI testing differ from VR GUI testing?
+
+In VR, the app creates everything the user sees. A test can read all objects from the engine and move the camera to any of them. In AR, the room supplies the surfaces, and in a recorded session the path of the camera is fixed. An AR test therefore waits for a target, while a VR test travels to it. Drawn menus on flat panels exist in both, and there the same tools apply.
+
+### Sources {#sources}
+
+[S1]: Mousavi SA, Wang X. *TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos*. ICSE, 2026. https://doi.org/10.1145/3744916.3787817
+[S2]: Android Developers. *Use the UI Automator legacy API*. Android documentation. https://developer.android.com/training/testing/other-components/ui-automator-legacy
+[S3]: NetEase. *Airtest*. GitHub README. https://github.com/AirtestProject/Airtest
+[S4]: AltTester. *Overview*. AltTester Unity SDK 2.4.2 documentation. https://alttester.com/docs/sdk/latest/pages/overview.html
+[S5]: Unity. *AR Plane Manager component*. AR Foundation 6.3 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/plane-detection/arplanemanager.html
+[S6]: Li S, Li B, Liu Y, Gao C, Zhang J, Cheung SC, Lyu MR. *Grounded GUI Understanding for Vision-Based Spatial Intelligent Agent: Exemplified by Extended Reality Apps*. arXiv version 4 of the paper at FSE, 2026. https://arxiv.org/abs/2409.10811
+[S7]: Sauce Labs. *Appium for Games*. Sauce Labs documentation. https://docs.saucelabs.com/mobile-apps/automated-testing/appium/appium-for-games/
+[S8]: Android Developers. *Custom view accessibility support on Android TV*. Android TV documentation. https://developer.android.com/training/tv/accessibility/custom-views
+[S9]: Gregg J. *Audio Personalisation for Accessible Augmented Reality Narratives*. MSc by Research thesis, University of York, 2022. https://etheses.whiterose.ac.uk/id/eprint/31221/
+[S10]: Mousavi SA, Wang X. *TARIPlay: Metadata-Guided AR Testing Framework and Experiments*. Public package with apps and scripts, 2026. https://anonymous.4open.science/r/TARIPlay-53F4
+[S11]: Herskovitz J, Wu J, White S, Pavel A, Reyes G, Guo A, Bigham JP. *Making Mobile Augmented Reality Applications Accessible*. ASSETS, 2020. https://doi.org/10.1145/3373625.3417006
+[S12]: Android Developers. *UiDevice*. AndroidX Test reference. https://developer.android.com/reference/androidx/test/uiautomator/UiDevice
+[S13]: Android Developers. *UiObject*. AndroidX Test reference. https://developer.android.com/reference/androidx/test/uiautomator/UiObject
+[S14]: Apple. *XCUIElement*. XCUIAutomation documentation. https://developer.apple.com/documentation/xcuiautomation/xcuielement
+[S15]: Apple. *XCUICoordinate*. XCUIAutomation documentation. https://developer.apple.com/documentation/xcuiautomation/xcuicoordinate
+[S16]: Google. *Camera*. ARCore reference for Android. https://developers.google.com/ar/reference/java/com/google/ar/core/Camera
+[S17]: Unity. *Camera.WorldToScreenPoint*. Unity 6.3 Scripting API. https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Camera.WorldToScreenPoint.html
+[S18]: AltTester. *API*. AltTester Unity SDK documentation. https://alttester.com/docs/sdk/latest/pages/commands.html
+[S19]: Apple. *project(_:)*. RealityKit documentation. https://developer.apple.com/documentation/realitykit/arview/project(_:)
+[S20]: Android Developers. *ExploreByTouchHelper*. AndroidX reference. https://developer.android.com/reference/androidx/customview/widget/ExploreByTouchHelper
+[S21]: Android Developers. *Make composables more accessible*. Android documentation. https://developer.android.com/guide/topics/ui/accessibility/custom-views
+[S22]: Apple. *AccessibilityComponent*. RealityKit documentation. https://developer.apple.com/documentation/realitykit/accessibilitycomponent
+[S23]: Unity. *AccessibilityHierarchy*. Unity 6.3 Scripting API. https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Accessibility.AccessibilityHierarchy.html
+[S24]: Unity. *AccessibilityNode.frameGetter*. Unity 6.3 Scripting API. https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Accessibility.AccessibilityNode-frameGetter.html
+[S25]: Google. *Add custom data while recording on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/custom-data-track
+[S26]: Rivera M, Isais L, Wang X. *ARTRIP: Automatic AR Testing with Randomized Interaction Patterns*. ASE Workshops, 2025. https://doi.org/10.1109/ASEW67777.2025.00068
+[S27]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. arXiv, 2025. https://arxiv.org/abs/2508.12187
+[S28]: Gu R, Rojas JM, Shin D. *Automated Testing of Prevalent 3D User Interactions in Virtual Reality Applications*. arXiv, 2026. https://arxiv.org/abs/2601.23139
+[S29]: Rafi T, Zhang X, Wang X. *PredART: Towards Automatic Oracle Prediction of Object Placements in Augmented Reality Testing*. ASE, 2022. https://doi.org/10.1145/3551349.3561160
+[S30]: Yang X, Wang Y, Rafi T, Liu D, Wang X, Zhang X. *Towards Automatic Oracle Prediction for AR Testing: Assessing Virtual Object Placement Quality under Real-World Scenes*. ISSTA, 2024. https://doi.org/10.1145/3650212.3680315
+[S31]: Xiu Y, Scargill T, Gorlatova M. *ViDDAR: Vision Language Model-Based Task-Detrimental Content Detection for Augmented Reality*. IEEE Transactions on Visualization and Computer Graphics, 2025. https://doi.org/10.1109/TVCG.2025.3549147
+[S32]: Rotondo E, Duan L, Xiu Y, Eom S, Li C, Gorlatova M. *Harnessing Vision-Language Models for Perceptual Quality Assessment and Autonomous Content Adjustment in Augmented Reality*. VRST, 2026. https://doi.org/10.1145/3822517.3848685
+[S33]: Li S, Wu Y, Liu Y, Wang D, Wen M, Tao Y, Sui Y, Liu Y. *An Exploratory Study of Bugs in Extended Reality Applications on the Web*. ISSRE, 2020. https://doi.org/10.1109/ISSRE5003.2020.00025
+[S34]: Rafi T, Zhang X, Niu J, Wang X. *Behind Defective Mobile AR Apps: Studying Reviews and Bugs of Android AR Software with Comparison to Prior Bug Studies*. Proceedings of the ACM on Software Engineering (FSE), 2026. https://doi.org/10.1145/3797111
+[S35]: Li S, Zhang C, Li B, Gao C, Lyu MR. *When Shared Worlds Break: Demystifying Defects in Multi-User Extended Reality Software Systems*. Proceedings of the ACM on Software Engineering (FSE), 2026. https://doi.org/10.1145/3797131
+[S36]: Google. *Frame*. ARCore reference for Android. https://developers.google.com/ar/reference/java/com/google/ar/core/Frame
+[S37]: Android Developers. *Screenshot testing*. Android documentation. https://developer.android.com/training/testing/ui-tests/screenshot
+[S38]: Google. *Record and play back an AR session on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/developer-guide
+[S39]: Duan L, Xiu Y, Gorlatova M. *Advancing the Understanding and Evaluation of AR-Generated Scenes: When Vision-Language Models Shine and Stumble*. arXiv, 2025. https://arxiv.org/abs/2501.13964
+[S40]: Bose DB, Qin J, Brown C. *Repository-Aware Metamorphic Relation Generation for Augmented Reality Applications using Large Language Models*. arXiv, 2026. https://arxiv.org/abs/2607.28775
+[S41]: Android Developers. *Configurator*. AndroidX Test reference. https://developer.android.com/reference/androidx/test/uiautomator/Configurator
+[S42]: Appium. *Finding and interacting with elements by image*. Images plugin documentation. https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md
+[S43]: Appium. *Execute Methods*. UiAutomator2 driver documentation. https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/
+[S44]: Qi Z, Li H, Qin H, Peng K, He S, Qin X. *Harnessing large language models for virtual reality exploration testing: a case study*. Automated Software Engineering, 2025. https://doi.org/10.1007/s10515-025-00535-3
+[S45]: Android Developers. *Espresso basics*. Android documentation. https://developer.android.com/training/testing/espresso/basics
+[S46]: Apple. *Testing with Xcode: User Interface Testing*. Apple documentation archive. https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/09-ui_testing.html
+[S47]: NetEase. *Poco*. GitHub README. https://github.com/AirtestProject/Poco
+[S48]: Android Developers. *Behavior changes: Apps targeting Android 13 or higher*. Android documentation. https://developer.android.com/about/versions/13/behavior-changes-13
+[S49]: Wang J, Peng K, Wang W, Wang X, He S, Qin X. *ExploreAI: Agentic Exploration Knowledge Bases for Reproducible Observable-Regression Testing of Black-Box VR and 3D Applications*. arXiv, 2026. https://arxiv.org/abs/2608.21628
+[S50]: Android Developers. *Write automated tests with UI Automator*. Android documentation. https://developer.android.com/training/testing/other-components/ui-automator
+
+## AR playback: how to record and replay AR sessions
+https://amirmousavi.info/research/ar-playback
+
+AR playback means that an augmented reality (AR) app runs on a recorded session instead of the live camera. The recording holds the camera images and the motion sensor data of a walk through a real place, so developers can repeat that walk at the desk after every change to the app. ARCore, Google's AR framework for Android, saves a session as an MP4 file and plays it back through its Recording and Playback API [@S1]. ARKit, Apple's framework, replays recordings from the app Reality Composer when Xcode starts the app [@S2]. This page compares 13 ways to record and replay a session, gives code, and shows when a test can touch a surface in nine public recordings.
+
+### What does AR playback mean? {#meaning Meaning}
+> People use the term for three different tasks. This page is about the first one.
+
+Table: A session recording replaces the live camera and the motion sensors. The other two kinds of AR playback use ordinary video.
+| Goal | What you need |
+|:--|:--|
+| Replay a recorded session as live input, for development and tests | A session recording and a framework that accepts it: see the [comparison](#frameworks) |
+| Play a normal video on a surface inside an AR scene | A video texture, which draws each video frame on a virtual object: see the [list by platform](#how-do-i-play-a-video-inside-an-ar-scene) |
+| Keep a video of what the user saw | A screen recorder: the [MediaProjection API](https://developer.android.com/media/grow/media-projection) on Android [@S3], [ReplayKit](https://developer.apple.com/documentation/replaykit) on iOS [@S4] |
+
+### What is inside an ARCore recording? {#contents Inside a recording}
+> An ARCore recording is an MP4 file with one or more video tracks, the sensor data and any data that the app adds.
+
+ARCore handles two versions of the camera image: a sharp one for the screen, and one that the app's code can read, called the CPU image. Only the CPU image goes into the file [@S1].
+
+Table: An ARCore recording stores what the phone sensed, but not the surfaces that ARCore found or the taps of the user.
+| Part | Content |
+|:--|:--|
+| Main video | H.264 video of the CPU image that ARCore uses for motion tracking, 640 × 480 pixels by default [@S1] |
+| Second, larger video | Only if the app chooses a camera setting with a larger CPU image; this video then comes first in the file, and ARCore draws it as the camera background during playback [@S1] |
+| Depth preview | Video of the depth map, the distance of each image point, from phones with a depth sensor [@S1] |
+| Motion sensors | Gyroscope and accelerometer measurements [@S1] |
+| Phone and versions | ARCore version and the phone's build fingerprint, a text that names the model and the system version [@S1] |
+| Location | Estimated position and compass readings, only with the Geospatial API, ARCore's interface for positions on the globe [@S1] |
+| Custom tracks | Data that the app writes, such as taps [@S5] |
+
+Detected planes, ARCore's word for flat surfaces such as a floor or a table top, are not in the file. ARCore computes them again in each play [@S6].
+
+**File size.** ARCore's reference gives 5 Mbit/s for the 640 × 480 video, or 40 MB per minute [@S7]. The nine benchmark recordings of ARTBank, a public collection of ARCore recordings, are larger: 1.07 MB per second, or 64 MB per minute. They last 23.5 to 69.2 seconds and take 24 to 74 MB each (computed from the files) [@S8].
+
+### Rules for the file and the session
+
+- The file address must be a `Uri` that allows jumps within the file, called a seekable resource. Otherwise `startRecording()` throws an `IllegalArgumentException` [@S9]. `Uri.fromFile()` and Android's MediaStore both work in Google's examples [@S10; @S11].
+- A new recording overwrites an existing file with the same address [@S7].
+- Set the playback file while the session is paused. All existing planes and anchors, the fixed points that hold virtual objects, then stop tracking [@S7].
+- The session must use the same camera, front or back, as the recording [@S7].
+- Setting the file also resets the camera settings to the default of the phone that made the recording. A setting that the app fetched earlier has no effect, so call `getSupportedCameraConfigs()` again and choose from the new list [@S7].
+- A pause of the session does not stop the file. The recording runs on, and ARCore never processes the part that passes during the pause, so its tracking usually suffers [@S10].
+- ARCore can record a session that shares the camera with other code (Shared Camera), but it cannot play such a session in Shared Camera mode [@S10].
+
+### Status values
+
+Table: Check the status after `resume()`, because `OK` is the only value that means the recorder or the player is running.
+| Value | `session.recordingStatus` [@S12] | `session.playbackStatus` [@S13] |
+|:--|:--|:--|
+| `NONE` | ARCore is not recording | ARCore is not playing a file |
+| `OK` | Recording runs normally | Playback runs normally |
+| `IO_ERROR` | Writing failed | Playback stopped with an error |
+| `FINISHED` | Exists only for playback | The recording has reached its end |
+
+### How to record and replay an AR session in each framework {#frameworks Frameworks}
+> The frameworks differ in two main points: where a recording replays, and whether it holds camera images or only movement and input.
+
+Several rows of the table name AR Foundation, Unity's common interface to ARCore and ARKit.
+
+Table: Recordings of phone sessions hold the camera image, and recordings of headset sessions hold movement and input. Checked in the makers' documentation in December 2026.
+| Framework | Recorded | File | Replays on | Call or menu | Main limit |
+|:--|:--|:--|:--|:--|:--|
+| ARCore, Java and Kotlin [@S10] | Camera, motion sensors, custom data | MP4 | Android phone | `startRecording()`, `setPlaybackDatasetUri()` | Plays at the recorded speed only |
+| ARCore, C [@S14] | ^ | ^ | ^ | `ArSession_startRecording()`, `ArSession_setPlaybackDatasetUri()` | ^ |
+| ARCore Extensions for AR Foundation, Unity [@S15] | ^ | ^ | ^ | `ARRecordingManager`, `ARPlaybackManager` | The session needs several frames to pause before it accepts a file |
+| Google ARCore XR Plug-in 6.7, Unity's own package for AR Foundation [@S6] | Camera and motion sensors | MP4 | Android phone | `StartRecording`, `StartPlaybackUri` of `ARCoreSessionSubsystem` | Start and stop pause the session for 0.5 to 1 second |
+| SceneView, open-source AR library for Android [@S16] | Camera, motion sensors, custom data | MP4 | Android phone | `rememberARRecorder()`, `ARSceneView(playbackDataset = file)` | Another file needs a new `ARSceneView` |
+| ARKit [@S2] | Camera and sensors | QuickTime movie | iPhone, iPad | Record in Reality Composer; Replay data in the Run options of Xcode | Only when Xcode starts the app |
+| ARFoundationReplay 0.5, open source, for AR Foundation [@S17] | Camera, planes, points, depth | MP4 | Unity Editor on a Mac | Prefab `ARRecordButton`; Project Settings, XR Plug-in Management | Records on iOS only; anchors are not replayed |
+| Niantic Spatial SDK (NSDK) 4.5 [@S18; @S19] | Camera, device position, time, location | `.tgz` archive | Unity Editor, apps on phones | NSDK, Settings, Playback | Reads only the Playback format, not the raw scan |
+| Vuforia Engine, AR library by PTC [@S20; @S21] | Camera, sensors, device position | MP4 | Unity Editor, phones | Session Recorder; Play Mode type RECORDING | Does not work with Ground Plane, Vuforia's surface detection |
+| HoloLens [@S22; @S23] | Head, hands, room mesh | `.xef` | HoloLens, HoloLens emulator | Device Portal, Simulation | HoloLens 2 plays recordings but does not make them |
+| Lens Studio, Snap's editor for AR effects [@S24] | Ready-made videos with tracking data | Video | Preview panel on a computer | Preview, Video tab | Your own videos have no data for surface and world tracking |
+| Meta XR Simulator, a simulated Meta headset [@S25] | Head motion and input | VRS | Simulator on Windows or macOS | Record session, or `session_capture` in `persistent_data.json` | Automatic replay needs a built app, not Unity's Play Mode |
+| Immersive Web Emulation Runtime (IWER), for AR and VR in the browser [@S26] | Position of headset and controllers, buttons | JSON | Browser | `ActionRecorder`, `createActionPlayer()` | Beta |
+
+ARCore plays without a stop. Two other tools let you hold one moment: in the Unity Editor, NSDK can step through a recording one frame forward or back [@S19], and the simulation interface of HoloLens can pause a recording and jump to a time [@S23].
+
+Two newer platforms supply test data in place of recordings. On Android XR, Google's system for headsets and glasses, a [test rule](https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/testing) puts prepared data, such as hand poses, into the session [@S27]. For visionOS, the system of Apple's Vision Pro, Apple's Device Hub has built-in simulated rooms in different light [@S28]. The guide to [VR testing](https://amirmousavi.info/research/vr-testing) covers tests for headsets in more depth.
+
+Two research tools store sessions in an open form. ARC records camera, depth and tracking data with ARKit, and ARW replays them in Unity on a computer [@S29]. Schwandt, Kunert and Broll presented the two at the ISMAR conference in 2024 [@S46]. OpenHIPE records color images, depth and camera positions on Android and iOS and replays them through AR Foundation [@S30].
+
+### ARCore recording and playback example in Kotlin {#arcore-example ARCore example}
+> Give ARCore the file while the session is paused, then call `resume()`.
+
+Both functions expect a paused session, such as a new `Session(context)` [@S10]:
+
+```
+import android.net.Uri
+import com.google.ar.core.*
+import java.io.File
+
+fun startRecording(session: Session, file: File) {
+    val config = RecordingConfig(session)
+        .setMp4DatasetUri(Uri.fromFile(file))
+        .setAutoStopOnPause(true)
+    session.startRecording(config)
+    session.resume()                       // the recording starts here
+}
+
+fun startPlayback(session: Session, file: File): Boolean {
+    session.setPlaybackDatasetUri(Uri.fromFile(file))
+    session.resume()                       // playback starts at the first frame
+    return session.playbackStatus == PlaybackStatus.OK
+}
+```
+
+`session.stopRecording()` ends the recording without a pause of the session. To play the file again from the start, pause the session and call `startPlayback()` once more [@S10]. Google's guide writes `session.playbackDatasetUri = uri` in Kotlin [@S10], which the compiler rejects with "unresolved reference". The `Session` class has a setter but no getter for this value [@S7], and Kotlin offers a property only if a getter exists [@S31]. Use the method call, as above.
+
+### Unity: ARCore Extensions for AR Foundation
+
+Put `ARRecordingManager` and `ARPlaybackManager` on objects in the scene and link them to this script. A session can take several frames to pause, and it rejects the file until then [@S15]. The loop in `Play` therefore tries again in each frame, for up to ten seconds. Start it with `StartCoroutine(Play(path))`.
+
+```
+using System;
+using System.Collections;
+using Google.XR.ARCoreExtensions;
+using UnityEngine;
+using UnityEngine.XR.ARFoundation;
+
+public class SessionReplay : MonoBehaviour
+{
+    public ARSession session;
+    public ARRecordingManager recorder;
+    public ARPlaybackManager player;
+
+    public void Record(string path)        // for example Application.persistentDataPath + "/room.mp4"
+    {
+        var config = ScriptableObject.CreateInstance<ARCoreRecordingConfig>();
+        config.Mp4DatasetUri = new Uri("file://" + path);
+        recorder.StartRecording(config);   // end with recorder.StopRecording()
+    }
+
+    public IEnumerator Play(string path)
+    {
+        session.enabled = false;           // pause
+        float deadline = Time.realtimeSinceStartup + 10f;
+        PlaybackResult result;
+        do
+        {
+            yield return null;             // wait one frame
+            result = player.SetPlaybackDatasetUri(new Uri("file://" + path));
+        }
+        while (result != PlaybackResult.OK && Time.realtimeSinceStartup < deadline);
+        session.enabled = true;            // resume: playback starts
+        Debug.Log("Playback: " + result);
+    }
+}
+```
+
+### Record the taps and repeat them during playback
+
+An ARCore recording has no taps. An app can write them into a custom track, a list of data samples that ARCore returns at the same moment of the playback [@S5]. Google's sample app `recording_playback_java` stores the position of each placed object this way [@S32]. The code below stores the tap itself, so that the test repeats the user's input and runs the app's own code for it.
+
+The code saves the point in the camera image instead of the point on the screen. The tap then hits the same spot of the scene on a phone with another screen size. Call `addTapTrack` in the function `startRecording` above, before its line `session.startRecording(config)`. Call `recordTaps` and `replayTaps` on the thread that draws, directly after `session.update()`.
+
+```
+import com.google.ar.core.*
+import java.nio.ByteBuffer
+import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
+
+val TAP_TRACK: UUID = UUID.fromString("5b1c6c0e-8d0f-4a55-9a53-0e6f0f7a2c11")
+val waitingTaps = ConcurrentLinkedQueue<FloatArray>()  // the touch listener adds floatArrayOf(x, y)
+
+// 1. Before session.startRecording(config):
+fun addTapTrack(session: Session, config: RecordingConfig) {
+    config.addTrack(Track(session).setId(TAP_TRACK).setMimeType("application/x-ar-taps"))
+}
+
+// 2. While recording, for each new frame:
+fun recordTaps(session: Session, frame: Frame) {
+    if (session.recordingStatus != RecordingStatus.OK) {
+        waitingTaps.clear()                // no recording: forget old taps
+        return
+    }
+    while (true) {
+        val tap = waitingTaps.peek() ?: return
+        val point = FloatArray(2)
+        frame.transformCoordinates2d(Coordinates2d.VIEW, tap, Coordinates2d.IMAGE_NORMALIZED, point)
+        val sample = ByteBuffer.allocate(8).apply { putFloat(point[0]); putFloat(point[1]); rewind() }
+        try {
+            frame.recordTrackData(TAP_TRACK, sample)
+        } catch (e: IllegalStateException) {
+            return                         // phone overloaded: try again in the next frame
+        }
+        waitingTaps.remove()
+    }
+}
+
+// 3. During playback. onTap is the function that handles live taps.
+var lastFrameTime = 0L
+
+fun replayTaps(frame: Frame, onTap: (Float, Float) -> Unit) {
+    if (frame.timestamp == lastFrameTime) return   // the same camera image as before
+    lastFrameTime = frame.timestamp
+    for (item in frame.getUpdatedTrackData(TAP_TRACK)) {
+        val sample = item.data
+        if (sample.remaining() < 8) continue   // empty filler sample
+        val point = floatArrayOf(sample.getFloat(), sample.getFloat())
+        val tap = FloatArray(2)
+        frame.transformCoordinates2d(Coordinates2d.IMAGE_NORMALIZED, point, Coordinates2d.VIEW, tap)
+        onTap(tap[0], tap[1])
+    }
+}
+```
+
+Four details from ARCore's reference explain the checks in this code [@S7; @S33]:
+
+- `recordTrackData()` can fail for a few frames when the phone is overloaded, and the app should then write the sample with the next frame.
+- When samples come less than once per second, ARCore fills the gaps with empty samples. Without the length check, `getFloat()` would fail on them.
+- If playback skips frames, their samples arrive with a later frame, in the right order.
+- When no new camera image is ready, `session.update()` can return the last frame again. The time stamp shows this, so no tap runs twice.
+
+A plane can appear later in one play than in another. Let `onTap` repeat its hit test, the search for a surface under the tap, for up to a second before it reports a miss.
+
+In Unity, `ARRecordingManager.RecordTrackData()` writes the samples and `ARPlaybackManager.GetUpdatedTrackData()` reads them. Google's guide calls the second method on the recording manager, but the class reference has it only on `ARPlaybackManager` [@S34; @S35].
+
+### How to replay an ARKit session in Xcode {#arkit ARKit replay}
+> Record the session in Reality Composer, Apple's free app for iPhone and iPad, and select the file in the scheme, Xcode's settings for running a project.
+
+1. In Reality Composer, create a scene with the same anchor type as your app, such as a horizontal surface.
+2. Tap the button with three dots, then Developer, then Record AR Session.
+3. Go to the start position and tap the record button. Move until the virtual scene appears in the room, record the rest of the walk, and tap stop.
+4. Tap Replay to check the recording, then Share to export it as a QuickTime movie, for example with AirDrop to your Mac.
+5. In Xcode, choose Product, Scheme, Edit Scheme, then Run and Options.
+6. In the row ARKit, check Replay data and choose Add Replay Data to Project. Select the movie.
+7. Run the app from Xcode. It now gets the recorded session in place of the camera and sensors [@S2].
+
+The App Store lists Reality Composer 1.6 from October 2023, which needs iOS 17 or later [@S36].
+
+### Why do two plays of the same recording differ? {#variation Variation}
+> The camera images and sensor data are the same in each play, but ARCore analyzes them again, and its results vary.
+
+Google states that the number of detected surfaces, the time of their detection and their position can change from play to play [@S10]. Unity's documentation says the same about detected planes [@S6]. A test therefore needs some tolerance.
+
+Table: Each kind of variation has its own remedy in a test.
+| What varies | What to do |
+|:--|:--|
+| Whether a surface is found at all | Play each recording at least three times and report how often the test passes |
+| When a surface appears and disappears | Tap in the middle of this time, not at the first frame |
+| Outline and place of a surface on the screen | Analyze the recording three times and touch only the area that all three analyses share, as TARIPlay does [@S37] |
+| Position of a placed object | Compare it with a tolerance taken from repeated plays, not with one exact value |
+| Skipped frames on a busy phone | Close other apps, and store input in a custom track, which ARCore delivers together with the frames [@S33] |
+
+TARIPlay is a test framework by Mousavi and Wang that finds touchable areas in a recording and sends random gestures there. The [paper page](https://amirmousavi.info/publications/tariplay#method) explains its analysis.
+
+Headset simulators replay the recorded movement itself. Meta says that its simulator reproduces the same head motion and input in every run [@S25]. IWER keeps the speed of a movement with the recorded times, for example when a recording made at 72 frames per second replays at 60 [@S26].
+
+### When can a test touch a surface during AR playback? {#timing Timing}
+> In the nine benchmark recordings of ARTBank, at least one surface is ready for a touch during 73% of the time: 84% indoors and 32% outdoors.
+
+The numbers come from the area files in the public TARIPlay package [@S38]. Each area covers at least 10% of the screen and stays on the same surface for at least three seconds. Its life span is the time from its start to its end. The nine files hold 74 such areas. TARIPlay's own default is a minimum of two seconds [@S37].
+
+![Timeline of nine recordings, 23 to 69 seconds long. Bars mark when a touchable area exists. The six indoor recordings have 65 areas, which cover 57% to 94% of the time. The three outdoor recordings have 9 areas, which cover 21% to 41% and start only after 15 seconds.](ar-playback/touch-timeline)
+Caption: Indoors, touchable areas exist most of the time; outdoors, the first one appears after 15 seconds or later. Each bar is one area of at least 10% of the screen. RIT is the Rochester Institute of Technology. Drawn from the area files of the TARIPlay package.
+
+Table: Indoor recordings offer an area early and most of the time, and outdoor recordings late and rarely. Place and light are ARTBank's labels; the numbers are computed from the area files of the TARIPlay package and the ARTBank recordings.
+| Place and light | Length, s | Areas | Time with an area, % | First area at, s | Median life span, s |
+|:--|---|---|---|---|---|
+| Hall, medium light | 66.1 | 13 | 94.2 | 1.0 | 11.0 |
+| Study table, bright | 69.2 | 25 | 91.6 | 3.4 | 5.0 |
+| Hallway, bright | 54.0 | 5 | 85.7 | 5.2 | 5.0 |
+| RIT room, medium light | 31.5 | 5 | 83.0 | 2.8 | 6.9 |
+| Hall, low light | 58.5 | 14 | 80.7 | 4.6 | 6.2 |
+| Study room, low light | 42.4 | 3 | 57.1 | 11.1 | 8.8 |
+| Terrace, medium light | 34.8 | 5 | 41.4 | 18.4 | 6.0 |
+| RIT parking lot, low light | 31.0 | 3 | 30.2 | 15.0 | 3.3 |
+| RIT garden, bright | 23.5 | 1 | 20.8 | 16.6 | 4.9 |
+
+Four rules for tests follow from these numbers:
+
+- **Choose the second for each recording.** At second 10, only four of the nine recordings have an area. At second 20, eight have one.
+- **Act fast.** Half of the areas last less than 6 seconds, and 39% last less than 5 seconds. A tap, the reaction of the app and the check must fit into this time.
+- **Record outdoors for longer.** The three outdoor recordings need 15 to 18 seconds to reach the first area and end 7 to 16 seconds after it.
+- **The place matters more than the light.** The bright garden has the lowest share of all, 21%, while the hall reaches 81% in low light.
+
+The TARIPlay study points the same way. It compares the nine recordings by branch coverage, the share of decision outcomes in an app's code that a test reaches. Coverage rises with the life span of the surfaces: the rank correlation, a value between −1 and 1, is 0.72. Coverage falls with the size of the place (−0.82) and hardly depends on the light (0.10). With nine recordings, the paper treats its correlations as descriptive patterns and not as definitive ones [@S37]. The first recordings for a test set should therefore show compact indoor scenes in which one surface stays in view.
+
+### How to make a good AR recording {#recording Good recordings}
+> Record 30 to 60 seconds, start with a slow scan of the main surface, and keep that surface in view while the test should act.
+
+- **Length.** ARCore plays only in real time [@S10], so a test takes as long as its recording. Make several short recordings instead of one long one.
+- **Start.** Point the phone at the main surface first and move sideways until the app shows it. In the hall in medium light, the first area is ready after one second.
+- **Movement.** Move slowly. ARCore loses its tracking when the motion is too fast [@S39]. Hold the phone still for a few seconds where the test should tap or drag.
+- **Light and surfaces.** Google names what makes surfaces hard to detect: white desks and other areas without texture, dim or very bright light, glass, and moving surfaces such as grass or water [@S40]. Avoid them in the basic recordings, and make separate recordings for each of these conditions.
+- **Image size.** Choose a camera setting with a large CPU image if people or programs will judge the screen, because playback otherwise shows a 640 × 480 image. The second video can slow down the app [@S1]. SceneView chooses the largest image by default [@S16].
+- **One orientation.** Hold the phone upright or sideways for the whole recording. Vuforia stops a recording when the orientation changes [@S20].
+- **File names.** Put place, light and size into the name, as ARTBank does: `hall_medium_small_indoor.mp4`.
+- **File transfer.** Copy the original file, for example with `adb pull` [@S11]. Vuforia warns that Slack and Google Photos compress videos, which makes its recordings unusable [@S20].
+- **Privacy.** A recording shows the room, and it names the phone model. With the Geospatial API it also holds the location [@S1]. Clear away letters, screens and family photos, keep other people out of the picture, and ask the owner of the room before you publish the file.
+
+### AR playback in automated tests {#tests Automated tests}
+
+Playback supplies the room, and a second program supplies the touches and checks the result. The guide to augmented reality app testing shows the whole path in [ten steps](https://amirmousavi.info/research/augmented-reality-app-testing#steps), from the recording to a test that runs after each change. The page on [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing) explains how a test finds and touches targets on the screen, and [TARIPlay](https://amirmousavi.info/publications/tariplay) automates this step for ARCore recordings. For teams that also build for headsets, [AR and VR testing](https://amirmousavi.info/research/ar-vr-testing) compares the two fields.
+
+### Questions and answers {#questions Questions}
+
+### What is AR playback?
+AR playback feeds a recorded AR session to an app, which handles it like live camera input. Developers use it to repeat the same walk through a room. The term also appears for ordinary videos inside AR scenes, which need no session recording.
+
+### Can ARCore use a normal MP4 video as camera input?
+No. Playback needs an MP4 file from an earlier ARCore recording [@S6]. ARCore finds the position of the phone from the camera images together with measurements of the motion sensors [@S40], and a video from the camera app lacks these measurements. Niantic states the same rule for its SDK: ordinary videos have no tracking data and cannot become playback data sets [@S18]. Conversely, any video player can show an ARCore recording [@S1].
+
+### How do I replay an ARKit session?
+Record it in Reality Composer, export it, and select it in Xcode under Replay data in the Run options of the scheme. The [seven steps](#arkit) above have the details. For a Unity app, ARFoundationReplay records on the iPhone and replays in the Unity Editor on a Mac [@S17].
+
+### How long can an ARCore recording be, and how large is the file?
+ARCore records until the app stops the recording, or until it pauses the session with the automatic stop turned on [@S7]. The storage on the phone sets the practical limit. At the 1.07 MB per second of the ARTBank recordings, ten minutes take about 640 MB and an hour about 3.8 GB.
+
+### Does a recording contain my taps?
+No. The file has video and sensor data only [@S5]. The app can add each tap to a custom track and read it back during playback, as in the [code above](#record-the-taps-and-repeat-them-during-playback). A Meta XR Simulator recording does contain the input, but no real room [@S25].
+
+### Where can I get AR recordings?
+[ARTBank](https://github.com/ARTBankManager/ARTBank) has 97 ARCore files with 3.9 GB in total. For 46 of them, the makers placed the camera at set distances, angles and heights from a mark, and 51 show everyday places indoors and outdoors. The nine benchmark recordings are stored twice, so 88 recordings are different (counted from the file list) [@S8]. Niantic offers two sample recordings of a statue for its SDK [@S19], and ARFoundationReplay has an example file on its release page [@S17]. ARKit replay needs your own recording from Reality Composer.
+
+### Why does playback show different planes each time?
+The file stores images and sensor values, not planes [@S6]. ARCore detects the planes again in every play, and its computer vision methods bring in some randomness [@S37]. See the [remedies](#variation) for tests.
+
+### How do I play a video inside an AR scene?
+Use the video component of your platform and attach it to an anchor or a detected surface:
+
+- **Android:** [`VideoNode`](https://github.com/SceneView/sceneview/blob/main/llms.txt) of the library SceneView [@S16]. In your own renderer, let `MediaPlayer` draw into a [`SurfaceTexture`](https://developer.android.com/reference/android/graphics/SurfaceTexture), which turns video frames into an OpenGL texture [@S41].
+- **Android XR:** [`SurfaceEntity`](https://developer.android.com/develop/xr/jetpack-xr-sdk/add-spatial-video), which shows stereo video from the player ExoPlayer on a flat surface in the 3D scene [@S47].
+- **iOS:** RealityKit's [`VideoMaterial`](https://developer.apple.com/documentation/realitykit/videomaterial), which puts a movie on the surface of a 3D object [@S42].
+- **Unity:** the [Video Player component](https://docs.unity3d.com/6000.3/Documentation/Manual/VideoPlayer.html), which plays a file on the texture of an object [@S43].
+- **Browser:** [`VideoTexture`](https://threejs.org/docs/pages/VideoTexture.html) in Three.js [@S44], or a video layer from WebXR's [`XRMediaBinding`](https://developer.mozilla.org/en-US/docs/Web/API/XRMediaBinding), which is still marked as experimental [@S45].
+
+### Sources {#sources}
+
+[S1]: Google. *Recording and playback introduction*. ARCore documentation. https://developers.google.com/ar/develop/recording-and-playback
+[S2]: Apple. *Recording and Replaying AR Session Data*. ARKit documentation. https://developer.apple.com/documentation/arkit/recording-and-replaying-ar-session-data
+[S3]: Android Developers. *Media projection*. Android documentation. https://developer.android.com/media/grow/media-projection
+[S4]: Apple. *ReplayKit*. Apple Developer documentation. https://developer.apple.com/documentation/replaykit
+[S5]: Google. *Add custom data while recording on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/custom-data-track
+[S6]: Unity. *ARCore Session Recording*. Google ARCore XR Plug-in 6.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arcore@6.7/manual/arcore-session-recording.html
+[S7]: Google. *Session*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/Session
+[S8]: Yang X, Zhang X, Rafi T, Wang X. *AR Test Bank (ARTBank)*. GitHub repository. https://github.com/ARTBankManager/ARTBank
+[S9]: Google. *RecordingConfig*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/RecordingConfig
+[S10]: Google. *Record and play back an AR session on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/developer-guide
+[S11]: Google. *Introduction to ARCore Recording and Playback API*. ARCore codelab. https://codelabs.developers.google.com/codelabs/arcore-record-and-playback-intro
+[S12]: Google. *RecordingStatus*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/RecordingStatus
+[S13]: Google. *PlaybackStatus*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/PlaybackStatus
+[S14]: Google. *Record and play back an AR session on Android NDK*. ARCore documentation. https://developers.google.com/ar/develop/c/recording-and-playback/developer-guide
+[S15]: Google. *Record and play back an AR session on AR Foundation targeting Android*. ARCore documentation. https://developers.google.com/ar/develop/unity-arf/recording-and-playback/developer-guide
+[S16]: SceneView. *SceneView API guide*. GitHub repository, 2026. https://github.com/SceneView/sceneview/blob/main/llms.txt
+[S17]: asus4. *AR Foundation Replay*. GitHub README, version 0.5.0, 2026. https://github.com/asus4/ARFoundationReplay
+[S18]: Niantic Spatial. *Recording and Playback*. NSDK 4.5 documentation. https://nianticspatial.com/docs/nsdk/features/playback/
+[S19]: Niantic Spatial. *How to set up playback*. NSDK 4.5 documentation. https://nianticspatial.com/docs/nsdk/how-to/playback/setting_up_playback/
+[S20]: PTC. *Recording and Playback*. Vuforia Engine Library. https://developer.vuforia.com/library/vuforia-engine/platform-support/recording-and-playback/recording-and-playback/
+[S21]: PTC. *Session Recorder, Native API*. Vuforia Engine Library. https://developer.vuforia.com/library/vuforia-engine/platform-support/recording-and-playback/session-recorder-native-api/
+[S22]: Microsoft. *Using the Windows Device Portal*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/using-the-windows-device-portal
+[S23]: Microsoft. *Perception simulation*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/perception-simulation-overview
+[S24]: Snap. *Previewing Your Lens*. Lens Studio documentation. https://docs.lensstudio.com/develop/foundation/lens-studio-workflow/previewing-your-lens
+[S25]: Meta. *Capture a Meta XR Simulator Session*. Meta documentation, September 2026. https://developers.meta.com/vr/documentation/unity/xrsim-session-capture/
+[S26]: Meta. *IWER in Action*. Immersive Web Emulation Runtime documentation. https://meta-quest.github.io/immersive-web-emulation-runtime/action.html
+[S27]: Android Developers. *Test your app with ARCore test rules*. Jetpack XR documentation. https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/testing
+[S28]: Apple. *Interacting with your visionOS app in Device Hub*. Xcode documentation. https://developer.apple.com/documentation/xcode/interacting-with-your-visionos-app-in-device-hub
+[S29]: Technische Universität Ilmenau. *New Tools for Reproducible AR Experiments: ARC and ARW*. University news. https://www.tu-ilmenau.de/en/news/new-tools-for-reproducible-ar-experiments-arc-and-arw
+[S30]: Chhajed H, Eaton M, Ganj A, et al. *OpenHIPE: An Open-Source Software Ecosystem for Human-Centered Evaluation of Interactive Perception Systems*. arXiv, 2026. https://doi.org/10.48550/arXiv.2612.12063
+[S31]: JetBrains. *Calling Java from Kotlin*. Kotlin documentation. https://kotlinlang.org/docs/java-interop.html
+[S32]: Google. *HelloRecordingPlaybackActivity.java*. ARCore SDK sample recording_playback_java. https://github.com/google-ar/arcore-android-sdk/tree/main/samples/recording_playback_java
+[S33]: Google. *Frame*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/Frame
+[S34]: Google. *ARRecordingManager*. ARCore Extensions API reference. https://developers.google.com/ar/reference/unity-arf/class/Google/XR/ARCoreExtensions/ARRecordingManager
+[S35]: Google. *ARPlaybackManager*. ARCore Extensions API reference. https://developers.google.com/ar/reference/unity-arf/class/Google/XR/ARCoreExtensions/ARPlaybackManager
+[S36]: Apple. *Reality Composer*. App Store, version 1.6. https://apps.apple.com/us/app/reality-composer/id1462358802
+[S37]: Mousavi SA, Wang X. *TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos*. ICSE, 2026. https://doi.org/10.1145/3744916.3787817
+[S38]: Mousavi SA, Wang X. *TARIPlay: Metadata-Guided AR Testing Framework and Experiments*. Public package with apps and scripts, 2026. https://anonymous.4open.science/r/TARIPlay-53F4
+[S39]: Google. *TrackingFailureReason*. ARCore API reference for Java. https://developers.google.com/ar/reference/java/com/google/ar/core/TrackingFailureReason
+[S40]: Google. *Environment*. ARCore design guidelines. https://developers.google.com/ar/design/environment/definition
+[S41]: Android Developers. *SurfaceTexture*. Android API reference. https://developer.android.com/reference/android/graphics/SurfaceTexture
+[S42]: Apple. *VideoMaterial*. RealityKit documentation. https://developer.apple.com/documentation/realitykit/videomaterial
+[S43]: Unity. *Video Player*. Unity 6.3 manual. https://docs.unity3d.com/6000.3/Documentation/Manual/VideoPlayer.html
+[S44]: Three.js. *VideoTexture*. Three.js documentation. https://threejs.org/docs/pages/VideoTexture.html
+[S45]: MDN. *XRMediaBinding*. Mozilla web documentation. https://developer.mozilla.org/en-US/docs/Web/API/XRMediaBinding
+[S46]: Schwandt T, Kunert C, Broll W. *Recording of repeatable AR sessions exemplified by ARKit and Unity*. ISMAR-Adjunct, 2024. https://doi.org/10.1109/ismar-adjunct64951.2024.00086
+[S47]: Android Developers. *Add spatial video to your app*. Jetpack XR documentation. https://developer.android.com/develop/xr/jetpack-xr-sdk/add-spatial-video
+
+## VR testing: how to test virtual reality apps and their GUI
+https://amirmousavi.info/research/vr-testing
+
+VR testing checks that a virtual reality (VR) app works, stays fast and feels comfortable while the user looks around and acts inside a computer-made 3D scene. A VR test has to supply what a headset supplies: the direction of the head, the position of the hands and the press of a button. A simulator can do this on a computer, so most function tests run without a headset. Frame rate, heat and comfort still need the real device. This guide is for people who build VR apps. To check whether a PC or a browser is ready for VR, start with the first table.
+
+### What is a VR test, and which one do you need? {#definition VR test}
+> People use the words "VR test" for a check of a computer, of a headset's browser, of an app or of a person.
+
+Table: Four different checks are called a VR test. The checks of a PC and of a browser are free.
+| Your question | Test | What you get |
+|:--|:--|:--|
+| Is my PC ready for VR? | [SteamVR Performance Test](https://store.steampowered.com/app/323910/) by Valve, free since 2016 [@T1] | Whether the PC can run VR at 90 frames per second; if not, whether the graphics card or the processor holds it back |
+| ^ | [VRMark](https://benchmarks.ul.com/vrmark), Basic Edition, free; needs no headset [@T2] | Whether the PC is fast enough for two PC headsets, the HTC Vive and the Oculus Rift; if not, how far it falls short |
+| ^ | Meta's [list of PC requirements](https://www.meta.com/help/quest/140991407990979/) for a Quest headset connected to a PC | The processors and graphics cards that Meta supports |
+| Does VR work in my headset's browser? | [WebXR samples](https://immersive-web.github.io/webxr-samples/) [@T3] | An answer to "Does my browser support WebXR?" and small scenes to open; WebXR is the browser interface for VR and AR |
+| Does the app that I build work? | VR app testing, the subject of this page | Faults in function, interface, speed and comfort |
+| What can VR show about a person? | Tests of memory, attention or skill inside a VR scene | A score of the person; a review of 24 studies found that VR memory tests agree well with the usual ones [@R1] |
+
+### What does a VR app test cover? {#coverage What to test}
+> Test function, interface, speed, start, space, comfort, devices and accessibility, each against a limit.
+
+Meta checks part of these limits before its store accepts an app, so they make good pass marks. Meta calls its rules Virtual Reality Checks (VRCs). The list of December 15, 2026 has 68 active rules, and 44 of them are required for immersive apps, which includes VR (counted from the list) [@M1]. The others are advice.
+
+Table: Five of the eight areas have a limit in numbers. Of the rules by Meta, those on accessibility are advice and the others are required. The Android XR limits come from the quality guidelines of Google; Android XR is its system for headsets and glasses.
+| Area | Check | Limit | From |
+|:--|:--|:--|:--|
+| Function | Install, start and use the app | No crash, no freeze, no long time without a response | Meta [@M1] |
+| Interface | Reach and press each control | Targets of at least 48 × 48 dp, a size unit that is independent of the screen | Android XR [@A1] |
+| Speed | Frames per second (fps) | At least 60 fps; interactive apps also need a display rate of 72 Hz or more | Meta [@M2] |
+| ^ | Time per frame | Below 13.8 ms at 72 Hz, below 11.1 ms at 90 Hz | Android XR [@A1] |
+| Start | Time from launch to a picture that follows the head | 4 seconds, or a loading sign | Meta [@M3] |
+| ^ | Launch when no part of the app is in memory yet | Below 2 seconds on average | Android XR [@A1] |
+| Tracking and space | Play sitting, standing or walking | Standing and walking modes fit into 6.5 × 6.5 feet, about 2 × 2 m | Meta [@M4] |
+| Comfort | Delay from a movement to its picture | Below 50 ms to feel responsive, better below 20 ms | John Carmack, 2013, quoted in a review [@R2] |
+| Devices | Run on each headset that the store page names | The limits above, also on the slowest headset | Your store page |
+| Accessibility | Play without sound; read all text | Every step can be finished this way | Meta [@M1] |
+
+Apps that mix virtual objects with the real room need further tests, with real surfaces and light. The page on [AR and VR testing side by side](https://amirmousavi.info/research/ar-vr-testing) has 24 test cases for both.
+
+### What is VR GUI testing? {#gui GUI testing}
+> In VR, the interface is the scene. A lever, a door handle and a floating menu are all controls.
+
+VR GUI testing checks the parts of a virtual scene that a user can act on. The letters GUI stand for graphical user interface. In a study of open-source projects, GUI tests ranged from a single switch to a whole 3D environment [@R3]. A user reaches these parts in four ways: with a controller [@U1], with a tracked hand, with the eyes [@A2], or with the head. In the last case, the user turns until a white point in the middle of the view rests on the object for a moment [@R4].
+
+**Why mobile test tools miss it.** A tool for phone apps reads the list of buttons that the operating system keeps. A VR app made with Unity, a common 3D engine, does not put its controls into this list. They sit inside the compiled program [@R5], so a phone tool sees one picture and no buttons. The control may also be behind the user, behind a wall or out of reach. A VR test therefore has to move first.
+
+**How a test finds and triggers objects.** Most research tools repeat the loop in the figure. VRTest, for example, reads the scene, moves and turns the camera, and triggers the object in view [@R4]. An object is covered when the test has triggered it at least once. *Interactable object coverage* is the number of covered objects divided by the number of objects that can be triggered. VRTest and VRGuide count objects of the same type as one [@R4; @R6].
+
+![Loop of five steps of a VR GUI test: read the scene, choose an object, move and turn the camera, trigger the object, check the result, then start again. Below the loop, four ways to choose the next object: random, nearest first, a place from which hidden objects come into view, and a graph of possible actions.](vr-testing/vr-gui-test-loop)
+Caption: The tools differ most in step 2, the choice of the next object. Drawn from the papers on VRTest [@R4], VRGuide [@R6] and XRintTest [@R8].
+
+The choice matters. In five Unity projects with a limit of 100 seconds, VRTest triggered 9% of the objects on average with random movement and 77% when it went to the nearest object first (means computed from the paper's table) [@R4].
+
+**What counts as a failure.** The rule that decides between right and wrong is called the test oracle. VRGuide, a later tool by the same group, reports crashes and other unhandled errors of the program [@R6]. It cannot know that a door should have opened. A person has to write such checks, as in the [example below](#unity).
+
+### Which research tools automate VR testing? {#research Research tools}
+> The tools differ in what they need from you: the Unity project, the finished app, or an adapter, which is code that connects the tool to your app.
+
+The eleven tools and studies below explore VR scenes, find controls in pictures or look for one kind of fault. Xiaoyin Wang of The University of Texas at San Antonio wrote VRTest and led the work on VRGuide. He is also co-author of [TARIPlay](https://amirmousavi.info/publications/tariplay), a framework by Mousavi and Wang that tests AR apps with recorded sessions [@R23].
+
+Table: Five of the eleven tools need the Unity project, five work on the finished app, and one needs an adapter. Each result belongs to its own set of apps, so compare numbers only within a row.
+| Tool | Idea | Tried on | Result | Code |
+|:--|:--|:--|:--|:--|
+| **Needs the Unity project** | < | < | < | < |
+| VRTest, 2022 [@R4] | Goes to the nearest object that was not triggered yet | 5 projects, 100 s each | 55% to 100% of the objects; random movement 0% to 25% | [Project page](https://sites.google.com/view/vrtest2021) |
+| VRGuide, 2023 [@R6] | Moves to places from which hidden objects come into view | 8 projects, 300 s each | Triggered more objects than VRTest in 2 projects; in the other 6, stopped finding new objects after 31% less time on average | [Project page](https://sites.google.com/view/vrguide2023) |
+| VRExplorer, 2025 [@R7] | Walks along Unity's navigation map and performs grabbing and other actions that the tester marked | 11 projects | 81% of the code lines run on average; VRGuide 45% (means computed from the paper's tables) | [GitHub](https://github.com/TsingPig/VRExplorer_Release) |
+| XRintTest, 2026 [@R8] | Builds a graph of possible interactions and imitates the controllers | 373 interactions in 10 scenes | 93% performed; random input 8% | [GitHub](https://github.com/ruizhengu/XRintTest) |
+| UltraInstinctVR, 2026 [@R9] | Follows a model of selecting, moving and grabbing, and checks the outcome after each step | 10 apps | 30 different failures; the best of four other tools 17 | [Archive](https://doi.org/10.5281/zenodo.19248284) |
+| **Works on the finished app** | < | < | < | < |
+| AutoVR, 2025 [@R5] | Reads the controls from the running Unity program and calls them directly | 366 Quest apps | 390 different transfers of sensitive data triggered; Android Monkey, which taps at random, 117 | [GitHub](https://github.com/OSUSecLab/AutoVR) |
+| Orienter, 2026 [@R10] | A language model that reads images finds the controls in a screenshot | 936 views from 77 apps | 83% of the controls hit in a simulated test of 60 min; random points 65% | [Project page](https://sites.google.com/view/gui-orienter) |
+| VRScout, 2025 [@R24] | Learns to move and press from 3.5 hours of play by a person | 5 levels of the game Beat Saber | 81% to 96% of the hits were good; 32% to 84% when it planned a fixed number of steps ahead | [GitHub](https://github.com/wrainw/VRScout_Agent) |
+| GPT-4o study, 2025 [@R11] | Asks a language model to name the objects in view | 270 screenshots of one game | 71% of the objects found with a prompt that asks for steps; 42% with a plain prompt | [GitHub](https://github.com/qzydustin/LLM4VR) |
+| StereoID, 2024 [@R12] | Compares the pictures for the left and the right eye | 82 screenshots from bug reports, each with a wrong pair of eye pictures | Fault found in 65 of the 82 | [Project page](https://sites.google.com/view/stereoid) |
+| **Needs an adapter for each app** | < | < | < | < |
+| iv4XR, 2021 [@R13] | Software agents solve a test task that is written in Java | The 3D game Lab Recruits | The tester names the goal, and the agent finds the way to it | [GitHub](https://github.com/iv4xr-project/aplib) |
+
+### Which tool finds the most failures?
+
+The ranking depends on what a study counts. One study ran five tools on the same ten apps. UltraInstinctVR, the tool of its authors, found the most failures. The authors explain this mainly with its checks of the outcome [@R9]. The first three tools in the chart ran 30 times for 20 minutes per app. XRintTest and VRExplorer ran once for 10 minutes, their default, because they contain no random step [@R9].
+
+![Bar chart of different failures that five tools found in ten open-source VR apps: UltraInstinctVR 30, VRGreed 17, VRGuide 16, XRintTest 13, VRExplorer 8.](vr-testing/failures-by-tool)
+Caption: UltraInstinctVR found 30 different failures, almost twice as many as the next one. VRGreed is the nearest-object method of VRTest. Numbers from Longfils and co-authors, 2026 [@R9].
+
+In the same study, VRGuide ran 15% to 23% of the code lines and VRExplorer 10% to 12% [@R9]. In the VRExplorer study, the order was the reverse [@R7]. The two studies used different projects and Unity versions. Run two tools on your own scene before you choose one.
+
+### Which tools can test a VR app without a headset? {#tools Tools}
+> A simulator replaces the headset, a test library runs the checks, and a replay repeats the movements of a person.
+
+Meta, Google, Apple, Unity and Valve each offer a way to run VR apps on a computer. The table lists 13 tools for daily work. For tools that work with phones and recorded rooms, see [the AR testing tools](https://amirmousavi.info/research/augmented-reality-app-testing#tools).
+
+Table: Quest, Android XR, Vision Pro and browser apps each have a simulator, and five of the other nine tools work with Unity. Checked in December 2026.
+| Tool | Use it to | Runs on | Limit |
+|:--|:--|:--|:--|
+| **Unity** | < | < | < |
+| XR Interaction Simulator [@U1] | Drive headset, controllers and hands with keyboard and mouse | Unity Editor, with the XR Interaction Toolkit (XRI) 3.7 | The scene needs an XR Origin, the object that stands for the user |
+| Unity Test Framework [@U2] | Run C# checks inside the playing scene, also from the command line | Editor or device | You write each check |
+| Mock Runtime of the OpenXR plug-in [@U3] | Test code that calls OpenXR, the common interface between apps and headsets | Editor | No interactive use |
+| AltTester [@G2] | Find Unity objects by name and act on them from a test script | Editor and builds | Its library goes into the build |
+| **Unreal** | < | < | < |
+| Automation Test Framework [@E1] | Run unit, feature and quick "smoke" tests | Unreal Editor and builds | You write each check |
+| **Unity and Unreal** | < | < | < |
+| Meta XR Simulator [@M5] | Run the app with a model of a Quest headset, and replay a session without a person | Windows, macOS | Does not imitate the speed of the headset |
+| GameDriver [@G1] | Send head, hand and controller input from a test script | Quest, Vision Pro, Pico and SteamVR headsets | Commercial; a plugin goes into the test build |
+| **On a Quest headset** | < | < | < |
+| Meta's scriptable testing [@M6] | Turn off the boundary, dialogs and sleep mode, so that a test is not interrupted | Quest with a test account | Prepares the headset; brings no checks |
+| **Other platforms** | < | < | < |
+| Android XR emulator [@A2] | Try an app for Android XR with mouse and keyboard | Windows, macOS on Apple chips | Imitates a pinch of the right hand only |
+| Simulated Vision Pro in Xcode [@P1] | Look and tap with the pointer, walk with the W, A, S and D keys | macOS | Apple's UI tests do not work with apps built for visionOS [@P2] |
+| Immersive Web Emulator [@W1] | Test WebXR pages with a simulated Quest | Chrome, Edge | Browser pages only |
+| SteamVR null driver [@V1] | Start SteamVR on a PC without a headset | Windows, Linux | You switch it on in settings files, and an update of SteamVR replaces them |
+| Monado [@V2] | Run an app against an open-source OpenXR runtime with a simulated headset and controllers | Linux, Android, partly Windows [@V3] | You set the head and hand positions in a control window |
+
+Meta's simulator can record a session to a file and replay the same head and hand movements on a build server. The replay does not judge the result. Your script has to set a time limit and read the exit status and the logs [@M8]. Do not confuse it with AutoDriver, an older recorder in the Quest system. AutoDriver works only with VrApi, an interface that Meta deprecated in 2022, and not with OpenXR [@M7]. For apps that need camera video as well, see [AR playback](https://amirmousavi.info/research/ar-playback).
+
+### How do you automate a first VR GUI test in Unity? {#unity First Unity test}
+> The test below selects a button the way a hand does and checks that the button reacts once.
+
+You need Unity, its Test Framework and the XR Interaction Toolkit. The toolkit splits each action into three parts. An *interactor* is the hand or ray, an *interactable* is the object, and the *interaction manager* connects the two [@U4].
+
+1. **Create a test assembly.** In the menu, choose Assets > Create > Testing > Test Assembly Folder [@U5]. Select the new assembly file and choose Any Platform, because Unity treats tests for the Editor alone as Edit Mode tests, which run while the scene is stopped [@U8].
+2. **Connect the toolkit.** In the same file, add references to `Unity.XR.Interaction.Toolkit`, which holds the classes below [@U4], and to the assembly of your own code. A test cannot refer to Unity's default assembly, so first give your code an assembly definition file of its own [@U8].
+3. **Choose one object.** Take the control that matters most, such as the button that starts the app.
+4. **Write the check first.** State what must be true after the press: the event fired once, a door is open, a text has changed.
+5. **Send the action.** `StartManualInteraction` tells the interactor to hold the object until `EndManualInteraction` [@U6].
+6. **Wait a frame.** `yield return null` lets Unity compute the next frame before the check [@U7].
+7. **Run it from the command line.** Add the last code block to your build server; the result is an XML file [@U2].
+8. **Try the scene by hand.** Repeat the path with the XR Interaction Simulator, then once in a headset.
+
+```
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+
+public class StartButtonTest
+{
+    [UnityTest]
+    public IEnumerator ButtonReactsOnceToOnePress()
+    {
+        new GameObject("Manager").AddComponent<XRInteractionManager>();
+
+        // The button: replace the cube with your own prefab.
+        var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        IXRSelectInteractable button = cube.AddComponent<XRSimpleInteractable>();
+        int presses = 0;
+        button.selectEntered.AddListener(_ => presses++);
+
+        // The hand: a direct interactor needs a trigger collider.
+        var hand = new GameObject("Hand");
+        hand.AddComponent<SphereCollider>().isTrigger = true;
+        var interactor = hand.AddComponent<XRDirectInteractor>();
+        yield return null;
+
+        interactor.StartManualInteraction(button);
+        yield return null;
+        Assert.IsTrue(button.isSelected);
+        Assert.AreEqual(1, presses);
+
+        interactor.EndManualInteraction();
+        yield return null;
+        Assert.IsFalse(button.isSelected);
+    }
+}
+```
+
+```
+Unity.exe -runTests -batchmode -projectPath PATH_TO_YOUR_PROJECT -testResults results.xml -testPlatform PlayMode
+```
+
+This test proves that the object reacts. It does not prove that a user can reach the object, because it skips the way there. For that, add a test that moves the hand from its start position, or let one of the [research tools](#research) walk through the scene.
+
+### How do you test performance and comfort in VR? {#comfort Speed and comfort}
+> Measure speed on the slowest headset you support, and ask people about comfort with a fixed questionnaire.
+
+Measure speed with a tool on the headset. OVR Metrics Tool by Meta shows frame rate, heat, slowdowns through heat and stale frames, over the running app or in a table file [@M9]. A stale frame means that a new picture was late and the headset showed the old one again [@M10]. Watch four values:
+
+- **Time per frame.** An app has 13.9 ms for a frame at 72 Hz, 11.1 ms at 90 Hz and 8.3 ms at 120 Hz (computed as 1000 divided by the rate). Google rounds the first value down to 13.8 ms [@A1].
+- **Stale frames per second.** Look for scenes in which the count is above 0 and below the display rate. There, users see some pictures twice and miss others [@M10].
+- **Heat over time.** Play the longest scene to its end, because a hot headset lowers its speed. The value Power Level in the tool shows when this happens [@M10].
+- **Delay from movement to picture.** A study filmed the hand controllers of four PC headsets with a high-speed camera. At the start of a sudden movement, the picture followed 21 to 42 ms later. Once the system could predict the movement, 2 to 13 ms remained [@R14].
+
+Some slow spots can be found before the app runs. A study of VR and AR projects made with Unreal wrote a program that searches settings files and code for known causes of low speed. It found 428 such places in 37 projects, and most of the known causes were engine settings [@R25].
+
+Speed also changes how people feel. A study compared 60, 90, 120 and 180 fps and found that people tend to feel fewer sickness symptoms from 120 fps on [@R15].
+
+*Cybersickness* is the nausea, dizziness and eye strain that VR can cause. Ask the same people before and after a session, and compare versions of the app with the same scene and duration.
+
+Table: Three common questionnaires have 6 to 16 questions. The newest one, CSQ-VR, is the shortest and can also be answered inside the VR scene.
+| Questionnaire | Questions | Answers | How to score |
+|:--|:--|:--|:--|
+| Simulator Sickness Questionnaire (SSQ), 1993 [@R16] | 16 | 0 to 3 | Add the answers of each group and multiply: nausea × 9.54, eye strain × 7.58, disorientation × 13.92; for the total, add the three sums and multiply by 3.74 [@R17] |
+| Virtual Reality Sickness Questionnaire (VRSQ), 2018 [@R18] | 9 | 0 to 3 | Eye strain: sum ÷ 12 × 100; disorientation: sum ÷ 15 × 100; the total is their mean [@R19] |
+| Cybersickness in VR Questionnaire (CSQ-VR), 2023 [@R20] | 6 | 1 to 7 | Add all answers: 6 means no symptoms, 42 is the maximum |
+
+In a study with 39 people, the questions of the CSQ-VR agreed with each other better than those of the SSQ and the VRSQ [@R20]. A program can check one cause of discomfort without people: StereoID, listed above, looks for differences between the two eye pictures that should not be there [@R12].
+
+### What do VR projects test today? {#practice In practice}
+> Most open-source VR projects have no tests at all, and tests of the interface are rare.
+
+Two studies of open-source VR projects found tests in 19% and in 5% of them (computed from the counts below).
+
+Facts:
+61 of 314 | open-source Unity VR projects had tests in a 2023 study [@R3]
+6 of 119 | open-source VR projects had tests in a 2020 study [@R21]
+8 of 370 | tests in the sample of the 2023 study checked the interface, 2% (computed) [@R3]
+34 | papers on testing extended reality (XR), the group name for VR and AR, in a mapping study of 2025 [@R22]
+
+The 2023 study also looked at the quality of the tests. On average, 38% of the tests of a project had at least one sign of poor design [@R3]. The authors sorted the 370 tests by hand into 13 groups, and a test could belong to several. The largest group, 236 tests, checked the logic of the app. Only four tests checked a response to a longer series of user actions [@R3].
+
+For a small team, this suggests an order of work. First write one test for each control that a user must press to finish the main task. Then let a tool explore the scenes for crashes. Then measure frame rate on the slowest headset before each release.
+
+### Questions and answers {#questions Questions}
+
+### What is a VR test?
+For a developer, it is a check of a VR app with real or simulated head and hand input. Outside software teams, the words often mean a check of a computer, such as the SteamVR Performance Test [@T1].
+
+### How do I test a VR app without a headset?
+Use the simulator of your platform: the XR Interaction Simulator in Unity [@U1], Meta XR Simulator for Quest apps [@M5], the emulator for Android XR [@A2], Xcode for Vision Pro [@P1] or the Immersive Web Emulator for browser apps [@W1]. Then test speed and comfort on a real headset, because a simulator such as Meta's does not copy the hardware [@M5].
+
+### What is VR GUI testing?
+It is a test of everything in the scene that reacts to the user, such as menus, switches and objects to grab. The test moves to an object, triggers it and compares the result with what should happen.
+
+### Can Appium test VR apps?
+Only their flat parts. Appium, a tool that controls phone apps from a script, can accept dialogs and change permissions on Android [@G3]. The 3D objects of a scene are not in the layout that Android knows [@R5]. AltTester and GameDriver put a helper into the test build and can therefore find these objects [@G1; @G2]. How this works for phones is on the page about [GUI testing of AR apps](https://amirmousavi.info/research/ar-gui-testing).
+
+### Which frame rate must a VR app reach?
+Meta's store demands 60 fps and recommends 72 fps or more for Quest apps. An app may draw half as many frames, for example 36 fps at 72 Hz, in parts where the headset adds the frames in between (Application SpaceWarp) [@M2]. Google advises at least 72 fps for Android XR and names 90 fps as the goal [@A3].
+
+### How do I test for motion sickness?
+Let people who do not know the app play it for a fixed time, and give them a questionnaire before and after. Use the CSQ-VR if they should answer inside the headset. Report nausea, eye strain and dizziness one by one as well as the total.
+
+### Is my PC ready for VR?
+Run Valve's free test and read its verdict [@T1]. Then compare your graphics card with the list of your headset's maker, because a general test does not know your headset: VRMark, for example, rates a PC for the HTC Vive and the Oculus Rift [@T2].
+
+### How does VR testing differ from AR testing?
+In VR, the app draws the whole world, so a test can start from the same scene each time and move the camera itself. In AR, the world is a real room. A tool such as VRTest cannot steer the camera in a recorded video [@R23], so [TARIPlay](https://amirmousavi.info/publications/tariplay) finds the areas in the video where a tap can have an effect. On four AR apps, it reached 55.80% of the branches in AR-related code on average, against 41.98% with random gestures; a branch is one outcome of a decision in the code [@R23]. The [guide to AR app testing](https://amirmousavi.info/research/augmented-reality-app-testing) covers that side.
+
+### Sources {#sources}
+[T1]: Valve. *SteamVR Performance Test*. Steam store page, 2016. https://store.steampowered.com/app/323910/
+[T2]: UL Solutions. *VRMark*. Product page. https://benchmarks.ul.com/vrmark
+[T3]: Immersive Web Working Group. *WebXR Samples*. https://immersive-web.github.io/webxr-samples/
+[M1]: Meta. *Virtual Reality Checks for Quest apps*. Meta documentation. https://developers.meta.com/vr/resources/publish-quest-req/
+[M2]: Meta. *VRC.Quest.Performance.1*. Meta documentation, December 2026. https://developers.meta.com/vr/resources/vrc-quest-performance-1/
+[M3]: Meta. *VRC.Quest.Performance.3*. Meta documentation. https://developers.meta.com/vr/resources/vrc-quest-performance-3/
+[M4]: Meta. *VRC.Quest.Tracking.1*. Meta documentation. https://developers.meta.com/vr/resources/vrc-quest-tracking-1/
+[M5]: Meta. *Meta XR Simulator introduction*. Meta documentation, November 2026. https://developers.meta.com/vr/documentation/unity/xrsim-intro/
+[M6]: Meta. *Use scriptable testing services to enable E2E testing*. Meta documentation, October 2026. https://developers.meta.com/vr/documentation/unity/ts-scriptable-testing/
+[M7]: Meta. *Using AutoDriver to record inputs*. Meta documentation. https://developers.meta.com/vr/documentation/unity/ts-autodriver/
+[M8]: Meta. *Automated testing with Meta XR Simulator*. Meta documentation, September 2026. https://developers.meta.com/vr/documentation/native/xrsim-native-automated-testing/
+[M9]: Meta. *OVR Metrics Tool*. Meta documentation, November 2026. https://developers.meta.com/vr/documentation/unity/ts-ovrmetricstool/
+[M10]: Meta. *OVR Metrics Tool stats definition guide*. Meta documentation. https://developers.meta.com/vr/documentation/unity/ts-ovrstats/
+[A1]: Android Developers. *Quality guidelines for immersive Android XR apps*. https://developer.android.com/docs/quality-guidelines/android-xr/immersive
+[A2]: Android Developers. *Run apps on the emulator for XR headsets and glasses*. https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses
+[A3]: Android Developers. *Plan a GPU frame budget*. https://developer.android.com/develop/xr/unity/performance/gpu-frame-budget
+[P1]: Apple. *Interacting with your visionOS app in Device Hub*. Xcode documentation. https://developer.apple.com/documentation/xcode/interacting-with-your-visionos-app-in-device-hub
+[P2]: Apple. *XCUIAutomation*. Documentation. https://developer.apple.com/documentation/xcuiautomation
+[U1]: Unity. *XR Interaction Simulator*. XR Interaction Toolkit 3.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.7/manual/xr-interaction-simulator-overview.html
+[U2]: Unity. *Command-line reference*. Unity 6.3 Manual. https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction/reference-command-line
+[U3]: Unity. *Mock Runtime Test Suite Sample*. OpenXR Plugin 1.17 documentation. https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.17/manual/samples/mock-runtime-tests-sample.html
+[U4]: Unity. *XRInteractionManager*. XR Interaction Toolkit 3.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.7/api/UnityEngine.XR.Interaction.Toolkit.XRInteractionManager.html
+[U5]: Unity. *Create a test assembly*. Unity 6.3 Manual. https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction/getting-started/workflow-create-test-assembly
+[U6]: Unity. *XRBaseInteractor*. XR Interaction Toolkit 3.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.7/api/UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor.html
+[U7]: Unity. *UnityTestAttribute*. Test Framework 1.9 documentation. https://docs.unity3d.com/Packages/com.unity.test-framework@1.9/api/UnityEngine.TestTools.UnityTestAttribute.html
+[U8]: Unity. *Edit mode and Play mode tests*. Unity 6.3 Manual. https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/test-framework-introduction/getting-started/edit-mode-vs-play-mode-tests
+[E1]: Epic Games. *Automation Test Framework in Unreal Engine*. Documentation. https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine
+[G1]: GameDriver. *XR Driver*. Product page. https://gamedriver.ai/products/xr-driver
+[G2]: AltTester. *Advanced usage*. AltTester Unity SDK documentation. https://alttester.com/docs/sdk/latest/pages/advanced-usage.html
+[G3]: Appium. *Execute Methods*. UiAutomator2 driver documentation. https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/
+[W1]: Meta. *Immersive Web Emulator*. GitHub README, 2026. https://github.com/meta-quest/immersive-web-emulator
+[V1]: username223. *SteamVRNoHeadset*. GitHub README. https://github.com/username223/SteamVRNoHeadset
+[V2]: Monado. *Developing with Monado*. Project documentation. https://monado.freedesktop.org/developing-with-monado.html
+[V3]: Monado. *What is Monado?* Project page. https://monado.freedesktop.org/
+[R1]: Mancuso V, Sarcinella ED, Bruni F, et al. *Systematic review of memory assessment in virtual reality: evaluating convergent and divergent validity with traditional neuropsychological measures*. Frontiers in Human Neuroscience, 2024. https://doi.org/10.3389/fnhum.2024.1380575
+[R2]: Stauffert J-P, Niebling F, Latoschik ME. *Latency and Cybersickness: Impact, Causes, and Measures. A Review*. Frontiers in Virtual Reality, 2020. https://doi.org/10.3389/frvir.2020.582204
+[R3]: Rzig DE, Iqbal N, Attisano I, Qin X, Hassan F. *Virtual Reality (VR) Automated Testing in the Wild: A Case Study on Unity-Based VR Applications*. ISSTA, 2023. https://doi.org/10.1145/3597926.3598134
+[R4]: Wang X. *VRTest: An Extensible Framework for Automatic Testing of Virtual Reality Scenes*. ICSE Companion, 2022. https://doi.org/10.1145/3510454.3516870
+[R5]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. arXiv, 2025. https://doi.org/10.48550/arXiv.2508.12187
+[R6]: Wang X, Rafi T, Meng N. *VRGuide: Efficient Testing of Virtual Reality Scenes via Dynamic Cut Coverage*. ASE, 2023. https://doi.org/10.1109/ASE56229.2023.00197
+[R7]: Zhu Z, Dai H-N, Guo H, Liao Z, Zheng Z. *VRExplorer: A Model-based Approach for Semi-Automated Testing of Virtual Reality Scenes*. ASE, 2025. https://doi.org/10.1109/ASE63991.2025.00047
+[R8]: Gu R, Rojas JM, Shin D. *Automated testing of prevalent 3D user interactions in virtual reality applications*. Automated Software Engineering, 2026. https://doi.org/10.1007/s10515-026-00620-1
+[R9]: Longfils G, Cauz M, Blouin A, Devroey X. *System Test Generation for Virtual Reality Applications using Scenario Models*. arXiv, 2026. https://doi.org/10.48550/arXiv.2605.07534
+[R10]: Li S, Li B, Liu Y, et al. *Look Before You Leap: Context-Sensitive GUI Grounding for Boosting Automated Extended Reality (XR) Testing*. Proceedings of the ACM on Software Engineering (FSE), 2026. https://doi.org/10.1145/3808134
+[R11]: Qi Z, Li H, Qin H, Peng K, He S, Qin X. *Harnessing large language models for virtual reality exploration testing: a case study*. Automated Software Engineering, 2025. https://doi.org/10.1007/s10515-025-00535-3
+[R12]: Li S, Gao C, Zhang J, et al. *Less Cybersickness, Please: Demystifying and Detecting Stereoscopic Visual Inconsistencies in Virtual Reality Apps*. Proceedings of the ACM on Software Engineering (FSE), 2024. https://doi.org/10.1145/3660803
+[R13]: Prasetya ISWB, Shirzadehhajimahmood S, Gholizadeh Ansari S, Fernandes P, Prada R. *An Agent-based Architecture for AI-Enhanced Automated Testing for XR Systems, a Short Paper*. ICST Workshops, 2021. https://doi.org/10.1109/ICSTW52544.2021.00044
+[R14]: Warburton M, Mon-Williams M, Mushtaq F, Morehead JR. *Measuring motion-to-photon latency for sensorimotor experiments with virtual reality systems*. Behavior Research Methods, 2022. https://doi.org/10.3758/s13428-022-01983-5
+[R15]: Wang J, Shi R, Zheng W, Xie W, Kao D, Liang H-N. *Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality*. IEEE Transactions on Visualization and Computer Graphics, 2023. https://doi.org/10.1109/TVCG.2023.3247057
+[R16]: Kennedy RS, Lane NE, Berbaum KS, Lilienthal MG. *Simulator Sickness Questionnaire: An Enhanced Method for Quantifying Simulator Sickness*. The International Journal of Aviation Psychology, 1993. https://doi.org/10.1207/s15327108ijap0303_3
+[R17]: Saliba T, Frossard P, Gullo G. *Assessment of cybersickness induced by augmented reality ultrasound procedures using head-mounted display*. Frontiers in Digital Health, 2026. https://doi.org/10.3389/fdgth.2026.1804183
+[R18]: Kim HK, Park J, Choi Y, Choe M. *Virtual reality sickness questionnaire (VRSQ): Motion sickness measurement index in a virtual reality environment*. Applied Ergonomics, 2018. https://doi.org/10.1016/j.apergo.2017.12.016
+[R19]: Park A, Kang H, Kim S-Y. *Effects of virtual reality exposure on postural control: a comparative analysis before and after exposure in individuals with binocular dysfunction and normal vision*. PeerJ, 2026. https://doi.org/10.7717/peerj.21169
+[R20]: Kourtesis P, Linnell J, Amir R, Argelaguet F, MacPherson SE. *Cybersickness in Virtual Reality Questionnaire (CSQ-VR): A Validation and Comparison against SSQ and VRSQ*. Virtual Worlds, 2023. https://doi.org/10.3390/virtualworlds2010002
+[R21]: Andrade SA, Nunes FLS, Delamaro ME. *Towards the Systematic Testing of Virtual Reality Programs (extended version)*. arXiv, 2020. https://doi.org/10.48550/arXiv.2009.08930
+[R22]: Gu R, Rojas JM, Shin D. *Software testing for extended reality applications: a systematic mapping study*. Automated Software Engineering, 2025. https://doi.org/10.1007/s10515-025-00523-7
+[R23]: Mousavi SA, Wang X. *TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos*. ICSE, 2026. https://doi.org/10.1145/3744916.3787817
+[R24]: Wu Y, Sun Y, Wünsche B, Wang J, Wen E. *VRScout: Towards Real-Time, Autonomous Testing of Virtual Reality Games*. arXiv, 2025. https://doi.org/10.48550/arXiv.2511.00002
+[R25]: Hogan J, Salo A, Rzig DE, Hassan F, Maxim B. *Analyzing Performance Issues of Virtual Reality Applications*. arXiv, 2022. https://doi.org/10.48550/arXiv.2211.02013
+
+## Testing AR and VR apps: methods, tools and test cases
+https://amirmousavi.info/research/ar-vr-testing
+
+AR/VR testing checks that an augmented reality (AR) or virtual reality (VR) app works while the user moves, looks and acts in three dimensions. AR adds virtual objects to the real room, so an AR test has to control the room. VR replaces the room, so a VR test has to control the movement of head and hands. Both kinds of app need three methods. A simulator, which imitates the device and a room, serves for quick checks. A replay of a recorded session repeats the same input after each change. A real phone or headset shows speed, heat and comfort. This page compares AR, VR and mixed reality, names the tools for nine platforms and gives 24 test cases to copy.
+
+### What is AR/VR testing? {#definition Definition}
+> The words cover three different jobs: testing the software, testing the device, and testing with users.
+
+- **Augmented reality (AR)** draws virtual objects over the real world [@R1], for example a sofa in your living room on a phone screen.
+- **Virtual reality (VR)** replaces the view of the real world with a digital one [@R1].
+- **Mixed reality (MR)** blends both, so that virtual objects behave as if they were in the room [@R1]. For example, a virtual ball bounces off the real table.
+- **Extended reality (XR)** is the group name for all three [@R1].
+
+Many people use AR and MR for the same thing [@R1]. On this page, AR means an app on a phone, and MR means an app on a headset that scans the room.
+
+Table: The app, the display, the safety of the device and the experience of the users need different testers and different measures. A display that passes an optical test says nothing about faults in an app.
+| What is tested | Who tests | Typical measures | Where to read more |
+|:--|:--|:--|:--|
+| The app | Developers and testers | Faults, code coverage (the share of the code that the tests ran), frame rate | [Tools](#tools) and [test cases](#cases) |
+| The display of a headset or glasses | Optics laboratories | Brightness, contrast, field of view | [Device tests](#devices) |
+| The electrical and physical safety of a device | Certification laboratories | Flicker, heat at the eye, impact, strain on the body | [Device tests](#devices) |
+| The experience of the users | Usability researchers and the team | Task success, comfort, sickness scores | [Test cases](#cases) 22 to 24 |
+
+### What is the difference between AR testing and VR testing? {#difference AR or VR}
+> AR gets its hardest input from the real room. VR gets it from the body of the user. MR on a headset gets both.
+
+A framework is software that gives an app ready-made functions. ARCore from Google and ARKit from Apple are the frameworks that find surfaces for AR apps on phones. A replay feeds a recorded session into the app in place of live input.
+
+Table: The room decides an AR test, the body decides a VR test, and an MR test needs control of both.
+| Question | AR on a phone | VR on a headset | MR on a headset |
+|:--|:--|:--|:--|
+| What is the input? | Touches on the screen, camera images and motion sensors [@T1] | Position and rotation of head and hands, and controller buttons [@R1] | Hands and gaze [@T31], voice [@T14], and a scan of the room [@T9] |
+| What does the app know about the room? | Flat surfaces that the framework finds while the phone moves [@P1] | Where the user stands and looks [@T7] | Walls, floor, ceiling and furniture, each with a label [@T9] |
+| What must a test control? | Light, movement of the phone, objects nearby [@T3] | Movement and the order of actions [@R1] | Room shape, light, mirrors, noise and movement [@T14] |
+| How repeatable is a replay? | Surfaces can differ in number, time and place between two replays [@T2] | A replay in Meta's simulator has the same head and hand movement each time [@T5] | In Meta's simulator, the movement repeats in the same simulated room [@T4] |
+| Where are the targets of the graphical user interface (GUI)? | Buttons in the screen layout, and surfaces in no layout [@P1] | Anything from a simple button to the whole 3D scene [@R2] | Panels and objects attached to real walls and tables [@T9] |
+| What is hard to judge? | Whether an object looks as if it stands on the table [@P2] | Whether the session makes people feel sick [@R1] | Whether objects stay in place when the user walks behind them [@T14] |
+| What is a typical fault? | An object hovers or sinks into a wall [@P3] | A low frame rate, because the app draws each image twice, once per eye [@R5] | Objects look unstable when the frame rate drops [@T15] |
+| Which speed is the target? | A steady frame rate; a lower steady rate is better than a high one that varies [@T16] | On Meta Quest, at least 60 frames per second and a display rate of 72 Hz or more [@T8]; on Android XR, at least 72 frames per second [@T42] | 60 frames per second on HoloLens [@T15], 90 on Apple Vision Pro [@T12] |
+
+One rule holds for all three: measure speed on the device, not in a simulator. Meta says that a run on a PC does not show the performance of a headset [@T17]. Apple gives the reason that its simulator draws images in a different way [@T18]. Unity, the maker of a widely used 3D engine, also recommends tests on every device that the app supports [@T19].
+
+The differences in the table decide which method to try first. For an AR app, start with [recorded sessions](https://amirmousavi.info/research/ar-playback), which keep the real room and its light. For a VR app, start with [scripted or replayed head and hand movement](https://amirmousavi.info/research/vr-testing).
+
+![Map with four columns from simulated to real input and two rows for the judge. A program can judge unit tests, scripted gestures, random input, simulator recordings and replays of real AR sessions, and on the device the frame rate, the heat and the placement of objects. A person judges try-outs in a simulated room, screenshots, walks through real rooms, playtests and sickness questionnaires.](ar-vr-testing/methods-map)
+Caption: The eight methods in blue can run without a person. The five white ones need a person who looks, plays or answers. In a playtest, people who do not know the app use it while the team watches.
+
+### Which AR/VR testing tools fit which platform? {#tools Tools}
+> Pick the row of your platform. No single tool covers all of them, because each maker ships its own simulator and its own recording format.
+
+A build server is a computer that builds and tests the app after each change without a person. Scripted input means that a program taps, points or moves in place of the user. OpenXR is a common programming interface for headsets, and a runtime is the program that connects an app to a headset through this interface.
+
+Table: For seven of the nine platforms, a tool records input and replays it; for visionOS and Android XR, scripts supply the input instead. Checked in December 2026.
+| Platform | Simulator | Record and replay | Scripted input | On a build server |
+|:--|:--|:--|:--|:--|
+| ARCore, Google's AR framework for Android | Android Emulator with a virtual room [@T20] | ARCore Recording and Playback, an MP4 file [@T1] | Monkey for random touches [@T21], Appium for scripts [@T22] | A connected phone, or the emulator with `-no-window` [@T23] |
+| ARKit, Apple's AR framework for iOS | Unity's XR Simulation, for apps made with Unity [@T19] | Recorded in the app Reality Composer, replayed from Xcode, Apple's development program [@T3] | XCUIAutomation, Apple's framework for GUI tests [@T10], or Appium [@T22] | A Mac with a connected iPhone, because ARKit needs a real device [@T24] |
+| AR Foundation, Unity's common interface to AR platforms | XR Simulation in the Unity Editor [@T19] | ARFoundationReplay, a proof of concept that records on iOS and replays on macOS [@T25] | AltTester, which finds the objects of a Unity app [@T26] | Unity Test Framework with `-runTests -batchmode` [@T27] |
+| Meta Quest | Meta XR Simulator, with ready-made and own rooms [@T4] | Session Capture, which writes a file in Meta's VRS format [@T5] | XR Driver, a commercial tool for Unity and Unreal apps [@T28] | Meta XR Simulator: a settings file starts the replay with the app [@T5] |
+| OpenXR apps on a PC, SteamVR | Meta XR Simulator as the active OpenXR runtime [@T4]; Monado, which has drivers for a simulated headset [@T29] | Session Capture in Meta XR Simulator [@T5] | XR Driver, which supports SteamVR and HTC Vive [@T28] | Replay in Meta XR Simulator, as for Meta Quest [@T5] |
+| visionOS on Apple Vision Pro | Simulated device in Xcode, with rooms in different light [@T11] | Scripts instead of recordings: XR Driver, for apps made with Unity or Unreal [@T28] | < | Unit tests, started with Apple's command `xcodebuild` [@T39] |
+| Android XR | Android XR Emulator, with hand, gaze and mouse input [@T31] | Scripts instead of recordings: the ARCore test rule (alpha version), which gives an app hand poses from the test code [@T6] | < | Tests with the ARCore test rule, which need no device [@T6] |
+| HoloLens 2, Microsoft's MR headset | HoloLens 2 Emulator [@T32] | Perception Simulation, a library that plays recordings [@T13] | Perception Simulation, which moves a simulated head and hands [@T13] | A Windows PC with Hyper-V, Microsoft's system for virtual machines, for the emulator [@T32], or a HoloLens on the network [@T13] |
+| WebXR, for apps in the browser | Immersive Web Emulator, a Chrome extension [@T33] | IWER, a code library that records and replays headset and controller movement (beta) [@T34] | IWER, which emulates the device inside the page [@T35] | Any machine with a browser, because IWER needs no browser support for WebXR [@T35] |
+
+Five facts from the makers' own pages change a test plan:
+
+- **visionOS has no GUI tests from Apple.** Apple's XCUIAutomation is not available to apps that are built with the visionOS SDK. It works only for iPhone and iPad apps that run on the headset [@T10].
+- **The Android XR Emulator does not run Unity or OpenXR apps** [@T36]. Of all hand gestures, it simulates only the pinch, and only with the right hand [@T31].
+- **Meta's replay gives no verdict.** The simulator plays the recording and then asks the app to close. The build server has to set a time limit and read the exit status and the log [@T37]. The automatic start needs a built app; it does not work in the Play mode of the Unity Editor [@T5].
+- **Unity has two simulators.** XR Simulation moves a simulated device through a room and finds surfaces in it, for AR apps [@T19]. The XR Interaction Simulator moves a simulated headset, controllers and hands with the keyboard and mouse [@T43].
+- **HoloLens 2 is near its end.** Microsoft has not made the device since December 2024, and the monthly security updates continue through December 2027 [@T38].
+
+Meta also has an experimental tool, Meta XR Operator, with which an AI agent looks at an app in the simulator, presses its buttons and reports what it sees [@T41].
+
+For AR on phones, the guide to [augmented reality app testing](https://amirmousavi.info/research/augmented-reality-app-testing#tools) compares 16 tools in more detail.
+
+### AR/VR test cases to copy {#cases Test cases}
+> Each case has one step and one result that a tester can see. In the last column, AR stands also for MR, because both need a real room.
+
+Table: Eleven of the 24 test cases apply to AR and VR alike, seven need a real room, and six need a virtual world. Limits with a source come from Meta's store rules for Quest; replace them with the rules of your store.
+| No. | Area | Step | Expected result | For |
+|---|:--|:--|:--|:--|
+| 1 | Start | Start the app and count the seconds | Within 4 seconds, the picture follows the head, or a loading sign appears [@T7] | VR |
+| 2 | Permission | Refuse access to the camera or to the room data | The app says what is missing and offers a way on | AR |
+| 3 | First scan | Start in a room that the device has never seen | The app shows how to scan, and it ends the scan by itself | AR |
+| 4 | Plain surface | Point the device at a white wall for 20 seconds | A hint asks for a surface with more detail; no object is placed | AR |
+| 5 | Placement | Place an object of known size on a table and hold a ruler beside it | Object and ruler agree, and the object touches the table | AR |
+| 6 | Hold | Mark the spot with tape, walk one round through the room and come back | The object is still on the tape | AR |
+| 7 | Occlusion | Put a chair between you and the object | The chair hides the part behind it | AR |
+| 8 | Changed room | Move the table after the object is placed | The object moves to a new surface, or the app asks for a new scan | AR |
+| 9 | Lost tracking | Switch the light off for 10 seconds, then on again | The app reports the loss, and each object returns to its place | Both |
+| 10 | Grab | Pick up each movable object with the left hand, then with the right | The object follows the hand and falls or rests when released | VR |
+| 11 | Reach | Sit down and use every button and shelf | Everything can be reached without standing up, or the app says that it needs standing room | VR |
+| 12 | Direction | Turn the chair by 90 degrees and use the reset command | The menu is in front of you again [@T7] | VR |
+| 13 | Movement | Try to teleport onto a table, into a wall and over the edge | The app accepts only allowed places and marks the others | VR |
+| 14 | Play area | Walk to the edge of the free floor | The boundary appears before the hand hits a real wall | VR |
+| 15 | Input change | Put the controllers down in the middle of a task and use your hands | The app follows the hands, or it asks for the controllers | Both |
+| 16 | Text | Read each panel at the usual distance and from the side | All words are readable without leaning forward | Both |
+| 17 | Sound | Close your eyes and turn your head during a sound | The sound stays at its place in the scene | Both |
+| 18 | Pause | Open the system menu in a single-player app | The app pauses [@T7], and afterwards it goes on from the same moment | Both |
+| 19 | Saved work | Close the app by force in the middle of a task and start it again | No saved data is lost [@T7] | Both |
+| 20 | Shared scene | Let two people move the same object, then cut one network connection | Both see the same place, and the second person can join again | Both |
+| 21 | Speed | Use the heaviest scene for 45 minutes and log the frame rate | On a headset, it never stays below 60 frames per second [@T8]; on a phone, it stays steady [@T16] | Both |
+| 22 | First use | Give the app to a person who has never seen it, and say nothing | The person finishes the first task without help | Both |
+| 23 | Comfort | Ask about nausea, eye strain and dizziness before and after 15 minutes of use | The scores stay close to the values before the session | Both |
+| 24 | Safety | Watch a person who plays standing up | Nobody walks backwards, trips or reaches into furniture | Both |
+
+For case 23, use the Simulator Sickness Questionnaire [@R11]. It has separate scores for nausea, strain of the eyes and disorientation [@R9]. Recent studies use it after sessions with AR headsets [@R9] and with VR headsets [@R10].
+
+For users with disabilities, add cases from the requirements of the World Wide Web Consortium (W3C). Two examples are captions for sound and video, and controls that need no fine movement of the hand [@R12].
+
+### A test plan for a small team {#plan Test plan}
+> Run fast tests with simulated input after each change, replays every night, and people in real rooms before a release.
+
+Table: The tests become slower, more realistic and less automatic from top to bottom. The numbers are a starting point for a team of two to five people.
+| When | What to run | Where | Stop if |
+|:--|:--|:--|:--|
+| After each change, up to 10 minutes | Build, unit tests, and one replay of the main task | Simulator on the build server | The build fails, the app crashes, or the main task does not end |
+| Each night | All recordings, three times each; 45 minutes in the heaviest scene | One spare phone or headset per platform | Two of the three runs give another result than the night before, or the frame rate falls below the target |
+| Each week | Six test cases from the list, in turn | A room that the team did not use last week | A person needs help to finish |
+| Before a release | All 24 cases, and five new people | The oldest and the newest supported device, in a bright, a dim and a small room | A case fails, or a new person cannot finish the main task |
+
+Apple gives the same advice for build servers: run a short set of tests often and a long set less often [@T30]. Meta suggests that a team starts with spare headsets that run tests overnight [@T17].
+
+Three habits save time. Store each recording next to the test that uses it. Turn each fault that a person finds into a new recording. Write the app so that its logic also runs without a headset, because these tests are the cheapest; Meta recommends a version of the app for a flat screen [@T17].
+
+### What does research know about XR testing? {#research Research}
+> Most studies test whether an app works. Few test whether it is fast enough.
+
+A mapping study, which collects and sorts the papers on a topic, found 34 papers on software testing for XR. About 59% of them test VR apps and about 26% test AR apps. The authors sorted 27 of the papers by test goal; the other seven are five empirical studies and two conceptual papers [@R1]. Only two of the 27 test performance, although the people who review apps for Meta's store see the most problems with frame rate [@R1; @T8].
+
+![Bar chart of the test goals of 27 studies: function 17, usability 8, security 3, privacy 2, performance 2, load 1.](ar-vr-testing/study-objectives)
+Caption: Of 27 studies, 17 test function and two test performance. One study can have several goals. Numbers from the mapping study by Gu and co-authors [@R1].
+
+Table: Open-source VR projects have few tests, and tools that know where the user can act reach more of an app than random input.
+| Study | Data | Finding |
+|:--|:--|:--|
+| **How teams test** | < | < |
+| Rzig and co-authors, 2023 [@R2] | 314 open-source VR projects made with Unity | 79% have no automated tests; of 370 tests that the authors sorted, 8 check the GUI |
+| Bose and Brown, 2024 [@R3] | Survey of 48 AR and VR developers | 19 test with a simulator, 15 with the tools of their development program, 14 on the real device |
+| Ashtari and co-authors, 2020 [@R4] | Interviews with 21 people who make AR and VR apps | They describe eight barriers; testing is one of them |
+| **Which faults occur** | < | < |
+| Rafi and co-authors, 2026 [@P4] | User reviews and GitHub reports of Android AR apps | Hangs and crashes affect users most; the most common cause is wrong use of a programming interface |
+| Li and co-authors, 2020 [@R6] | 368 bugs from 33 WebXR projects | Some kinds of bugs occur only in WebXR apps |
+| Li and co-authors, 2025 [@R7] | 2,649 bug reports on XR apps that several users share | 34% describe critical failures, such as crashes and connections that break again and again |
+| Nusrat and co-authors, 2021 [@R5] | 183 speed improvements in 45 VR projects made with Unity | Simpler graphics are the most common remedy, 24.0% |
+| **What automated tools reach** | < | < |
+| Gu and co-authors, 2026 [@R8] | 373 interactions of three common types, such as grabbing, in 10 VR scenes | The tool XRintTest performs 93% of them; random input performs 8% |
+| Wang and co-authors, 2023 [@R13] | 8 VR projects made with Unity | The tool VRGuide plans a route past objects that hide each other. It covers more than the earlier tool VRTest in 2 projects; in the other 6, it reaches its highest coverage in 31% less time on average |
+|> Mousavi and Wang, 2026 [@P1] | 4 AR apps with 9 recorded sessions | [TARIPlay](https://amirmousavi.info/publications/tariplay) reaches 55.80% of the branches in AR-related code on average; the baseline Enhanced Monkey, which sends random gestures, reaches 41.98% |
+
+A branch is one outcome of a decision in the code. The last three rows use different apps and measures, so their percentages cannot be compared with each other. XRintTest and TARIPlay have one thing in common: both find out where in the scene an action has an effect, and both reach more than random input. The page on [GUI testing of AR apps](https://amirmousavi.info/research/ar-gui-testing) explains how a tool finds these places.
+
+A test also needs a rule that decides whether a result is right. This rule is called the test oracle, and the mapping study names its automation as a main challenge [@R1]. For AR, the model VOPA learned from human ratings of screenshots whether an object is placed well. In apps that were not part of its training, it judged 95.21% of the screenshots correctly on average. On 304 screenshots from apps that it knew, it judged 99.34% correctly; the baseline, the image recognition model ResNet, reached 89.47% [@P3].
+
+### How are AR and VR headsets tested as devices? {#devices Device tests}
+> Laboratories measure the picture that reaches the eye and the safety of the hardware, with published standards.
+
+Table: Six optical documents and one safety standard cover headsets and smart glasses.
+| Document | Covers | What is measured |
+|:--|:--|:--|
+| IEC 63145-20-10 [@D1; @D2] | VR goggles and AR glasses | Luminance (brightness), color, contrast ratio, field of view, eye-box, pixels per degree |
+| IEC 63145-20-20 [@D3] | VR goggles and AR glasses | Image quality, with basic methods for both kinds |
+| IEC 63145-21-20 [@D9] | VR goggles only | Screen door effect: the visible grid between the pixels |
+| IEC 63145-22-10 [@D4] | See-through AR glasses only | How much light the glasses let through, stray light, contrast of the view through the glasses |
+| IEC 63145-22-20 [@D10] | See-through AR glasses only | Resolution, contrast and flicker of the virtual image; distortion of the real scene behind it |
+| Information Display Measurements Standard (IDMS) 1.3 [@D5] | Displays of every kind; chapter 19 is about VR and AR | About 140 measurements, without pass or fail limits |
+| UL 8400 [@D6; @D7] | VR, AR and MR equipment up to 600 volts | Flicker, heat at the eye, skin contact, strain on the body, impact |
+
+The eye-box is the space in which the eye can move and still see the picture. IEC is the International Electrotechnical Commission. The IDMS comes from a committee of the Society for Information Display and is free to download [@D5].
+
+UL 8400 was published on April 28, 2023, and revised on January 17, 2025 [@D6]. It adds to UL 62368-1, the standard that covers electric shock, fire and burns [@D7]. It does not cover nausea [@D6]. The app's own tests therefore have to check whether people feel sick. In the United States, UL 8400 has been on the list of test standards of the workplace safety agency OSHA since January 2024 [@D8].
+
+### Questions and answers {#questions Questions}
+
+### What is AR/VR testing?
+AR/VR testing is the check of an app or a device that adds virtual content to the real world or replaces the real world. A team that tests an app asks four questions. Do the functions work? Does the frame rate hold on real hardware? Does the app cope with different rooms and bodies? Do people feel well while they use it?
+
+### What is the difference between AR testing and VR testing?
+An AR test needs a real or recorded place, since the app looks for surfaces in it. A VR test needs repeatable movement of head and hands. The results differ as well: in AR, a tester asks whether an object looks attached to the room, and in VR whether the scene reacts to the hand and stays comfortable.
+
+### Which tools test both AR and VR apps?
+The Unity Test Framework runs C# tests for either kind of Unity app [@T27]. XR Driver covers Meta Quest, Apple Vision Pro, HoloLens, HTC Vive and SteamVR [@T28]. For the browser, the Immersive Web Emulator simulates a headset for AR and VR pages [@T33]. Meta XR Simulator imitates a headset and a room, so it serves VR and mixed reality [@T4].
+
+### What are typical AR/VR test cases?
+Typical AR cases place an object, walk away and come back, or hide the object behind a chair. Typical VR cases grab objects, reset the direction and approach the edge of the play area. Lost tracking, pause, saved data, frame rate and comfort belong to both. The [table above](#cases) has 24 cases with steps and results.
+
+### How do I test a mixed reality app?
+Test it as a VR app first, then change the room. In a simulator, load several room layouts, for example a bedroom, a living room and a game room [@T4]. On the headset, refuse access to the room data once: on Meta Quest, the app then gets no walls and no furniture and needs a substitute [@T40]. After that, visit real rooms. Microsoft names rooms with curved walls, stairs, mirrors, glass and black surfaces [@T14].
+
+### Can AR/VR tests run in continuous integration?
+Yes, for function and crashes. Continuous integration means that a server builds and tests the app after each change. A replay in Meta XR Simulator needs neither a headset nor a person [@T37], the ARCore test rule runs on a normal computer [@T6], and the Android Emulator starts without a window [@T23]. Frame rate and heat need a real device that is connected to the server.
+
+### Do I need real devices for AR/VR testing?
+Yes, before each release. Apple and Meta advise measuring speed on the device [@T18; @T17], and Unity recommends full tests on each device that an app supports [@T19]. A small team can do daily work with a simulator and recordings, and keep one phone or headset per platform for the nightly run. Sickness, weight, heat and real light appear only on the device.
+
+### Sources {#sources}
+
+[R1]: Gu R, Rojas JM, Shin D. *Software testing for extended reality applications: a systematic mapping study*. Automated Software Engineering, 2025. https://doi.org/10.1007/s10515-025-00523-7
+[R2]: Rzig DE, Iqbal N, Attisano I, Qin X, Hassan F. *Virtual Reality (VR) Automated Testing in the Wild: A Case Study on Unity-Based VR Applications*. ISSTA, 2023. https://doi.org/10.1145/3597926.3598134
+[R3]: Bose DB, Brown C. *An Empirical Study on Current Practices and Challenges of Core AR/VR Developers*. ASE Workshops, 2024. https://doi.org/10.1145/3691621.3694956
+[R4]: Ashtari N, Bunt A, McGrenere J, Nebeling M, Chilana PK. *Creating Augmented and Virtual Reality Applications: Current Practices, Challenges, and Opportunities*. CHI, 2020. https://doi.org/10.1145/3313831.3376722
+[R5]: Nusrat F, Hassan F, Zhong H, Wang X. *How Developers Optimize Virtual Reality Applications: A Study of Optimization Commits in Open Source Unity Projects*. ICSE, 2021. https://doi.org/10.1109/ICSE43902.2021.00052
+[R6]: Li S, Wu Y, Liu Y, et al. *An Exploratory Study of Bugs in Extended Reality Applications on the Web*. ISSRE, 2020. https://doi.org/10.1109/ISSRE5003.2020.00025
+[R7]: Li S, Zhang C, Li B, Gao C, Lyu MR. *When Shared Worlds Break: Demystifying Defects in Multi-User Extended Reality Software Systems*. arXiv, 2025. https://arxiv.org/abs/2510.01182
+[R8]: Gu R, Rojas JM, Shin D. *Automated Testing of Prevalent 3D User Interactions in Virtual Reality Applications*. arXiv, 2026. https://arxiv.org/abs/2601.23139
+[R9]: Saliba T, Frossard P, Gullo G. *Assessment of cybersickness induced by augmented reality ultrasound procedures using head-mounted display*. Frontiers in Digital Health, 2026. https://doi.org/10.3389/fdgth.2026.1804183
+[R10]: Boucheron P, McCormack V, Arbault C, et al. *Feasibility of implementing virtual reality-distraction headsets for breast cancer patients during chemotherapy: VRtuose study*. Supportive Care in Cancer, 2026. https://doi.org/10.1007/s00520-026-11166-z
+[R11]: Kennedy RS, Lane NE, Berbaum KS, Lilienthal MG. *Simulator Sickness Questionnaire: An Enhanced Method for Quantifying Simulator Sickness*. The International Journal of Aviation Psychology, 1993. https://doi.org/10.1207/s15327108ijap0303_3
+[R12]: O'Connor J, Sajka J, White J, Hollier S, Cooper M. *XR Accessibility User Requirements*. W3C Working Group Note, 2021. https://www.w3.org/TR/xaur/
+[R13]: Wang X, Rafi T, Meng N. *VRGuide: Efficient Testing of Virtual Reality Scenes via Dynamic Cut Coverage*. ASE, 2023. https://doi.org/10.1109/ASE56229.2023.00197
+[P1]: Mousavi SA, Wang X. *TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos*. ICSE, 2026. https://doi.org/10.1145/3744916.3787817
+[P2]: Rafi T, Zhang X, Wang X. *PredART: Towards Automatic Oracle Prediction of Object Placements in Augmented Reality Testing*. ASE, 2022. https://doi.org/10.1145/3551349.3561160
+[P3]: Yang X, Wang Y, Rafi T, Liu D, Wang X, Zhang X. *Towards Automatic Oracle Prediction for AR Testing: Assessing Virtual Object Placement Quality under Real-World Scenes*. ISSTA, 2024. https://doi.org/10.1145/3650212.3680315
+[P4]: Rafi T, Zhang X, Niu J, Wang X. *Behind Defective Mobile AR Apps: Studying Reviews and Bugs of Android AR Software with Comparison to Prior Bug Studies*. Proceedings of the ACM on Software Engineering (FSE), 2026. https://doi.org/10.1145/3797111
+[T1]: Google. *Recording and playback introduction*. ARCore documentation. https://developers.google.com/ar/develop/recording-and-playback
+[T2]: Google. *Record and play back an AR session on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/developer-guide
+[T3]: Apple. *Recording and Replaying AR Session Data*. ARKit documentation. https://developer.apple.com/documentation/arkit/recording-and-replaying-ar-session-data
+[T4]: Meta. *Meta XR Simulator Overview*. Meta documentation, updated November 2026. https://developers.meta.com/horizon/documentation/unity/xrsim-intro/
+[T5]: Meta. *Capture a Meta XR Simulator Session*. Meta documentation. https://developers.meta.com/horizon/documentation/unity/xrsim-session-capture/
+[T6]: Android Developers. *Test your app with ARCore test rules*. Jetpack XR documentation, updated December 2026. https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/testing
+[T7]: Meta. *Meta Horizon Store Virtual Reality Check (VRC) guidelines*. Meta documentation, updated December 2026. https://developers.meta.com/horizon/resources/publish-quest-req/
+[T8]: Meta. *VRC.Quest.Performance.1*. Meta documentation. https://developers.meta.com/horizon/resources/vrc-quest-performance-1/
+[T9]: Meta. *Scene Overview*. Meta documentation. https://developers.meta.com/horizon/documentation/unity/unity-scene-overview/
+[T10]: Apple. *XCUIAutomation*. Apple Developer documentation. https://developer.apple.com/documentation/xcuiautomation
+[T11]: Apple. *Interacting with your visionOS app in Device Hub*. Xcode documentation. https://developer.apple.com/documentation/xcode/interacting-with-your-visionos-app-in-device-hub
+[T12]: Apple. *Analyzing the performance of your visionOS app*. visionOS documentation. https://developer.apple.com/documentation/visionos/analyzing-the-performance-of-your-visionos-app
+[T13]: Microsoft. *Perception Simulation*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/perception-simulation-overview
+[T14]: Microsoft. *Testing your app on HoloLens*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/testing-your-app-on-hololens
+[T15]: Microsoft. *Understanding performance for mixed reality*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/understanding-performance-for-mixed-reality
+[T16]: Google. *Performance considerations*. ARCore documentation. https://developers.google.com/ar/develop/performance
+[T17]: Meta. *VR App Testing Guide: Automation and Performance*. Meta documentation. https://developers.meta.com/horizon/resources/automation-performance-testing/
+[T18]: Apple. *Creating a performance plan for your visionOS app*. visionOS documentation. https://developer.apple.com/documentation/visionos/creating-a-performance-plan-for-visionos-app
+[T19]: Unity. *XR Simulation overview*. AR Foundation 6.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.7/manual/xr-simulation/simulation-overview.html
+[T20]: Google. *Run AR Apps in Android Emulator*. ARCore documentation. https://developers.google.com/ar/develop/java/emulator
+[T21]: Android Developers. *UI/Application Exerciser Monkey*. Android Studio documentation. https://developer.android.com/studio/test/other-testing-tools/monkey
+[T22]: Appium. *How Does Appium Work?* Appium documentation. https://appium.io/docs/en/latest/intro/appium/
+[T23]: Android Developers. *Start the emulator from the command line*. Android Studio documentation. https://developer.android.com/studio/run/emulator-commandline
+[T24]: Apple. *Verifying Device Support and User Permission*. ARKit documentation. https://developer.apple.com/documentation/arkit/verifying-device-support-and-user-permission
+[T25]: asus4. *AR Foundation Replay*. GitHub README, 2026. https://github.com/asus4/ARFoundationReplay
+[T26]: AltTester. *Overview*. AltTester Unity SDK 2.4.2 documentation. https://alttester.com/docs/sdk/latest/pages/overview.html
+[T27]: Unity. *Running tests from the command line*. Test Framework 1.4 documentation. https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/reference-command-line.html
+[T28]: GameDriver. *XR Driver*. Product page. https://gamedriver.ai/products/xr-driver
+[T29]: Monado. *Monado, the open source OpenXR runtime*. Project page. https://monado.freedesktop.org/
+[T30]: Apple. *Configuring your Xcode Cloud workflow's actions*. Xcode documentation. https://developer.apple.com/documentation/xcode/configuring-your-xcode-cloud-workflow-s-actions
+[T31]: Android Developers. *Run your app's immersive experiences on the emulator*. Jetpack XR documentation, updated December 2026. https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses
+[T32]: Microsoft. *Using the HoloLens Emulator*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/using-the-hololens-emulator
+[T33]: Meta. *Immersive Web Emulator*. Chrome Web Store, version 2.0.0, 2026. https://chromewebstore.google.com/detail/immersive-web-emulator/cgffilbpcibhmcfbgggfhfolhkfbhmik
+[T34]: Meta. *IWER in Action*. Immersive Web Emulation Runtime documentation. https://meta-quest.github.io/immersive-web-emulation-runtime/action.html
+[T35]: Meta. *Immersive Web Emulation Runtime*. GitHub README. https://github.com/meta-quest/immersive-web-emulation-runtime
+[T36]: Android Developers. *Develop with OpenXR*. Android XR documentation. https://developer.android.com/develop/xr/openxr
+[T37]: Meta. *Meta XR Simulator No-Code Automation Testing*. Meta documentation. https://developers.meta.com/vr/documentation/native/xrsim-native-automated-testing/
+[T38]: Microsoft. *HoloLens 2 release notes*. HoloLens documentation, December 2026. https://learn.microsoft.com/en-us/hololens/hololens-release-notes
+[T39]: Apple. *Running tests and interpreting results*. Xcode documentation. https://developer.apple.com/documentation/xcode/running-tests-and-interpreting-results
+[T40]: Meta. *Spatial Data Permission*. Meta documentation. https://developers.meta.com/horizon/documentation/unity/unity-spatial-data-perm/
+[T41]: Meta. *Introducing Meta XR Operator: Close the Build-Test-Verify Loop for VR*. Meta developer blog, August 2026. https://developers.meta.com/vr/blog/meta-xr-operator-close-the-build-test-verify-loop-for-vr/
+[T42]: Android Developers. *Plan a GPU frame budget*. Android XR documentation, updated December 2026. https://developer.android.com/develop/xr/unity/performance/gpu-frame-budget
+[T43]: Unity. *XR Interaction Simulator*. XR Interaction Toolkit 3.4 documentation. https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/xr-interaction-simulator-overview.html
+[D1]: IEC. *IEC 63145-20-10:2019, Eyewear display, Part 20-10: Fundamental measurement methods, Optical properties*. IEC Webstore. https://webstore.iec.ch/en/publication/62508
+[D2]: iTeh Standards. *IEC 63145-20-10:2019, table of contents*. Official preview. https://cdn.standards.iteh.ai/samples/101828/8ac7b0875e974aa085e18a1d6cb73b49/IEC-63145-20-10-2019.pdf
+[D3]: IEC. *IEC 63145-20-20:2019, Eyewear display, Part 20-20: Fundamental measurement methods, Image quality*. IEC Webstore. https://webstore.iec.ch/en/publication/61596
+[D4]: IEC. *IEC 63145-22-10:2020, Eyewear display, Part 22-10: Specific measurement methods for AR type, Optical properties*. Preview by VDE Verlag. https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec63145-22-10%7Bed1.0%7Den.pdf
+[D5]: International Committee for Display Metrology. *Information Display Measurements Standard (IDMS)*. Society for Information Display, version 1.3, 2025. https://doi.org/10.55410/hhxo3592
+[D6]: UL Standards & Engagement. *UL 8400, Virtual Reality, Augmented Reality and Mixed Reality Technology Equipment*. Edition 1, 2023, revised 2025. https://www.shopulstandards.com/ProductDetail.aspx?productId=UL8400
+[D7]: UL Standards & Engagement. *New Standard Helps Guide Safe Development of Virtual Reality, Augmented Reality, and Mixed Reality Devices*. 2023. https://ulse.org/news/new-standard-helps-guide-safe-development-virtual-reality-augmented-reality-and-mixed-reality
+[D8]: UL Solutions. *OSHA Adds UL 8400 to NRTL Program's List of Safety Standards*. 2024. https://www.ul.com/insights/osha-adds-ul-8400-nrtl-programs-list-safety-standards
+[D9]: IEC. *IEC 63145-21-20:2022, Eyewear display, Part 21-20: Specific measurement methods for VR image quality, Screen door effect*. Preview by iTeh Standards. https://cdn.standards.iteh.ai/samples/102410/2423757c85fa41c680d2f62f15662f7a/IEC-63145-21-20-2022.pdf
+[D10]: IEC. *IEC 63145-22-20:2024, Eyewear display, Part 22-20: Specific measurement methods for AR type, Image quality*. Preview by iTeh Standards. https://cdn.standards.iteh.ai/samples/103426/27503141c4084e39834ca5731d90dddb/IEC-63145-22-20-2024.pdf
 
 ## Working memory for egocentric visual assistants
 https://amirmousavi.info/research/egocentric-working-memory

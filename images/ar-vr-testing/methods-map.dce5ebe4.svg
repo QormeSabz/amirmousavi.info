@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="Arial,Liberation Sans,Roboto,sans-serif" font-size="14" fill="#252b32">
+<title>Map of AR and VR test methods</title>
+<rect width="760" height="512" fill="#fff"/>
+<text x="8" y="26" font-weight="700" font-size="19">Where the input comes from and who judges the result</text>
+<rect x="8" y="92" width="744" height="194" rx="6" fill="#f4f6f8"/>
+<text x="20" y="115" font-weight="700" fill="#59616b">A person judges</text>
+<rect x="8" y="294" width="744" height="200" rx="6" fill="#f4f6f8"/>
+<text x="20" y="317" font-weight="700" fill="#59616b">A program judges</text>
+<text x="101.0" y="80" text-anchor="middle" font-weight="700">Input from test code</text>
+<text x="287.0" y="80" text-anchor="middle" font-weight="700">Person at a simulator</text>
+<text x="473.0" y="80" text-anchor="middle" font-weight="700">Recorded session</text>
+<text x="659.0" y="80" text-anchor="middle" font-weight="700">Live on the device</text>
+<g fill="#59616b"><text x="8" y="52">simulated input</text><text x="752" y="52" text-anchor="end">real input</text></g><path d="M118 47H672M664 42L672 47L664 52" fill="none" stroke="#59616b" stroke-width="1.4"/>
+<rect x="202" y="126" width="170" height="48" rx="5" fill="#fff" stroke="#8a929b"/>
+<g fill="#252b32" text-anchor="middle"><text x="287.0" y="146">Try-out in a</text><text x="287.0" y="164">simulated room</text></g>
+<rect x="388" y="126" width="170" height="48" rx="5" fill="#fff" stroke="#8a929b"/>
+<g fill="#252b32" text-anchor="middle"><text x="473.0" y="146">Look at screenshots</text><text x="473.0" y="164">of the replay</text></g>
+<rect x="574" y="126" width="170" height="48" rx="5" fill="#fff" stroke="#8a929b"/>
+<g fill="#252b32" text-anchor="middle"><text x="659.0" y="146">Walk through</text><text x="659.0" y="164">real rooms</text></g>
+<rect x="574" y="180" width="170" height="30" rx="5" fill="#fff" stroke="#8a929b"/>
+<g fill="#252b32" text-anchor="middle"><text x="659.0" y="200">Playtest</text></g>
+<rect x="574" y="216" width="170" height="48" rx="5" fill="#fff" stroke="#8a929b"/>
+<g fill="#252b32" text-anchor="middle"><text x="659.0" y="236">Sickness</text><text x="659.0" y="254">questionnaire</text></g>
+<rect x="16" y="328" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="101.0" y="348">Unit test with</text><text x="101.0" y="366">given hand poses</text></g>
+<rect x="16" y="382" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="101.0" y="402">Scripted gestures</text><text x="101.0" y="420">in a simulator</text></g>
+<rect x="16" y="436" width="170" height="30" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="101.0" y="456">Random input</text></g>
+<rect x="202" y="328" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="287.0" y="348">Recorded once, then</text><text x="287.0" y="366">replayed on a server</text></g>
+<rect x="388" y="328" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="473.0" y="348">Replay of a real</text><text x="473.0" y="366">AR session</text></g>
+<rect x="388" y="382" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="473.0" y="402">Taps on surfaces</text><text x="473.0" y="420">found in the replay</text></g>
+<rect x="574" y="328" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="659.0" y="348">Frame rate and</text><text x="659.0" y="366">heat over time</text></g>
+<rect x="574" y="382" width="170" height="48" rx="5" fill="#2459a6" stroke="#2459a6"/>
+<g fill="#fff" text-anchor="middle"><text x="659.0" y="402">Learned rating of</text><text x="659.0" y="420">object placement</text></g>
+</svg>

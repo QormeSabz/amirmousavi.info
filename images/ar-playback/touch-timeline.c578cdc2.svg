@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 544" font-family="Arial,Liberation Sans,Roboto,sans-serif" font-size="15" fill="#252b32">
+<title>When a test can touch a surface in nine ARCore recordings</title><rect width="760" height="544" fill="#fff"/>
+<text x="8" y="28" font-weight="700" font-size="19">When a test can touch a surface in nine ARCore recordings</text>
+<g fill="#59616b"><rect x="8" y="50" width="24" height="7" fill="#2459a6"/><text x="40" y="58">one area, from start to end</text><rect x="252" y="45" width="24" height="16" fill="#e9ecf0"/><text x="284" y="58">length of the recording</text><text x="752" y="58" text-anchor="end">time with an area</text></g>
+<rect x="200" y="112" width="464.6" height="33" fill="#e9ecf0"/>
+<rect x="200" y="151" width="486.4" height="60" fill="#e9ecf0"/>
+<rect x="200" y="217" width="379.5" height="24" fill="#e9ecf0"/>
+<rect x="200" y="247" width="221.4" height="33" fill="#e9ecf0"/>
+<rect x="200" y="286" width="411.2" height="51" fill="#e9ecf0"/>
+<rect x="200" y="343" width="298.0" height="24" fill="#e9ecf0"/>
+<rect x="200" y="399" width="244.6" height="33" fill="#e9ecf0"/>
+<rect x="200" y="438" width="217.9" height="24" fill="#e9ecf0"/>
+<rect x="200" y="468" width="165.2" height="24" fill="#e9ecf0"/>
+<path d="M200.0 84V500M270.3 84V500M340.6 84V500M410.9 84V500M481.1 84V500M551.4 84V500M621.7 84V500M692.0 84V500" stroke="#59616b" stroke-opacity=".22"/>
+<text x="8" y="102" font-weight="700">Indoors</text>
+<path d="M207.4 116H228.1v7H207.4zM210.2 125H242.9v7H210.2zM244.0 116H339.0v7H244.0zM249.5 125H370.1v7H249.5zM291.1 134H316.8v7H291.1zM352.2 116H494.2v7H352.2zM398.0 125H499.2v7H398.0zM422.8 134H499.2v7H422.8zM506.1 116H649.9v7H506.1zM516.4 125H591.9v7H516.4zM538.2 134H565.2v7H538.2zM566.3 134H649.9v7H566.3zM593.0 125H644.6v7H593.0z" fill="#2459a6"/>
+<text x="190" y="133.5" text-anchor="end">Hall, medium light</text>
+<text x="752" y="133.5" text-anchor="end" font-weight="700">94%</text>
+<path d="M224.5 155H274.8v7H224.5zM255.5 164H296.6v7H255.5zM297.7 155H338.5v7H297.7zM339.7 155H367.3v7H339.7zM344.8 164H366.8v7H344.8zM368.4 155H402.4v7H368.4zM381.7 164H402.4v7H381.7zM388.5 173H669.7v7H388.5zM403.5 155H424.9v7H403.5zM403.5 164H444.5v7H403.5zM423.9 182H444.0v7H423.9zM423.9 191H465.8v7H423.9zM431.0 155H669.7v7H431.0zM445.3 182H465.8v7H445.3zM469.7 164H507.9v7H469.7zM502.0 182H529.1v7H502.0zM508.5 191H529.1v7H508.5zM516.1 164H537.4v7H516.1zM530.2 182H633.8v7H530.2zM542.8 164H573.4v7H542.8zM571.7 191H591.8v7H571.7zM571.7 200H669.7v7H571.7zM609.0 164H669.7v7H609.0zM613.9 191H669.7v7H613.9zM635.1 182H655.6v7H635.1z" fill="#2459a6"/>
+<text x="190" y="186" text-anchor="end">Study table, bright</text>
+<text x="752" y="186" text-anchor="end" font-weight="700">92%</text>
+<path d="M236.7 225.5H259.5v7H236.7zM261.4 225.5H430.5v7H261.4zM431.6 225.5H465.8v7H431.6zM470.4 225.5H495.3v7H470.4zM496.5 225.5H565.3v7H496.5z" fill="#2459a6"/>
+<text x="190" y="234" text-anchor="end">Hallway, bright</text>
+<text x="752" y="234" text-anchor="end" font-weight="700">86%</text>
+<path d="M220.4 251H403.2v7H220.4zM225.5 260H260.1v7H225.5zM250.0 269H403.2v7H250.0zM307.9 260H341.1v7H307.9zM355.9 260H403.2v7H355.9z" fill="#2459a6"/>
+<text x="190" y="268.5" text-anchor="end">RIT room, medium light</text>
+<text x="752" y="268.5" text-anchor="end" font-weight="700">83%</text>
+<path d="M232.5 290H269.5v7H232.5zM299.6 290H322.4v7H299.6zM306.5 299H346.9v7H306.5zM353.6 290H388.0v7H353.6zM355.0 299H419.9v7H355.0zM384.6 308H405.8v7H384.6zM394.3 290H454.0v7H394.3zM422.5 299H572.0v7H422.5zM426.1 308H492.5v7H426.1zM493.6 290H597.8v7H493.6zM518.0 308H563.3v7H518.0zM541.0 317H597.8v7H541.0zM545.2 326H568.1v7H545.2zM573.1 299H597.8v7H573.1z" fill="#2459a6"/>
+<text x="190" y="316.5" text-anchor="end">Hall, low light</text>
+<text x="752" y="316.5" text-anchor="end" font-weight="700">81%</text>
+<path d="M278.8 351.5H305.1v7H278.8zM330.2 351.5H410.0v7H330.2zM424.5 351.5H485.6v7H424.5z" fill="#2459a6"/>
+<text x="190" y="360" text-anchor="end">Study room, low light</text>
+<text x="752" y="360" text-anchor="end" font-weight="700">57%</text>
+<text x="8" y="389" font-weight="700">Outdoors</text>
+<path d="M329.5 403H372.6v7H329.5zM350.6 412H391.9v7H350.6zM371.8 421H391.9v7H371.8zM373.7 403H429.7v7H373.7zM393.0 412H429.7v7H393.0z" fill="#2459a6"/>
+<text x="190" y="420.5" text-anchor="end">Terrace, medium light</text>
+<text x="752" y="420.5" text-anchor="end" font-weight="700">41%</text>
+<path d="M306.1 442H328.2v7H306.1zM350.4 442H390.8v7H350.4zM370.8 451H392.2v7H370.8z" fill="#2459a6"/>
+<text x="190" y="455" text-anchor="end">RIT parking lot, low light</text>
+<text x="752" y="455" text-anchor="end" font-weight="700">30%</text>
+<path d="M317.2 476.5H350.4v7H317.2z" fill="#2459a6"/>
+<text x="190" y="485" text-anchor="end">RIT garden, bright</text>
+<text x="752" y="485" text-anchor="end" font-weight="700">21%</text>
+<g fill="#59616b" text-anchor="middle"><text x="200.0" y="518">0</text><text x="270.3" y="518">10</text><text x="340.6" y="518">20</text><text x="410.9" y="518">30</text><text x="481.1" y="518">40</text><text x="551.4" y="518">50</text><text x="621.7" y="518">60</text><text x="692.0" y="518">70</text><text x="446.0" y="537">seconds from the start of the recording</text></g></svg>
