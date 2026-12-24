@@ -455,7 +455,7 @@ On CL-Drive the expected calibration error, the average gap between a model's co
 CogAdapt is a method that estimates cognitive load from the ECG of a wearable with a model pretrained on hospital ECG (arXiv:2605.22774). On new people, the full method, CogAdapt-C, has a macro-F1 of 0.626 on CLARE and 0.768 on CL-Drive. The variant CogAdapt-B, which trains only the top two layers of the encoder, has 0.557 and 0.704. Two other works from 2026 use the name: [another CogAdapt](https://arxiv.org/abs/2610.07446) adapts language models that write code, and [CogAdapt-Viz](https://doi.org/10.1109/tvcg.2026.3755048) adapts the display of knowledge graphs.
 
 ### Can an ECG foundation model work with a 3-lead wearable?
-Yes, with an adapter for the missing leads. LeadBridge needs leads I, II and one chest lead to produce the 12 that ECG-FM expects. The [guide](https://amirmousavi.info/research/cognitive-load-ecg) lists single-lead models.
+Yes, with an adapter for the missing leads. LeadBridge needs leads I, II and one chest lead to produce the 12 that ECG-FM expects. The [guide to cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg) lists single-lead models.
 
 ### Is fine-tuning an ECG foundation model better than training from scratch on a small dataset?
 Yes, on both datasets in this paper. On new people, CogAdapt-C is 0.112 (CLARE) and 0.161 (CL-Drive) higher in macro-F1 than ECG-LightCNN, the best of three models trained from scratch.
