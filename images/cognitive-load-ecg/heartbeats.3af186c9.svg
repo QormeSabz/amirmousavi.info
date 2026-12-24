@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 382" font-family="Arial,Liberation Sans,Roboto,sans-serif" font-size="17" fill="#252b32">
+<title>RR intervals in the ECG during an easy and a hard task</title><rect width="640" height="382" fill="#fff"/>
+<defs><path id="b" d="M-28.0 -0.1L-26.0 -0.5L-24.6 -1.3L-23.3 -2.7L-20.4 -7.2L-19.5 -7.9L-18.8 -8.0L-17.7 -7.2L-14.6 -2.4L-13.0 -0.9L-11.0 -0.2L-6.5 0.0L-5.6 0.4L-4.9 1.4L-3.8 5.0L-3.6 5.4L-3.4 5.2L-2.7 0.2L-2.2 -7.9L-0.7 -56.5L-0.2 -64.6L0.0 -65.6L0.2 -64.3L0.7 -55.5L2.5 2.6L2.9 10.0L3.1 12.2L3.6 13.8L4.0 12.6L5.6 2.9L6.0 1.4L6.5 0.6L6.9 0.2L7.6 0.0L12.1 -0.1L14.6 -0.4L16.1 -0.9L17.7 -1.9L19.3 -3.3L20.6 -5.1L25.3 -13.0L26.4 -14.3L27.3 -14.9L28.0 -15.0L28.7 -14.9L29.3 -14.5L30.2 -13.6L31.6 -11.6L35.4 -5.1L36.7 -3.3L37.9 -2.2L39.2 -1.3L40.8 -0.6L42.6 -0.2L44.8 -0.1" fill="none" stroke-width="2" stroke-linejoin="round"/>
+</defs>
+<text x="8" y="28" font-weight="700" font-size="19">Easy task</text><text x="632" y="28" text-anchor="end">65 beats per minute</text>
+<g stroke="#59616b"><path d="M8 118H12M84.8 118H119.5M192.3 118H213.6M286.4 118H325.6M398.4 118H421.9M494.7 118H527.2M600 118H602.2" stroke-width="2"/><use href="#b" x="40" y="118"/><use href="#b" x="147.5" y="118"/><use href="#b" x="241.6" y="118"/><use href="#b" x="353.6" y="118"/><use href="#b" x="449.9" y="118"/><use href="#b" x="555.2" y="118"/></g>
+<path d="M40 156H555.2" stroke="#59616b" stroke-width="1.4"/>
+<path d="M40 149V163M147.5 149V163M241.6 149V163M353.6 149V163M449.9 149V163M555.2 149V163" stroke="#59616b" stroke-width="1.4"/>
+<g text-anchor="middle"><text x="93.8" y="179">0.96 s</text><text x="194.6" y="179">0.84 s</text><text x="297.6" y="179">1.00 s</text><text x="401.8" y="179">0.86 s</text><text x="502.6" y="179">0.94 s</text></g>
+<text x="8" y="220" font-weight="700" font-size="19">Hard task</text><text x="632" y="220" text-anchor="end">74 beats per minute</text>
+<g stroke="#2459a6"><path d="M8 310H12M84.8 310H101.6M174.4 310H193.4M266.2 310H281.9M354.7 310H374.9M447.7 310H464.5M537.3 310H556.3M629.1 310H631.4" stroke-width="2"/><use href="#b" x="40" y="310"/><use href="#b" x="129.6" y="310"/><use href="#b" x="221.4" y="310"/><use href="#b" x="309.9" y="310"/><use href="#b" x="402.9" y="310"/><use href="#b" x="492.5" y="310"/><use href="#b" x="584.3" y="310"/></g>
+<path d="M40 348H584.3" stroke="#59616b" stroke-width="1.4"/>
+<path d="M40 341V355M129.6 341V355M221.4 341V355M309.9 341V355M402.9 341V355M492.5 341V355M584.3 341V355" stroke="#59616b" stroke-width="1.4"/>
+<g text-anchor="middle"><text x="84.8" y="371">0.80 s</text><text x="175.5" y="371">0.82 s</text><text x="265.7" y="371">0.79 s</text><text x="356.4" y="371">0.83 s</text><text x="447.7" y="371">0.80 s</text><text x="538.4" y="371">0.82 s</text></g>
+<g fill="#59616b" font-size="15"><text x="50" y="66">R peak</text><text x="94" y="146" text-anchor="middle">RR interval</text></g></svg>

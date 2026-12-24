@@ -167,7 +167,10 @@ Table: WM-Bench covers all six properties in full. The ratings come from the WM-
 ### Questions and answers {#questions Questions}
 
 ### What is WM-Bench?
-WM-Bench is a benchmark for the working memory of egocentric visual assistants, such as those on smart glasses. It replays the object names from a vision-language model through 54 memory policies on 101 recordings and scores what is named, kept, retrieved and used. WM stands for working memory, while some benchmarks with similar names test world models.
+WM-Bench is a benchmark for the working memory of egocentric visual assistants, such as those on smart glasses. It replays the object names from a vision-language model through 54 memory policies on 101 recordings and scores what is named, kept, retrieved and used. WM stands for working memory. Other projects with similar names test world models, watermarks in images or window managers for Linux.
+
+### How does WM-Bench differ from EgoStream?
+WM-Bench looks into the memory, and [EgoStream](https://coai-iplab.github.io/EgoStream/) asks questions. WM-Bench checks every second which needed object names the memory holds, and scores naming, keeping, retrieving and using them one by one. EgoStream has 2,245 questions about earlier video, for seven kinds of memory, and repeats them after set delays. Use WM-Bench to choose what a small memory keeps, and EgoStream to see how recall fades with time.
 
 ### How do you evaluate the memory of an egocentric AI assistant?
 Check regularly whether the objects needed next are in its memory. WM-Bench does so every second and at the start of each action, and it counts the objects of the next five actions within thirty seconds as needed. It scores separately whether each object was named, held, retrieved and used.
@@ -358,7 +361,7 @@ Table: The two wearable ECG datasets used to train and test CogAdapt, both recor
 | CLARE | 20 | Multitasking test (MATB-II) | 38,064 | 66.7% |
 | CL-Drive | 21 | Simulated driving at nine complexity levels | 19,782 | 58.5% |
 
-ECG is the only input. Each 5-second window takes the rating of the 10-second interval that contains its midpoint. Training windows overlap by half; test windows overlap neither each other nor training windows. The related [MambaGaze paper](https://amirmousavi.info/publications/mambagaze) uses eye gaze from the same two datasets.
+ECG is the only input. Each 5-second window takes the rating of the 10-second interval that contains its midpoint. Training windows overlap by half; test windows overlap neither each other nor training windows. The related [MambaGaze paper](https://amirmousavi.info/publications/mambagaze) uses eye gaze from the same two datasets, and the page on [the CLARE and CL-Drive datasets](https://amirmousavi.info/research/clare-cl-drive-datasets) describes their files and labels.
 
 The main test is subject-independent: a model trains on everybody except one person and is then tested on that person, once per participant (leave-one-subject-out cross-validation). A second test, 10-fold cross-validation, splits the windows of all people into ten parts (folds), so training and test data share people.
 
@@ -448,6 +451,9 @@ On CL-Drive the expected calibration error, the average gap between a model's co
 
 ### Questions and answers {#questions}
 
+### What is CogAdapt, and how accurate is it?
+CogAdapt is a method that estimates cognitive load from the ECG of a wearable with a model pretrained on hospital ECG (arXiv:2605.22774). On new people, the full method, CogAdapt-C, has a macro-F1 of 0.626 on CLARE and 0.768 on CL-Drive. The variant CogAdapt-B, which trains only the top two layers of the encoder, has 0.557 and 0.704. Two other works from 2026 use the name: [another CogAdapt](https://arxiv.org/abs/2610.07446) adapts language models that write code, and [CogAdapt-Viz](https://doi.org/10.1109/tvcg.2026.3755048) adapts the display of knowledge graphs.
+
 ### Can an ECG foundation model work with a 3-lead wearable?
 Yes, with an adapter for the missing leads. LeadBridge needs leads I, II and one chest lead to produce the 12 that ECG-FM expects. The [guide](https://amirmousavi.info/research/cognitive-load-ecg) lists single-lead models.
 
@@ -527,7 +533,7 @@ Table: Both datasets pair eye tracking with a self-rating of cognitive load ever
 | CLARE | 20 of 24 | Multitasking on a computer | 10-second windows of gaze data |
 | CL-Drive | 15 of 21 | Simulated driving | 10-second windows of gaze data |
 
-The main test asks whether the model works on a new person (not in the training data), given this person's resting recording. In leave-one-subject-out (LOSO) cross-validation, the model is trained on everybody except one person and tested on that person, once for each person.
+The page on [the CLARE and CL-Drive datasets](https://amirmousavi.info/research/clare-cl-drive-datasets) describes the glasses, the files and the labels. The main test asks whether the model works on a new person (not in the training data), given this person's resting recording. In leave-one-subject-out (LOSO) cross-validation, the model is trained on everybody except one person and tested on that person, once for each person.
 
 Nine other models run on the same data and splits. Four are networks that the dataset papers use as baselines: CNN and Transformer for CLARE, ResNet and VGG for CL-Drive. Five are state space models that get the same XMD input and training as MambaGaze and differ only in the network: S4 and S4D in one-way and two-way versions, and a one-way Mamba-2.
 
@@ -596,6 +602,9 @@ With the same two-way structure, Mamba-2 draws 29% to 49% less board power than 
 
 ### Questions and answers {#questions}
 
+### What is MambaGaze, and how accurate is it?
+MambaGaze is a neural network that estimates cognitive load from eye gaze and keeps track of missing samples (arXiv:2605.22775). On new people, its macro-F1 is 59.2% on CLARE and 51.5% on CL-Drive, and its accuracy is 77.1% and 69.4%. The mean macro-F1 of 55.3% is the highest of the ten models in the paper. On small Jetson Orin computers, it classifies 27 to 36 windows per second. [MambaGaze-Stereo](https://doi.org/10.1016/j.procs.2025.07.113) is a separate work by other authors: it estimates depth from two camera images for self-driving cars.
+
 ### How do you handle missing data from blinks in eye tracking?
 Keep the gap visible to the model. MambaGaze fills each gap with the last value and adds two inputs: a mask that marks the value as filled, and the time since the last measurement. The guide to [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) compares this with other ways to treat blinks.
 
@@ -609,7 +618,7 @@ Yes. MambaGaze uses two stacks of Mamba-2, one forward and one backward, on wind
 On average, yes for Mamba-2 (55.3% against 52.7% macro-F1 on new people) and S4 (54.3% against 52.8%). For S4D the two versions are equal within 0.1 points.
 
 ### Which eye-tracking features show cognitive load?
-A larger pupil is the most consistent sign. The guide compares [13 eye measures](https://amirmousavi.info/research/mental-workload-gaze-data#measures). MambaGaze uses pupil diameter, gaze position, velocity and acceleration, fixations, saccades, blinks and the distance to the screen. The same two datasets also contain heart signals, which [CogAdapt](https://amirmousavi.info/publications/cogadapt) uses to estimate [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg).
+A larger pupil is the most consistent sign. The guide compares [14 eye measures](https://amirmousavi.info/research/mental-workload-gaze-data#measures). MambaGaze uses pupil diameter, gaze position, velocity and acceleration, fixations, saccades, blinks and the distance to the screen. The same two datasets also contain heart signals, which [CogAdapt](https://amirmousavi.info/publications/cogadapt) uses to estimate [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg).
 
 ## Improving Microservices Identification for Migration to Cloud-Native Applications
 Shaghayegh Izadpanah, Abbas Rasoolzadegan, Saeid Abrishami, Amir Mousavi. IEEE Transactions on Services Computing, 2026. https://amirmousavi.info/publications/microservices-identification
@@ -1219,19 +1228,24 @@ The paper names eavesdropping, message manipulation and impersonation, because t
 ## Cognitive load from ECG: measures, public datasets and models
 https://amirmousavi.info/research/cognitive-load-ecg
 
-## What is cognitive load from ECG? {#definition Definition}
+You can estimate cognitive load via ECG (electrocardiogram), the electrical signal of the heart. When a person thinks harder, the heart rate usually rises, and most measures of heart rate variability (HRV, how much the time between beats varies) fall [@S3]. A model can learn from ECG recordings to tell low from high load. CogAdapt, for example, adapts a foundation model, a network pretrained on a large collection of hospital ECGs. On people who were not in its training data, it has a macro-F1 of 0.626 on the multitasking dataset CLARE and 0.768 on the driving dataset CL-Drive [@S1]. Macro-F1 is the average of the scores for low and for high load, and 1 is perfect.
 
-Cognitive load from ECG, also called mental workload from ECG, means using the electrocardiogram (ECG), the electrical signal of the heart, to estimate how hard a person is thinking. Mental effort changes the timing and shape of heartbeats. Studies use the heart rate, heart rate variability (HRV, how much the time between beats varies) or the raw signal, and a model turns each short piece (window) of the recording into an answer, usually low or high load.
+### What is cognitive load from ECG? {#definition Definition}
+
+Cognitive load from ECG, also called mental workload from ECG, means using the electrical signal of the heart to estimate how hard a person is thinking. Mental effort changes the timing and shape of heartbeats. Studies use the heart rate, HRV or the raw signal, and a model gives one answer for each short piece (window) of the recording.
 
 Researchers use this estimate for drivers [@S16], pilots [@S5] and programmers [@S14], because a wearable can record the heart while the person keeps working. The estimate is hard for three reasons: movement [@S9] and stress [@S10] change the same signal, hearts differ between people, and public datasets are small.
 
 Cognitive load is the demand that a task puts on working memory [@S2]. The ECG shows it indirectly, through mental effort. Mental workload is a closely related idea, and this page says cognitive load for both.
 
-[CogAdapt](https://amirmousavi.info/publications/cogadapt), a method by Mousavi and co-authors, adapts a model pretrained on hospital ECG to the ECG of a wearable. The paper tests CogAdapt on people whose data the model never saw in training. The score is macro-F1, which averages the F1 scores of the two load levels: 1 is perfect, and both missed cases and false alarms lower the score. Macro-F1 is 0.626 on CLARE, a public multitasking dataset with usable data from 20 of its 24 people, and 0.768 on CL-Drive, a public driving dataset with 21 people. The best comparison model, a network trained on the same data without pretraining, scores 0.112 and 0.161 lower [@S1]. Always answering "high" would score 0.40 and 0.37, computed from the shares of high-load windows (66.7% and 58.5%) [@S1].
+[CogAdapt](https://amirmousavi.info/publications/cogadapt), a method by Mousavi and co-authors, adapts a model pretrained on hospital ECG to the ECG of a wearable. The two scores above come from 20 of the 24 people in CLARE and from the 21 people in CL-Drive. The best comparison model, a network trained on the same data without pretraining, scores 0.112 and 0.161 lower [@S1]. Macro-F1 averages the F1 scores of the two load levels, and both missed cases and false alarms lower an F1 score. Always answering "high" would score 0.40 and 0.37, computed from the shares of high-load windows (66.7% and 58.5%) [@S1].
 
 ### How mental effort changes the ECG signal {#signal How it works}
 
 The ECG shows a sharp spike at every heartbeat, the R peak. The time between two R peaks is the RR interval. The autonomic nervous system, which works without conscious control, sets the pace of the heart. Under mental effort, the calming branch of this system, which reaches the heart through the vagus nerve, usually has less influence [@S1]. Beats then tend to come faster and at more even intervals [@S3].
+
+![Two ECG drawings of about five seconds. In the easy task, six heartbeats come at uneven intervals of 0.84 to 1.00 seconds, 65 beats per minute. In the hard task, seven heartbeats come at nearly equal intervals of 0.79 to 0.83 seconds, 74 beats per minute.](cognitive-load-ecg/heartbeats)
+Caption: Under mental effort, the heart tends to beat faster and at more even intervals. The drawing uses example values; an RR interval is the time between two R peaks.
 
 Two routes lead from the signal to an estimate:
 
@@ -1251,48 +1265,66 @@ Table: Heart rate usually rises and most HRV measures fall when cognitive load i
 | Mean RR | Mean time between beats | Falls | 13 of 19 studies |
 | SDNN | Overall spread of the RR intervals | Falls | 9 of 10 studies |
 | pNN50 | Share of successive RR intervals that differ by more than 50 ms | Falls | 7 of 11 studies |
-| RMSSD | Beat-to-beat variation, set mostly by the vagus nerve | Differs | Rises in the review (7 of 9 studies), falls in two experiments [@S7; @S9] |
+| RMSSD | Beat-to-beat variation, set mostly by the vagus nerve | Differs | Rises in the review (7 of 9 studies), falls in an analysis of 12 datasets on load and stress [@S40], in three experiments [@S7; @S9; @D13] and, with 30-second windows, in two of three comparisons of a driving study [@S37] |
 | HF power | HRV from 0.15 to 0.40 Hz, tied to breathing | Falls | 12 of 18 studies |
 | LF power | HRV from 0.04 to 0.15 Hz, with mixed origin | Falls | 4 of 6 studies |
 | LF/HF ratio | LF power divided by HF power | Rises | 12 of 16 studies; its meaning is disputed [@S12; @S13] |
 | Correlation dimension (D2) | Complexity of the series of RR intervals | Falls | One study of 24 people [@S7] |
+| Sample entropy | How irregular the series of RR intervals is | Rises | In the analysis of 12 datasets, by a small amount [@S40]; unchanged in a one-hour task [@S7] |
+| Permutation entropy | How irregular the order of longer and shorter RR intervals is | Rises | In all three comparisons of the driving study, by a small amount [@S37] |
 | Pulse wave amplitude | Height of the pulse at the finger | Falls | More sensitive than heart rate in 78 people; reverses direction when the task exceeds memory capacity [@S11] |
 
 These directions are tendencies, and for RMSSD the sources disagree. A meta-analysis finds that several heart measures respond to task load, HRV among them [@S4]. A review of 58 articles finds no single measure that clearly separates load levels [@S6]. The size of the effect also depends on the task. For mean RR, low and high load differ by 0.65 standard deviations (Cohen's d) in the driving data of CL-Drive and by 0.21 in the multitasking data of CLARE [@S1].
 
+The HRV Atlas, a preliminary 2026 analysis, computes all measures with one method from the raw ECG of 12 datasets [@S40]. In about 330 people, it compares rest or an easy task with load or stress. In 60-second windows, SDNN falls by 0.52, RMSSD by 0.44, HF power by 0.37 and mean RR by 0.34 standard deviations of the person's own values. On a new dataset, the heart rate separates the two conditions best, but only a little better than chance. A faster heart explains part of the fall in RMSSD.
+
+A driving study of 892 people shows how much the heart rate alone can tell [@S37]. It took pairs of 30-second windows, one from an easier and one from a harder part of a simulated drive, and counted how often the heart was faster in the harder part. For the median person, this was so in 60% of the pairs when a memory task was added to city driving, in 85% when it was added to highway driving, and in 93% when city driving replaced highway driving. Longer windows help: with 100 seconds, the shares are 64%, 99% and 100%. When the two windows come from different people, the shares are only 52%, 57% and 63%. Therefore compare each person with their own easy recording. HF power does not change significantly in this study, and with 100-second windows SDNN is higher in the city than on the highway, although city driving is harder. RMSSD also falls with age, and the mean time between beats does not.
+
 ### Public ECG and PPG datasets with cognitive load labels {#datasets Datasets}
 
-The table groups public datasets by heart signal and label. PPG is the optical pulse signal that a smartwatch or finger clip records. EDA is the electrical response of the skin to sweat, EEG the electrical activity of the brain and EMG that of muscles. In an n-back task, people compare each item with the one shown n steps earlier; in a Stroop test, they name the ink color of a color word. MATB-II is a multitasking test, and NASA-TLX is a workload questionnaire.
+The table groups public datasets by heart signal and label. PPG is the optical pulse signal that a smartwatch or finger clip records. EDA is the electrical response of the skin to sweat, EEG the electrical activity of the brain and EMG that of muscles; fNIRS measures blood flow in the brain with light. In an n-back task, people compare each item with the one shown n steps earlier; in a Stroop test, they name the ink color of a color word. MATB-II is a multitasking test, and NASA-TLX is a workload questionnaire.
 
-Table: Public datasets with a heart signal and labels for cognitive load (mental workload) or stress. Years are those of the first paper or data record; names link to the data or its paper. Level means the difficulty of the task; a plus sign joins two separate groups of people.
-| Dataset | Year | People | Signals | Task | Labels |
-|:--|---|---|:--|:--|:--|
-| ECG with cognitive load labels | < | < | < | < | < |
-| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@S18] | 2024 | 24 | ECG, EDA, EEG, gaze | MATB-II | Self-rating 1 to 9 every 10 s |
-| [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) [@S19] | 2023 | 21 | ECG, EDA, EEG, gaze | Driving simulator, nine levels | Self-rating 1 to 9 every 10 s |
-| [MAUS](https://doi.org/10.21227/q4td-yd35) [@S34] | 2021 | 22 | ECG, PPG, EDA | n-back | Level, NASA-TLX |
-| [WAUC](https://doi.org/10.3389/fnins.2020.549524) [@D1] | 2020 | 48 | ECG, PPG, EEG, EDA, breathing, motion | MATB-II at three levels of physical activity | NASA-TLX, fatigue |
-| [ADABase](https://doi.org/10.3390/s23010340) [@D2] | 2022 | 30 | ECG, PPG, EDA, EMG, eye tracking | n-back, simulated driving | Level, NASA-TLX |
-| [CLAS](https://doi.org/10.17632/8hm59ryzb8.1) [@D3] | 2019 | 62 | ECG, PPG, EDA, motion | Math, logic, Stroop test | Task type, success rate |
-| [Digit span, ds003838](https://openneuro.org/datasets/ds003838) [@D4] | 2022 | 86 | ECG, PPG, EEG, pupil size | Memorize 5, 9 or 13 digits | Digits, recall |
-| [Overload and rest, ds008302](https://doi.org/10.18112/openneuro.ds008302.v1.0.4) | 2026 | 124 | ECG, PPG, EEG, eye tracking | Digit span, rest | Digits, recall |
-| [Four-level n-back](https://doi.org/10.57760/sciencedb.01bgt) | 2026 | 147 | ECG, pulse and facial movements from video | 1- to 4-back | Level, NASA-TLX |
-| [Sternberg EEG-ECG](https://doi.org/10.5281/zenodo.23464852) | 2026 | 47 | ECG, EEG | Memorize 3 or 5 letters | Low or high load |
-| [eDREAM](https://www.dsp.utoronto.ca/projects/eDREAM) | 2016 | 37 | ECG, EEG, EDA, breathing, eye tracking | Driving simulator, three levels | Level |
-| [VR piloting](https://doi.org/10.13026/azwa-ge48) [@D11] | 2022 | 35 | ECG, EMG, eye tracking | Landing in virtual reality, four levels | Level, flight error |
-| [n-back with music](https://physionet.org/content/multimodal-nback-music/) | 2025 | 11 | ECG, PPG, EDA, EMG, breathing | 1-back and 3-back | Level, responses |
-| [MultiPhysio-HRC](https://arxiv.org/abs/2510.00703) [@D10] | 2025 | 55 | ECG, EEG, EDA, EMG, breathing | Cognitive tests, work with a robot | Load and stress questionnaires |
-| PPG with cognitive load labels | < | < | < | < | < |
-| [MOCAS](https://doi.org/10.1109/TAFFC.2024.3414330) [@S23] | 2022 | 21 | PPG, EEG, EDA, face video | Watching security cameras | NASA-TLX, self-rating |
-| [UNIVERSE](https://doi.org/10.5281/zenodo.10371068) [@D5] | 2023 | 24 | PPG, EEG, EDA, motion | Lab tasks, own work at home | Load and stress ratings |
-| [CogWear](https://doi.org/10.13026/5f6t-b637) [@D12] | 2023 | 11+13 | PPG, EEG, EDA | Stroop test, phone surveys | Task or rest |
-| [CogLoad and Snake](https://doi.org/10.3390/app10113843) [@D6] | 2020 | 23+23 | Wrist heart rate, EDA, motion | Six computer tasks, a phone game | NASA-TLX, difficulty |
-| Stress labels | < | < | < | < | < |
-| [WESAD](https://doi.org/10.24432/C57K5T) [@D7] | 2018 | 15 | ECG, PPG, EDA, EMG, breathing | Stress and amusement in the lab | Neutral, stress, amusement |
-| [SWELL-KW](https://www.cs.ru.nl/~skoldijk/SWELL-KW/Dataset.html) [@D8] | 2014 | 25 | Heart rate, HRV, EDA, posture | Office work under interruptions or time pressure | Stress, NASA-TLX |
-| [StressID](https://project.inria.fr/stressid/) [@D9] | 2023 | 65 | ECG, EDA, breathing, video | 11 tasks, such as speaking | Stress rating |
+Table: Public datasets with a heart signal and labels for cognitive load (mental workload) or stress, checked in December 2026. Years are those of the first paper or data record; names link to the data or its paper. Level means the difficulty of the task; a plus sign joins two separate groups of people. In the last column, BY means that you name the authors, NC excludes commercial use, SA asks you to share changes under the same license, and CC0 means public domain. ODC-BY and ODbL are the matching licenses for databases, and ODbL also asks you to share changes.
+| Dataset | Year | People | Signals | Task | Labels | Access |
+|:--|---|---|:--|:--|:--|:--|
+| ECG with cognitive load labels | < | < | < | < | < | < |
+| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@S18] | 2024 | 24 | ECG, EDA, EEG, gaze | MATB-II | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
+| [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) [@S19] | 2023 | 21 | ECG, EDA, EEG, gaze | Driving simulator, nine levels | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
+| [MAUS](https://doi.org/10.21227/q4td-yd35) [@S34] | 2021 | 22 | ECG, PPG, EDA | n-back | Level, NASA-TLX | CC BY 4.0 |
+| [WAUC](https://musaelab.ca/wauc-dataset/) [@D1] | 2020 | 48 | ECG, PPG, EEG, EDA, breathing, motion | MATB-II at three levels of physical activity | NASA-TLX, fatigue | Open download |
+| [ADABase](https://adabase-dataset.github.io) [@D2] | 2022 | 30 | ECG, PPG, EDA, EMG, eye tracking | n-back, simulated driving | Level, NASA-TLX | On request, academic use |
+| [CLAS](https://doi.org/10.17632/8hm59ryzb8.1) [@D3] | 2019 | 62 | ECG, PPG, EDA, motion | Math, logic, Stroop test | Task type, success rate | CC BY 4.0 |
+| [Digit span, ds003838](https://openneuro.org/datasets/ds003838) [@D4] | 2022 | 86 (83 with ECG) | ECG, PPG, EEG, pupil size | Memorize 5, 9 or 13 digits | Digits, recall | CC0 |
+| [Overload and rest, ds008302](https://doi.org/10.18112/openneuro.ds008302.v1.0.4) | 2026 | 124 | ECG, PPG, EEG, eye tracking | Digit span, rest | Digits, recall | CC0 |
+| [Four-level n-back](https://doi.org/10.57760/sciencedb.01bgt) | 2026 | 147 | ECG, pulse and facial movements from video | 1- to 4-back | Level, NASA-TLX | CC BY 4.0 |
+| [Sternberg EEG-ECG](https://doi.org/10.5281/zenodo.23464852) | 2026 | 47 | ECG, EEG | Memorize 3 or 5 letters | Low or high load | CC BY 4.0 |
+| [COG-BCI](https://doi.org/10.5281/zenodo.7413650) [@D13; @D14] | 2022 | 29 (28 different) | ECG, EEG | n-back and MATB-II with three levels each, on three days | Level, effort rating | CC BY 4.0 |
+| [AdVitam](https://doi.org/10.5281/zenodo.7214953) [@D15; @D17; @D18] | 2022 | 346 (90+80 with load levels) | ECG, EDA, breathing | Six driving simulator experiments; one adds counting backward, one adds 1-back and 3-back | Level, NASA-TLX | CC BY 4.0 |
+| [eDREAM](https://www.dsp.utoronto.ca/projects/eDREAM) | 2016 | 37 | ECG, EEG, EDA, breathing, eye tracking | Driving simulator, three levels | Level | Agreement, research use |
+| [VR piloting](https://doi.org/10.13026/azwa-ge48) [@D11] | 2022 | 35 | ECG, EMG, eye tracking | Landing in virtual reality, four levels | Level, flight error | Agreement (PhysioNet) |
+| [n-back with music](https://physionet.org/content/multimodal-nback-music/) | 2025 | 11 | ECG, PPG, EDA, EMG, breathing | 1-back and 3-back | Level, responses | ODC-BY 1.0 |
+| [MultiPhysio-HRC](https://zenodo.org/records/18668043) [@D10] | 2025 | 55 | ECG, EEG, EDA, EMG, breathing | Cognitive tests, work with a robot | Load and stress questionnaires | CC BY 4.0 |
+| [COVRD](https://doi.org/10.20383/103.01679) [@D19] | 2026 | 60 | ECG, EEG, eye movement, breathing, head motion | Driving in virtual reality | NASA-TLX, stress questionnaire | CC BY 4.0 |
+| [LOADX](https://doi.org/10.5281/zenodo.24091328) | 2026 | 20 | ECG, EDA, breathing, motion | Stroop test, 2-back and counting backward, alone and with exercise | NASA-TLX, mental and physical demand | CC BY 4.0 |
+| [Cognitive-motor tasks, ds007554](https://doi.org/10.18112/openneuro.ds007554.v1.0.0) [@D20] | 2026 | 30 | ECG, EMG, EEG, fNIRS | 2-back and arithmetic, alone and with arm movement | Load rating, task | CC0 |
+| [Driving with n-back](https://doi.org/10.17632/nmnfjry6vb.1) | 2022 | 16 (14 with ECG) | ECG, eye tracking | Driving simulator, alone or with 0-back or 2-back | NASA-TLX, n-back level | CC BY 4.0 |
+| [Arithmetic, ds007262](https://doi.org/10.18112/openneuro.ds007262.v1.1.0) [@D21] | 2026 | 18 | ECG, EEG, pupil size | Mental arithmetic, seven levels | Level | CC0 |
+| [n-back, ds007169](https://doi.org/10.18112/openneuro.ds007169.v1.0.5) | 2026 | 18 | ECG, EEG, gaze, pupil size | 1- to 4-back | Level, responses | CC0 |
+| PPG with cognitive load labels | < | < | < | < | < | < |
+| [MOCAS](https://doi.org/10.5281/zenodo.7023242) [@S23] | 2022 | 21 | PPG, EEG, EDA, face video | Watching security cameras | NASA-TLX, self-rating | License form |
+| [UNIVERSE](https://doi.org/10.5281/zenodo.10371068) [@D5] | 2023 | 24 | PPG, EEG, EDA, motion | Lab tasks, own work at home | Load and stress ratings | CC BY 4.0 |
+| [CogWear](https://doi.org/10.13026/5f6t-b637) [@D12] | 2023 | 11+13 | PPG, EEG, EDA | Stroop test, phone surveys | Task or rest | ODbL 1.0 |
+| [CogPhys](https://github.com/AnirudhBHarish/CogPhys) [@D16] | 2025 | 37 | PPG, breathing, video, radar; ECG from some people | Sitting still, reading, memorizing while multiplying | Low or high load from NASA-TLX | Signed form, academic use |
+| [CogLoad and Snake](https://doi.org/10.3390/app10113843) [@D6] | 2020 | 23+23 | Wrist heart rate, EDA, motion | Six computer tasks, a phone game | NASA-TLX, difficulty | Open download |
+| Stress labels | < | < | < | < | < | < |
+| [WESAD](https://doi.org/10.24432/C57K5T) [@D7] | 2018 | 15 | ECG, PPG, EDA, EMG, breathing | Stress and amusement in the lab | Neutral, stress, amusement | Non-commercial research |
+| [SWELL-KW](https://www.cs.ru.nl/~skoldijk/SWELL-KW/Dataset.html) [@D8] | 2014 | 25 | Heart rate, HRV, EDA, posture | Office work under interruptions or time pressure | Stress, NASA-TLX | CC BY-NC-SA 4.0 |
+| [StressID](https://project.inria.fr/stressid/) [@D9] | 2023 | 65 | ECG, EDA, breathing, video | 11 tasks, such as speaking | Stress rating | Signed form, research use |
+| [Stress resilience](https://doi.org/10.13026/x3vc-p627) | 2026 | 35 | PPG, EDA, EEG, fNIRS, eye tracking | Computer tasks under stress, with rest and recovery | Phase of the session | ODbL 1.0 |
 
-CLARE and CL-Drive are the two wearable ECG datasets here with a load rating every 10 seconds; both used a Shimmer sensor with five electrodes on the chest and abdomen [@S18; @S19]. Their license allows non-commercial use (CC BY-NC 4.0). Both digit span sets are in the public domain (CC0), and ADABase, eDREAM, MOCAS, StressID and the VR piloting data are shared after an agreement or a request. CLARE and CL-Drive also record gaze; the guide to [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) and the [MambaGaze paper](https://amirmousavi.info/publications/mambagaze) cover that signal.
+CLARE and CL-Drive are the two wearable ECG datasets here with a load rating every 10 seconds; both used a Shimmer sensor with five electrodes on the chest and abdomen [@S18; @S19]. The page on [the CLARE and CL-Drive datasets](https://amirmousavi.info/research/clare-cl-drive-datasets) lists their files, sampling rates and published results. Both also record gaze; the guide to [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) and the [MambaGaze paper](https://amirmousavi.info/publications/mambagaze) cover that signal.
+
+An audit of COG-BCI (version 4) found that person 27 has the same recordings as person 17, and person 28 the same first session as person 25 [@D14]. Remove the copies before you choose training and test people.
 
 ### Methods: from HRV features to ECG foundation models {#methods Methods}
 
@@ -1328,11 +1360,13 @@ In a benchmark of eight ECG foundation models on clinical tasks, a compact model
 
 ### How to test a cognitive load model on new people {#evaluation Evaluation}
 
-**Split by person.** A test on people outside the training data is called subject-independent. In leave-one-subject-out cross-validation, each person is the test set once and the model trains on all others. A split that ignores the person, so that data from one person is in both the training and the test set, can strongly overstate accuracy [@S32]. In the CLARE paper, a convolutional network on ECG has 78.45% accuracy in 10-fold cross-validation, where people appear in both training and test data, and 63.28% with leave-one-subject-out [@S18; @S1]. In the MOCAS paper, which uses no ECG, the best accuracy for three load levels is 72.33% when training and test share people and 46.13% on new people [@S23].
+**Split by person.** A test on people outside the training data is called subject-independent. In leave-one-subject-out cross-validation, each person is the test set once and the model trains on all others. A split that ignores the person, so that data from one person is in both the training and the test set, can strongly overstate accuracy [@S32]. In the CLARE paper, a convolutional network on ECG has 78.45% accuracy in 10-fold cross-validation, which does not separate people, and 63.28% with leave-one-subject-out [@S18; @S1]. In the MOCAS paper, which uses no ECG, the best accuracy for three load levels is 72.33% when training and test share people and 46.13% on new people [@S23].
 
 **Report more than accuracy.** In CLARE, 66.7% of the 5-second windows are high load, a self-rating of 5 to 9 on the 9-point scale [@S1], so a model that always answers "high" has 66.7% accuracy. Its macro-F1 is 0.40, computed from the same share, because its F1 score for low load is 0. Report macro-F1 with its spread over people, together with AUROC, which measures how well a model ranks high load above low load (0.5 is chance).
 
 **Add a second dataset.** In stress detection, deep networks on ECG score higher than HRV models when training and test data come from one dataset, and lower when they come from two [@S17]. CogAdapt trained on CL-Drive reaches macro-F1 0.451 and AUROC 0.483 on CLARE; trained on CLARE itself, it reaches 0.626 and 0.799 [@S1].
+
+**Compare models on a fixed split.** NeuralBench, test software by Meta, has an ECG task on COG-BCI [@S41]. It keeps all 29 people, the copies included, and fixes who is in the training and the test data. From 30 seconds of ECG, a model names one of the three MATB-II levels. The score is balanced accuracy, the average share of correct answers per level; chance is 33.3%.
 
 **Test significance per person.** Windows from one person resemble each other, so a significance test needs one score per person [@S1].
 
@@ -1364,29 +1398,35 @@ Cognitive load is the demand of a task on working memory; stress is a response t
 ### Can an ECG measure cognitive load?
 It gives an estimate. Heart rate and HRV change with mental effort in most studies [@S3], and models can tell low from high load in new people: CogAdapt reaches macro-F1 0.626 on CLARE and 0.768 on CL-Drive [@S1].
 
+### What is an example of cognitive load?
+Remembering a phone number while someone talks to you: the digits take up working memory, so less is left for the conversation. Experiments set the load in the same way. In the digit span task, people memorize 5, 9 or 13 digits [@D4]; in the n-back task, a larger n means more items to hold in mind.
+
+### How do you measure cognitive load?
+Researchers use ratings, a second task or body signals [@S18]. The NASA-TLX questionnaire asks for six ratings from 0 to 100, such as mental demand, and averages them with weights that the person sets [@S42]. The scale of Paas, used in CLARE and CL-Drive, asks for mental effort from 1 to 9 [@S18; @S19; @S43]. In a second task for drivers, people press a button at each light, sound or vibration; slower or missed responses mean higher load [@S44]. Heart rate and HRV need no answer, but a model needs ratings or task levels to learn what they mean.
+
 ### Does heart rate go up when you think hard?
 Usually. In a review of 91 studies, heart rate rose with load and separated load levels in 25 of the 36 studies that tested it [@S3]. In 78 people, however, it did not change significantly with the difficulty of a digit span task [@S11].
 
 ### Does heart rate variability go down under cognitive load?
-For most measures, yes: SDNN, pNN50 and HF power usually fall [@S3]. RMSSD rises in the same review and falls in two experiments [@S7; @S9]. In 15 medical students, HRV rose together with intrinsic load, the part of load that comes from the material itself [@S8]. Compare each person with their own rest recording.
+For most measures, yes: SDNN, pNN50 and HF power usually fall [@S3]. RMSSD rises in the same review and falls in the HRV Atlas (12 datasets) [@S40] and in three experiments [@S7; @S9; @D13]. In 15 medical students, HRV rose together with intrinsic load, the part of load that comes from the material itself [@S8]. The [guide to gaze data](https://amirmousavi.info/research/mental-workload-gaze-data#definition) names the three types of load. Compare each person with their own rest recording.
 
 ### Is ECG or EEG better for measuring cognitive load?
 On new people in CLARE the difference is small. The CLARE authors trained a Transformer, a neural network, on each signal separately. It has 67.8% accuracy with EEG (F1 score 0.570), 66.2% with ECG (0.542), 65.9% with gaze (0.517) and 63.7% with EDA (0.544). With all four signals, it reaches 72.7% (0.695) [@S18]. CogAdapt, with ECG alone, reaches 73.6% (macro-F1 0.626) [@S1]. About two thirds of the windows are high load [@S1], so compare the F1 scores too. ECG is easier to wear during other work: its few electrodes sit on the chest, EEG sensors on the head.
 
 ### How accurate is cognitive load detection from ECG?
-The answer depends most on the test. In CLARE, one convolutional network has 78.45% accuracy when training and test data share people and 63.28% on new people [@S18; @S1]. On new people, a Transformer has 66.2% in CLARE [@S18], and always answering "high" would have 66.7% [@S1]. A model on HRV features from two-minute windows has 71.6% in MAUS [@S34], and CogAdapt has 73.6% in CLARE and 83.1% in CL-Drive [@S1]. All four models use ECG alone for binary classification: low or high load. Compare accuracies only on the same dataset and kind of test: MAUS labels are task levels, CLARE labels self-ratings. Xiong et al. list the test for earlier studies [@S35].
+The answer depends most on the test. In CLARE, one convolutional network has 78.45% accuracy in 10-fold cross-validation, which does not separate people, and 63.28% on new people [@S18; @S1]. On new people, a Transformer has 66.2% in CLARE [@S18], and always answering "high" would have 66.7% [@S1]. A model on HRV features from two-minute windows has 71.6% in MAUS [@S34], and CogAdapt has 73.6% in CLARE and 83.1% in CL-Drive [@S1]. All four models use ECG alone for binary classification: low or high load. Compare accuracies only on the same dataset and kind of test: MAUS labels are task levels, CLARE labels self-ratings. Xiong et al. list the test for earlier studies [@S35].
 
 ### How long must an ECG recording be to estimate cognitive load?
-It depends on the measure. The conventional minimum is 5 minutes for RMSSD, 2 minutes for LF power and 1 minute for HF power [@S12]. A study of programmers found 30 seconds to be the shortest reliable HRV window [@S14]. Neural networks on the raw signal use shorter windows; CogAdapt uses 5 seconds [@S1].
+It depends on the measure. The conventional minimum is 5 minutes for RMSSD, 2 minutes for LF power and 1 minute for HF power [@S12]. A study of programmers found 30 seconds to be the shortest reliable HRV window [@S14]. In the HRV Atlas, SDNN and RMSSD change most in windows of 30 to 60 seconds and hardly in 5-minute windows, which average over the whole task [@S40]. Neural networks on the raw signal use shorter windows; CogAdapt uses 5 seconds [@S1].
 
 ### Can a smartwatch measure cognitive load?
-To a degree. Most watches record PPG all day and ECG only on request. CogAdapt needs three ECG leads; ECGFounder, CLEF and WildECG read single-lead ECG. In the MAUS dataset, a model that separates two load levels (0-back from 2- and 3-back) has 71.6% accuracy on new people with ECG (macro-F1 0.719) and 59.9% with PPG from the wrist (0.580) [@S34]. CogWear and UNIVERSE offer PPG with load labels.
+To a degree. Most watches record PPG all day and ECG only on request. CogAdapt needs three ECG leads; ECGFounder, CLEF and WildECG read single-lead ECG. In the MAUS dataset, a model that separates two load levels (0-back from 2- and 3-back) has 71.6% accuracy on new people with ECG (macro-F1 0.719) and 59.9% with PPG from the wrist (0.580) [@S34]. In PPG recordings of 171 people in the HRV Atlas, the heart rate rises with load or stress, and RMSSD shows no clear change [@S40]. CogWear and UNIVERSE offer PPG with load labels.
 
 ### Which public ECG dataset should I use for cognitive load?
-For a load rating every 10 seconds, use CLARE (multitasking) or CL-Drive (driving). For many participants, use the four-level n-back set (147 people) or ds008302 (124). To compare ECG with PPG from the wrist, use MAUS.
+For a load rating every 10 seconds, use CLARE (multitasking) or CL-Drive (driving). For many participants, use the four-level n-back set (147 people) or ds008302 (124). AdVitam is larger (346 people), but only two of its six driving experiments, with 90 and 80 people, set load levels [@D15; @D17; @D18]. To compare ECG with PPG from the wrist, use MAUS. To study mental load together with physical activity, use WAUC or LOADX.
 
-### Why use a clinical ECG foundation model for cognitive load?
-Cognitive load datasets are small, and a clinical model has already learned what heartbeats look like: ECG-FM was pretrained on 1.5 million recordings [@S26], and CLARE has 24 people [@S18]. The pretrained model therefore needs fewer labels.
+### Can an ECG foundation model estimate cognitive load?
+Yes, after training on cognitive load data. CogAdapt does this with ECG-FM, a model pretrained on 1.5 million recordings [@S26]; on new people, it scores higher than networks trained from scratch [@S1]. Cognitive load datasets are small, and a pretrained model needs fewer labels, because it has already learned what heartbeats look like.
 
 ### Sources {#sources}
 
@@ -1425,6 +1465,12 @@ Cognitive load datasets are small, and a clinical model has already learned what
 [S34]: Beh W-K, Wu Y-H, Wu A-Y. *MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor*. arXiv:2111.02561, 2021. https://arxiv.org/abs/2111.02561
 [S35]: Xiong R, Kong F, Yang X, Liu G, Wen W. *Pattern Recognition of Cognitive Load Using EEG and ECG Signals*. Sensors 20(18):5122, 2020. https://doi.org/10.3390/s20185122
 [S36]: Boffet A, Arsac LM, Ibanez V, Sauvet F, Deschodt-Arsac V. *Detection of Cognitive Load Modulation by EDA and HRV*. Sensors 25(8):2343, 2025. https://doi.org/10.3390/s25082343
+[S37]: Arutyunova KR, Bakhchina AV, Konovalov DI, Margaryan M, Filimonov AV, Shishalov IS. *Heart rate dynamics for cognitive load estimation in a driving simulation task*. Scientific Reports 14:31656, 2024. https://doi.org/10.1038/s41598-024-79728-x
+[S40]: Sokol M, Hejda J, Volf P, Kutilek P. *The HRV Atlas: a standardized cross-dataset scorecard of heart rate variability parameters for cognitive load and stress*. GitHub, 2026. https://github.com/sokolmarek/hrv-atlas
+[S41]: Meta. *NeuralBench: Mental workload classification (ECG)*. Documentation, 2026. https://facebookresearch.github.io/neuroai/stable/neuralbench/tasks/ecg/mental_workload.html
+[S42]: Hart SG. *NASA Task Load Index (TLX): Paper and Pencil Package, Volume 1.0*. NASA Ames Research Center, 1986. https://ntrs.nasa.gov/citations/20000021488
+[S43]: Ouwehand K, van der Kroef A, Wong J, Paas F. *Measuring Cognitive Load: Are There More Valid Alternatives to Likert Rating Scales?* Frontiers in Education 6:702616, 2021. https://doi.org/10.3389/feduc.2021.702616
+[S44]: Stojmenova K, Sodnik J. *Detection-Response Task: Uses and Limitations*. Sensors 18(2):594, 2018. https://doi.org/10.3390/s18020594
 [D1]: Albuquerque I, Tiwari A, Parent M, Cassani R, Gagnon J-F, Lafond D, Tremblay S, Falk TH. *WAUC: A Multi-Modal Database for Mental Workload Assessment Under Physical Activity*. Frontiers in Neuroscience 14, 2020. https://doi.org/10.3389/fnins.2020.549524
 [D2]: Oppelt MP, Foltyn A, Deuschel J, Lang NR, Holzer N, Eskofier BM, Yang SH. *ADABase: A Multimodal Dataset for Cognitive Load Estimation*. Sensors, 2022. https://doi.org/10.3390/s23010340
 [D3]: Markova V, Ganchev T, Kalinkov K. *CLAS: A Database for Cognitive Load, Affect and Stress Recognition*. International Conference on Biomedical Innovations and Applications (BIA), 2019. https://doi.org/10.1109/BIA48344.2019.8967457
@@ -1437,22 +1483,32 @@ Cognitive load datasets are small, and a clinical model has already learned what
 [D10]: Bussolan A, Baraldo S, Avram O, Urcola P, Montesano L, Gambardella LM, Valente A. *MultiPhysio-HRC: Multimodal Physiological Signals Dataset for industrial Human-Robot Collaboration*. arXiv:2510.00703, 2025. https://arxiv.org/abs/2510.00703
 [D11]: Rao H, Cowen E, Yuditskaya S, et al. *Multimodal Physiological Monitoring During Virtual Reality Piloting Tasks*. PhysioNet, 2022. https://doi.org/10.13026/azwa-ge48
 [D12]: Grzeszczyk MK, Blanco R, Adamczyk P, Kus M, Marek S, Pręcikowski R, Lisowska A. *CogWear: Can we detect cognitive effort with consumer-grade wearables?* PhysioNet, 2023. https://doi.org/10.13026/5f6t-b637
+[D13]: Hinss MF, Jahanpour ES, Somon B, Pluchon L, Dehais F, Roy RN. *Open multi-session and multi-task EEG cognitive Dataset for passive brain-computer Interface Applications*. Scientific Data 10:85, 2023. https://doi.org/10.1038/s41597-022-01898-y
+[D14]: Rego da Silva FM. *Residual subject duplication in the public COG-BCI EEG dataset (Zenodo): verification, effective sample size, and impact on test statistics*. Zenodo, 2026. https://doi.org/10.5281/zenodo.22581873
+[D15]: Meteier Q, Capallera M, de Salis E, Angelini L, Carrino S, Widmer M, Abou Khaled O, Mugellini E, Sonderegger A. *A dataset on the physiological state and behavior of drivers in conditionally automated driving*. Data in Brief 47:109027, 2023. https://doi.org/10.1016/j.dib.2023.109027
+[D16]: Harish AB, Guo P, Ghanekar B, Gupta D, Rajavenkatanarayanan A, Sharma MK, August M, Sano A, Veeraraghavan A. *CogPhys: Assessing Cognitive Load via Multimodal Remote and Contact-based Physiological Sensing*. NeurIPS Datasets and Benchmarks, 2025. https://papers.neurips.cc/paper_files/paper/2025/file/014e80b61aca7a85630e6da5d63427c6-Paper-Datasets_and_Benchmarks_Track.pdf
+[D17]: Meteier Q, Capallera M, Ruffieux S, Angelini L, Abou Khaled O, Mugellini E, Widmer M, Sonderegger A. *Classification of Drivers' Workload Using Physiological Signals in Conditional Automation*. Frontiers in Psychology 12:596038, 2021. https://doi.org/10.3389/fpsyg.2021.596038
+[D18]: Meteier Q, De Salis E, Capallera M, Widmer M, Angelini L, Abou Khaled O, Sonderegger A, Mugellini E. *Relevant Physiological Indicators for Assessing Workload in Conditionally Automated Driving, Through Three-Class Classification and Regression*. Frontiers in Computer Science 3:775282, 2022. https://doi.org/10.3389/fcomp.2021.775282
+[D19]: Tiwari A, Moinnereau M-A, Benesch D, et al. *A multimodal dataset for the study of cybersickness under stress and mental workload during immersive VR driving*. Frontiers in Neuroergonomics, 2026. https://doi.org/10.3389/fnrgo.2026.1953568
+[D20]: Ajra Z, Vergotte G, Perrey S, et al. *An Open-Access Multi-modal Dataset for Cognitive, Motor and Cognitive-Motor Tasks*. Scientific Data, 2026. https://doi.org/10.1038/s41597-026-08125-y
+[D21]: Booth L, Mehmood A, Zeinali M. *Benchmarking Multimodal Workload Classification: Effects of Modality, Validation Protocol, and Segmentation Contrast on an Open Graded-Arithmetic Dataset*. Bioengineering 13(7):820, 2026. https://doi.org/10.3390/bioengineering13070820
 
 ## How to estimate mental workload using gaze data
 https://amirmousavi.info/research/mental-workload-gaze-data
 
-## What is mental workload, and how does it differ from cognitive load? {#definition Definition}
-> The pupil grows and the gaze moves differently under cognitive load, so eye tracking can be used to estimate how hard a person is thinking. This guide explains the measures, the public datasets and the tests that make such an estimate reliable.
+You can estimate mental workload using gaze data from an eye tracker, because the pupil and the eye movements change when a person thinks harder. The size of the pupil is the most consistent sign [@R16], and it grows in most studies [@R15]. A model should be tested on new people, because it scores higher on people whose data it has already seen [@R48]. In a test of ten models on new people, MambaGaze has the highest macro-F1, 55.3%, averaged over the public datasets CLARE and CL-Drive [@R1]. Macro-F1 is the average of the scores for low and for high workload: 100% is perfect, and a model that always gives the same answer gets at most 50%.
+
+### What is mental workload, and how does it differ from cognitive load? {#definition Definition}
 
 Mental workload is the share of a person's limited attention that a task takes up while the person tries to meet its demands. Researchers have no single agreed definition [@R15]. Task load is the work set from outside, and mental workload is how one person experiences that work.
 
 Cognitive load comes from research on learning, where it is split into the load of the task itself (intrinsic load) and the load of unrelated elements around it (extraneous load) [@R20]. A third kind, germane load, is the effort that helps a person learn [@R53]. Many papers use both terms for the same target, and so does this guide.
 
-To estimate mental workload using gaze data, a system records the eyes during a task and predicts a workload label from them. The label is usually a rating by the person or the difficulty level of the task. The input is pupil size, fixations (moments in which the eye rests on one spot), saccades (the jumps between them), blinks and gaze position.
+To estimate mental workload using gaze data, a system records the eyes during a task and predicts a workload label from them. The label is usually a rating by the person or the difficulty level of the task. The input is pupil size, fixations (moments in which the eye rests on one spot), saccades (the jumps between them), blinks and gaze position. Studies test such estimates with drivers [@R18; @R33], in air traffic control [@R15], with people who work beside robots [@R6] and in training with virtual reality [@R54].
 
 Facts:
 79% | of the pupil studies in one review found a larger pupil in demanding tasks
-11 | public datasets with eye data compared below
+14 | public datasets with eye data compared below
 10 s | between two workload ratings in the datasets CLARE and CL-Drive
 2 | extra model inputs per gaze feature describe missing samples: whether the value was measured, and the time since the last measurement
 
@@ -1468,7 +1524,11 @@ Light can hide the effect of workload on the pupil. One model therefore combines
 
 Start with pupil size, which a review of simulator and game studies calls the most consistent sign of mental effort [@R16]. Then add fixations, saccades and blinks: a review of driver studies recommends combining several measures [@R18].
 
-Gaze entropy describes how irregular the gaze is. Stationary entropy measures the spread over the scene, and transition entropy measures how unpredictable the next jump is. The Index of Pupillary Activity measures how fast the pupil size oscillates, and the Low/High version is the ratio of slow to fast oscillations. Microsaccades are tiny jumps that the eye makes while it rests on one spot. The n-back memory test asks whether the current item matches the one shown n steps earlier, so a larger n means more load.
+Gaze entropy describes how irregular the gaze is. Stationary entropy measures the spread over the scene, and transition entropy measures how unpredictable the next jump is.
+
+The Index of Pupillary Activity (IPA) measures how fast the pupil size oscillates, and its Low/High version (LHIPA) is the ratio of slow to fast oscillations. Duchowski and colleagues published the full calculation of both, so you can program them yourself [@R30; @R31]. The Index of Cognitive Activity (ICA) counts quick, small widenings of the pupil. Sandra Marshall patented it in 2000, and a commercial program computes it [@R55]. A change of light moves the pupil more slowly than mental effort does, so the ICA and the IPA are meant to separate the two [@R16; @R62]. In a 2024 study, however, screen brightness changed both indices, and neither separated the difficulty levels of mental arithmetic [@R62].
+
+Microsaccades are tiny jumps that the eye makes while it rests on one spot. The n-back memory test asks whether the current item matches the one shown n steps earlier, so a larger n means more load.
 
 Table: Pupil size rises with workload in most studies, and the direction of fixation measures differs by load and study.
 | Measure | Under higher workload | Evidence |
@@ -1482,14 +1542,15 @@ Table: Pupil size rises with workload in most studies, and the direction of fixa
 | Microsaccade size | Rises | Larger during hard than easy mental arithmetic in 13 people who kept their gaze still [@R19] |
 | Blink rate | Mostly falls in visual tasks | It can rise when attention turns inward [@R16] |
 | Blink duration | Mostly falls | Negative link in 58% of the studies that measured it [@R15] |
-| Stationary gaze entropy | Falls | A statistical model fitted to 38 drivers predicts a fall for 92% of drivers during a memory task [@R33] |
-| Gaze transition entropy | Falls, less reliably | The same study predicts a fall for 66% of drivers [@R33] |
-| Index of Pupillary Activity | Rises | Separated easy from hard mental arithmetic in one experiment [@R30] |
-| Low/High Index of Pupillary Activity | Falls | Separated load levels in tests where the first index did not [@R31] |
+| Stationary gaze entropy | Depends on the type of load | A statistical model fitted to 38 drivers predicts a fall for 92% of drivers during a memory task [@R33]. In a simulator test of 685 drivers, it fell for 81% (highway) and 75% (city) when a memory task was added, and it rose for 92% from highway to city driving, which they rated as more demanding [@R63] |
+| Gaze transition entropy | Falls, less reliably | The model fitted to 38 drivers predicts a fall for 66% of drivers [@R33] |
+| Index of Pupillary Activity | Mixed | Rose with harder mental arithmetic in an experiment in which people looked at one point [@R30; @R31]; fell when people typed harder sentences with their eyes [@R31] |
+| Low/High Index of Pupillary Activity | Falls | Lower during hard mental arithmetic and n-back than without a task, and lower when people typed harder sentences with their eyes; no clear difference between 1-back and 2-back [@R31] |
+| Index of Cognitive Activity | Mixed | Larger with harder sentences, but smaller with a harder second task, while the pupil grew [@R55] |
 
 ### Which public eye-tracking datasets have workload labels? {#datasets Datasets}
 
-CLARE, CL-Drive and COLET are good starting points: all three are free for research and come with workload ratings. CLARE and CL-Drive have a rating every 10 seconds, which suits real-time estimates, but their licenses exclude commercial use.
+CLARE, CL-Drive and COLET are good starting points: all three are free for research and come with workload ratings. CLARE and CL-Drive have a rating every 10 seconds, which suits real-time estimates, but their licenses exclude commercial use. The page on [the CLARE and CL-Drive datasets](https://amirmousavi.info/research/clare-cl-drive-datasets) describes the files and the published results.
 
 Table: Public datasets with eye data and workload ratings or set load levels, checked in December 2026.
 | Dataset | People | Eye data | Task | Workload label | Access |
@@ -1500,13 +1561,20 @@ Table: Public datasets with eye data and workload ratings or set load levels, ch
 | [ADABase](https://adabase-dataset.github.io) [@R5] | 30 public | 250 Hz; also ECG, EDA, EMG, PPG | n-back and simulated driving | NASA-TLX, performance, task level | On request, academic use |
 | [GAZELOAD](https://doi.org/10.17632/9smd7nbtwc.1) [@R6] | 26 | Aria smart glasses, features per 250 ms, light level | Assembly with two robots | Self-rating 1 to 10, task level | CC BY 4.0 |
 | [EM-COGLOAD](https://osf.io/zjtdq/) [@R7] | 75 | Eye images, 160 per second | Visual tracking, with or without mental arithmetic | Low or high condition | Open on osf.io |
-| Pillai et al. [@R8] | 28 | Gaze and pupil | n-back, with or without a detection task | NASA-TLX, n-back level | See the paper |
-| [Digit span](https://openneuro.org/datasets/ds003838) [@R9] | 86 (84 with pupil data) | Pupil and gaze; also EEG, ECG, PPG | Remember 5, 9 or 13 digits | Number of digits | CC0 |
+| [Driving with n-back](https://doi.org/10.17632/nmnfjry6vb.1) [@R59] | 16 | Fixations; raw eye data and ECG for 14 people each | Driving simulator, alone or with 0-back or 2-back | NASA-TLX, n-back level | CC BY 4.0 |
+| [n-back, ds007169](https://openneuro.org/datasets/ds007169) [@R60] | 18 | Gaze and pupil, about 250 Hz (one person 126 Hz); also EEG, ECG | n-back with letters, 1-back to 4-back | n-back level | CC0 |
+| [Arithmetic, ds007262](https://openneuro.org/datasets/ds007262) [@R67] | 18 | Gaze and pupil, about 250 Hz (two people 126 Hz); also EEG, ECG | Mental arithmetic, seven levels | Level | CC0 |
+| [Digit span, ds003838](https://openneuro.org/datasets/ds003838) [@R9] | 86 (84 with pupil data) | Pupil and gaze; also EEG, ECG, PPG | Remember 5, 9 or 13 digits | Number of digits | CC0 |
+| [Overload and rest, ds008302](https://openneuro.org/datasets/ds008302) [@R66] | 124 (122 with eye data) | Gaze and pupil, about 125 Hz; also EEG, ECG, PPG | Remember digit sequences that get longer or shorter with the person's success | Number of digits; mental demand rating from 100 people | CC0 |
 | [Distracted driving](https://osf.io/c42cn/) [@R11] | 68 | Gaze and pupil in 426 of 544 recordings; also EDA, heart rate | Driving simulator, four drives | NASA-TLX, distraction type | Open on osf.io |
 | EveLoad [@R12] | 20 | Event-camera recordings of the eye (changes in brightness) | n-back with on-screen targets | Six levels of memory load and speed | IEEE DataPort |
 | [MOCAS](https://doi.org/10.5281/zenodo.7023242) [@R10] | 21 | Eye openness from a webcam; also EEG, PPG | Watching camera feeds | NASA-TLX | License form |
 
 NASA-TLX is a questionnaire with six scales that a person fills in after a task [@R49]. ECG records the heart, EEG the brain, EMG the muscles, EDA the skin conductance and PPG the blood flow.
+
+CL-AeroEye, published in October 2026, has pupil and saccade data of 38 people in a simulated flight task at 50 Hz. Read its record before you plan a test on new people: the files do not mark the person or the load stage [@R58].
+
+Two papers describe more datasets but offer no open download (checked in December 2026). The link to the n-back data of Pillai et al. (28 people) leads to a sign-in page [@R8]. The preprint on CogLoad-Bench (152 people with smart glasses) gives no address for the files [@R61].
 
 ### How should you handle blinks and missing gaze data? {#missing Missing data}
 
@@ -1526,7 +1594,7 @@ Some systems record missing gaze as the point (0, 0) [@R42], and a model reads t
 
 ### Which models estimate mental workload from gaze? {#models Models}
 
-Classical methods summarize each window of data in a few numbers, for example the mean pupil size, and give them to a model such as a random forest or a support vector machine. The first results on COLET, CLARE and CL-Drive include such models [@R4; @R2; @R3]. For low against high workload, the COLET paper reports an accuracy of up to 88% [@R4]. The CLARE paper reports accuracies of 58.8% (random forest) and 51.6% (support vector machine) on gaze data from new people, who are not in the training data [@R2]. Deep networks learn from the signal itself. Examples are convolutional networks on eye-movement traces [@R7] or driver video [@R37], a Transformer on gaze data [@R2] and a vision transformer tested on new people [@R40].
+Classical methods summarize each window of data in a few numbers, for example the mean pupil size, and give them to a model such as a random forest or a support vector machine. The first results on COLET, CLARE and CL-Drive include such models [@R4; @R2; @R3]. For low against high workload, the COLET paper reports an accuracy of up to 88% [@R4]. The CLARE paper reports accuracies of 58.8% (random forest) and 51.6% (support vector machine) on gaze data from new people, who are not in the training data [@R2]. Deep networks learn from the signal itself. Examples are convolutional networks on eye-movement traces [@R7] or driver video [@R37], a Transformer on gaze data [@R2] and a vision transformer tested on new people [@R40]. Start with a random forest on window averages, and use a deep network only if it scores higher on new people.
 
 State space models are a newer group. They read a signal step by step and keep a running summary. Their computing cost grows in proportion to the length of the signal [@R47], not with its square as in a Transformer [@R1].
 
@@ -1574,9 +1642,43 @@ Split the data by person. If windows of the same person are in both the training
 5. Save a mask and the time since the last measured sample. Fill only short gaps for the features in step 8, and all gaps for a sequence model, for example with the last value.
 6. Subtract the pupil baseline of each person. Subtracting is safer than dividing, because a blink during the baseline distorts a ratio more than a difference [@R28].
 7. Cut windows that match the label interval, for example 10 seconds.
-8. Compute pupil, fixation, saccade, blink and entropy features.
+8. Compute pupil, fixation, saccade, blink and entropy features. Use one algorithm to find the fixations and saccades in all recordings, and name it in the report. In a test of ten algorithms, the durations depended strongly on the algorithm, and with moving pictures the algorithms were barely better than chance [@R56].
 9. Train a random forest first, then a sequence model on values, masks and time gaps.
 10. Test on people the model has not seen.
+
+### Steps 4 to 8 for the pupil in Python
+
+The code reads two files with the columns `time` (seconds) and `pupil` (millimeters, 0 when missing): a recording at rest and one of the task. The result has one row for each window of 10 seconds. `measured` is the share of samples that are left after the blinks are cut out.
+
+```python
+import pandas as pd
+
+def load(path, edge=3):
+    d = pd.read_csv(path)
+    # Step 4: mark missing samples and trim 3 samples (60 ms at 50 Hz) at each edge
+    seen = (d["pupil"] > 0).astype(int)
+    d["mask"] = seen.rolling(2 * edge + 1, center=True, min_periods=1).min()
+    good = d["mask"] == 1
+    # Step 5: seconds since the last measured sample; fill gaps with the last value
+    # (a gap at the start gets the first one)
+    last = d["time"].where(good).ffill()
+    d["gap"] = d["time"] - last.fillna(d["time"].iloc[0])
+    d["pupil"] = d["pupil"].where(good).ffill().bfill()
+    return d
+
+rest, task = load("rest.csv"), load("task.csv")
+# Step 6: subtract the pupil size at rest
+task["pupil"] -= rest["pupil"][rest["mask"] == 1].median()
+# Step 7: windows of 10 seconds
+task["window"] = (task["time"] // 10).astype(int)
+# Step 8: features of the measured samples
+good = task["pupil"].where(task["mask"] == 1)
+table = good.groupby(task["window"]).agg(["mean", "max", "std"])
+table["measured"] = task.groupby("window")["mask"].mean()
+print(table.round(2))
+```
+
+A sequence model (step 9) takes `pupil`, `mask` and `gap` as its input.
 
 PupEyes [@R51] and pymovements [@R50] are open Python packages for pupil and eye-movement data. Kret and Sjak-Shie publish MATLAB code with their guidelines for pupil data [@R29].
 
@@ -1588,14 +1690,23 @@ Yes, as an estimate. Pupil size, fixations, saccades and blinks change with work
 ### Does the pupil get bigger with cognitive load?
 In most studies, yes. The pupil grew with the difficulty of a calculation as early as 1964 [@R24]. Light, near objects and arousal also change it, so keep the light constant and use a baseline for each person.
 
+### Does the pupil keep growing with more load?
+No. When people memorize digits, the pupil grows with each digit up to a limit, nine digits in one study and 13 in another, and then it narrows [@R57]. A smaller pupil at a high task level can therefore be a sign of overload. Record how well the person does the task as well.
+
 ### Does the blink rate go up or down with workload?
 It mostly goes down in visual tasks. It can go up when attention turns inward, for example while a person holds items in memory [@R16]: in an n-back memory test with 21 students, blinks became more frequent with load [@R52]. For drivers the results are mixed [@R18].
+
+### What is gaze entropy?
+Gaze entropy is a number for how hard it is to predict where a person looks, computed with Shannon's formula for uncertainty [@R33; @R64]. Stationary gaze entropy uses the share of fixations in each cell of a grid over the scene: it is low when the eyes stay on a few places. Gaze transition entropy uses the chance of each jump from one cell to another: it is low when the eyes follow a fixed order [@R33]. Workload can lower or raise gaze entropy: a memory task lowered the stationary entropy of most drivers [@R33; @R63], and harder exercises in simulated surgery raised gaze entropy in a study of 18 trainee surgeons [@R65].
 
 ### Can workload be detected in real time?
 Yes, once per window. A model that reads 10 seconds of data answers every 10 seconds, plus the computing time. MambaGaze needs 28 to 37 milliseconds per window on small NVIDIA Jetson Orin computers [@R1].
 
 ### How fast must an eye tracker be?
 It depends on the measure. CLARE and CL-Drive record pupil size and gaze 50 times per second (50 Hz) [@R2; @R3], and ADABase records at 250 Hz [@R5]. A study of microsaccades used 500 Hz, because the shortest ones that it counted last 6 milliseconds, which is three samples [@R19].
+
+### How are fixations and saccades found in gaze data?
+A program sorts the gaze samples by speed or by place. With a velocity threshold, for example 45 degrees of eye rotation per second, faster samples belong to a saccade and slower ones to a fixation. With a dispersion threshold, samples that stay in a small area for a minimum time form a fixation. The choice changes the result: in the same recordings of people looking at photos, the velocity method found 827 fixations (114 milliseconds on average) and the dispersion method 242 (399 milliseconds); two experts marked 380 and 369 by hand [@R56].
 
 ### Can a VR headset measure mental workload?
 Yes, if it has eye tracking. In a study of virtual reality (VR) training, a Varjo VR-3 headset recorded gaze direction and pupil size at 200 Hz. Models then estimated the NASA-TLX score of 19 people from pupil dilation and fixation duration [@R54].
@@ -1646,16 +1757,30 @@ On new people in CLARE, accuracy is about the same. A Transformer reaches 65.9% 
 [R52]: Volden F, De Alwis Edirisinghe V, Fostervold KI. *Human Gaze-Parameters as an Indicator of Mental Workload*. Congress of the International Ergonomics Association (IEA), 2018. https://doi.org/10.1007/978-3-319-96059-3_23
 [R53]: Zu T, Hutson J, Loschky LC, Rebello NS. *Use of Eye-Tracking Technology to Investigate Cognitive Load Theory*. arXiv, 2018. https://arxiv.org/abs/1803.02499
 [R54]: Nasri M, Kosa M, Chukoskie L, Moghaddam M, Harteveld C. *Exploring Eye Tracking to Detect Cognitive Load in Complex Virtual Reality Training*. arXiv, 2024. https://arxiv.org/abs/2411.12771
+[R55]: Vogels J, Demberg V, Kray J. *The Index of Cognitive Activity as a Measure of Cognitive Processing Load in Dual Task Settings*. Frontiers in Psychology, 2018. https://doi.org/10.3389/fpsyg.2018.02276
+[R56]: Andersson R, Larsson L, Holmqvist K, Stridh M, Nyström M. *One algorithm to rule them all? An evaluation and discussion of ten eye movement event-detection algorithms*. Behavior Research Methods, 2017. https://doi.org/10.3758/s13428-016-0738-9
+[R57]: van der Wel P, van Steenbergen H. *Pupil dilation as an index of effort in cognitive control tasks: A review*. Psychonomic Bulletin & Review, 2018. https://doi.org/10.3758/s13423-018-1432-y
+[R58]: Wang S, Liu J, Wang W, Qu J, Liu H. *CL-AeroEye: A Four-Stage Cognitive-Load Eye-Tracking Dataset of Pupil and Saccade Signals*. IEEE DataPort, 2026. https://doi.org/10.21227/dzq5-vf32
+[R59]: Pillai P, Ramakrishnan P, Balasingam B, Biondi F. *Response Time and Eye Tracking Datasets for Activities Demanding Varying Cognitive Load in a Driving Simulator*. Mendeley Data, 2022. https://doi.org/10.17632/nmnfjry6vb.1
+[R60]: Barras M, Booth L. *Multimodal Cognitive Workload n-back Task, 4 Difficulties*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds007169.v1.0.5
+[R61]: Wang B, Liu Y, Newman B, et al. *GazeMind: A Gaze-Guided LLM Agent for Personalized Cognitive Load Assessment*. arXiv, 2026. https://arxiv.org/abs/2605.05790
+[R62]: Schierhorst NJ, Rick VB, Czerniak JN, et al. *Comparison of two pupillometric measures as indicators of cognitive strain and under the influence of screen luminance*. Applied Ergonomics, 2024. https://doi.org/10.1016/j.apergo.2024.104242
+[R63]: Bakhchina A, Arutyunova K, Burashnikov E, et al. *Discriminative Capabilities of Eye Gaze Measures for Cognitive Load Evaluation in a Driving Simulation Task*. Journal of Eye Movement Research, 2026. https://doi.org/10.3390/jemr19010001
+[R64]: Shiferaw B, Downey L, Crewther D. *A review of gaze entropy as a measure of visual scanning efficiency*. Neuroscience & Biobehavioral Reviews, 2019. https://doi.org/10.1016/j.neubiorev.2018.12.007
+[R65]: Di Stasi LL, Diaz-Piedra C, Rieiro H, et al. *Gaze entropy reflects surgical task load*. Surgical Endoscopy, 2016. https://doi.org/10.1007/s00464-016-4851-8
+[R66]: Pavlov YG. *Cognitive overload and rest dataset. Simultaneous EEG + PPG + ECG + eye-tracking*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds008302.v1.0.4
+[R67]: Booth L, Mehmood A, Zeinali M. *Benchmarking Multimodal Workload Classification: Effects of Modality, Validation Protocol, and Segmentation Contrast on an Open Graded-Arithmetic Dataset*. Bioengineering 13(7):820, 2026. https://doi.org/10.3390/bioengineering13070820
 
 ## Working memory for egocentric visual assistants
 https://amirmousavi.info/research/egocentric-working-memory
 
+An egocentric visual assistant sees through a camera that its user wears, for example on smart glasses. Its working memory is the small store of what it keeps at hand, such as the names of the last objects it saw. A small store keeps more of what the user needs when the assistant selects what enters. In the benchmark WM-Bench, a memory has room for seven object names. When it admits only the first name of each frame, the share of the named objects that it still holds when the user needs them is 0.369. When it admits every name, the share is 0.210 [@S1].
 
 ### What is working memory in an AI assistant? {#definition Definition}
 
-Working memory is the small store of information that an AI assistant keeps at hand while it helps with a task. An egocentric visual assistant sees through a camera worn by its user, for example on smart glasses. Its working memory may hold object names, captions or image features. The space is fixed, so a new item can push an old one out.
+Working memory is the small store of information that an AI assistant keeps at hand while it helps with a task. It may hold object names, captions or image features. The space is fixed, so a new item can push an old one out.
 
-Choosing what to keep is hard: the camera sees many objects, and only the user's later actions show which of them mattered. [WM-Bench](https://amirmousavi.info/publications/wm-bench), a working memory benchmark by Mousavi and co-authors, measures this choice. A vision-language model (VLM), which reads images and text, names the objects in a video, frame by frame, and a memory with seven slots keeps some of the names. An object counts as needed if it was used before and is used again in the next five actions that start within thirty seconds. One of the tested memories removes the least recently used name when it is full. When this memory admitted only the name that the VLM listed first for each frame, it still held 0.369 of the needed objects that the VLM had named. When it admitted every name, the share was 0.210 [@S1].
+Choosing what to keep is hard: the camera sees many objects, and only the user's later actions show which of them mattered. [WM-Bench](https://amirmousavi.info/publications/wm-bench), a working memory benchmark by Mousavi and co-authors, measures this choice. A vision-language model (VLM), which reads images and text, names the objects in a video, frame by frame, and a memory with seven slots keeps some of the names. An object counts as needed if it was used before and is used again in the next five actions that start within thirty seconds. The two shares above are for a memory that removes the least recently used name when it is full [@S1].
 
 Table: Working memory is the small part of an assistant's memory that is always at hand. The times are a guide. The benchmark EgoStream, for example, uses shorter times: it links recall after up to 30 seconds with working memory and recall after more than 30 minutes with long-term memory [@S14].
 | Term | What it holds | How long | In an assistant |
@@ -1679,6 +1804,9 @@ The assistant's working memory is what the system holds. The wearer's working me
 4. **Archive and retrieve.** Items that were removed or never admitted go to long-term memory, and the assistant can bring them back.
 5. **Use.** A reader, often a VLM as well, receives the current frame and the remembered items. It answers a question or predicts the next step.
 
+![Diagram with four boxes from left to right: perception, working memory with seven slots, long-term memory and reader. An independent scorer below reads all four. Three kitchen frames on a six-second timeline show a bag that is not reported at 2 seconds, held at 2.75 seconds and no longer held at 5.18 seconds.](wm-bench/pipeline)
+Caption: The steps in the benchmark WM-Bench, which scores each of them. In the example, the memory drops the oldest name when it is full: it holds the name "bag" at 2.75 seconds and no longer at 5.18 seconds. Frames: EPIC-KITCHENS-100.
+
 Two signals help with step 3: how recently and how often an item appeared. Anderson and Schooler found in newspapers, speech and email that both predict whether an item is needed again, and that human memory follows the same pattern [@S52].
 
 ### What should a wearable assistant remember? {#remember What to remember}
@@ -1694,6 +1822,8 @@ Table: The user's question determines what the assistant has to keep.
 | What did I do, and when? | events with their time | Ego4D [@S2], EgoMemReason [@S17] |
 
 For the next step of a task, the objects in use served better than a list of everything one could touch. On forty-nine of the 101 recordings of WM-Bench, the VLM was asked only for the objects being handled or used. It reported 2.13 names per second, against 8.77 when it was asked for all touchable objects. A seven-name first-in, first-out memory then held 0.297 of all needed objects, up from 0.149, although the VLM named fewer of them (0.639 instead of 0.696) [@S1].
+
+Current models often miss the moments that are worth storing. In the benchmark ProactEgoMem, twelve models watched egocentric video of daily life, chose on their own which frames to keep, and then answered questions from these frames. With frames from the moments that people had marked, their accuracy was at least 20 points higher in 34 of 36 comparisons, one for each model and each of three tasks [@S78].
 
 ### Can LRU or FIFO serve as an assistant's memory? {#caches Cache policies}
 
@@ -1729,9 +1859,10 @@ Table: Ego4D covers daily life in nine countries, EPIC-KITCHENS-100 and HD-EPIC 
 Table: Most of these benchmarks ask questions about earlier video, while WM-Bench scores what a small store holds.
 | Focus | Benchmark | Year | Size | What it tests |
 |:--|:--|---|:--|:--|
-| Recall over time | [EgoStream](https://arxiv.org/abs/2605.31557) [@S14] | 2026 | 2,245 questions | recall after set delays, for seven types of memory |
+| Recall over time | [EgoStream](https://coai-iplab.github.io/EgoStream/) [@S14] | 2026 | 2,245 questions | recall after set delays, for seven types of memory |
 | ^ | [EgoProbe](https://egoprobe.github.io/) [@S20] | 2026 | 1,137 questions on long gaps, 1,229 on similar events | recall over long gaps and among similar events |
 | ^ | [EgoMemReason](https://egomemreason.github.io/) [@S17] | 2026 | 500 questions | reasoning over a week of video |
+| ^ | [EgoDays](https://arxiv.org/abs/2612.32646) [@S77] | 2026 | 498.8 hours, 1,000 questions | telling similar days apart in 28 days of routine |
 | Everyday questions | [S-EMBER](https://github.com/facebookresearch/S-EMBER) [@S15] | 2026 | 388 hours, 9,448 questions | an answer and the moment that proves it, in smart-glasses video |
 | ^ | [SuperMemory-VQA](https://supermemory-vqa.github.io) [@S16] | 2026 | 52.9 hours, 4,853 questions | memory for objects, places, intentions and conversations |
 | ^ | [CapMem](https://arxiv.org/abs/2609.17688) [@S19] | 2026 | 33.7 hours, 1,000 questions | captions as episodic memory |
@@ -1741,11 +1872,13 @@ Table: Most of these benchmarks ask questions about earlier video, while WM-Benc
 | ^ | [AMB](https://gabrielegoletto.github.io/AMEGO/) [@S11] | 2024 | 20K+ queries | order, overlap and timing of object use |
 | Use in later help | [StreamMemBench](https://github.com/landian60/StreamMemBench) [@S21] | 2026 | 6 people, 7 days | use of stored evidence in later tasks |
 | ^ | [MEMORA-Bench](https://aclanthology.org/2026.findings-emnlp.1211/) [@S75] | 2026 | 45 hours | correct recall, and plans based on what was remembered |
+| Acting without being asked | [ProactEgoMem](https://proactegomem.github.io/) [@S78] | 2026 | 22.47 hours, 1,500 questions | storing what signs and labels say, object states such as on or off, and object places |
+| ^ | [EgoServe](https://sitonggong.github.io/EgoServe-page/) [@S79] | 2026 | 128.5 hours, 3,437 moments for help | the right kind of help at the right moment, from the current view or from earlier events |
 | Two views | [EgoExoMem](https://arxiv.org/abs/2605.18734) [@S74] | 2026 | 2.6K questions | recall from the wearer's view and an outside view together |
 | The wearer | [EgoIntrospect](https://ego-introspect.github.io/) [@S76] | 2026 | 180 hours, 60 people | what the wearer feels, wants and remembers |
-|> A small store | [WM-Bench](https://arxiv.org/abs/2611.38397) [@S1] | 2026 | 101 recordings, 11.55 hours | which object names are kept, retrieved and used |
+|> A small store | [WM-Bench](https://amirmousavi.info/publications/wm-bench) [@S1] | 2026 | 101 recordings, 11.55 hours | which object names are kept, retrieved and used |
 
-For general streaming video, [StreamingBench](https://streamingbench.github.io/) [@S22] and [OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench) [@S23] test online understanding. [M3Eval](https://github.com/PKU-VaLuE-Lab/m3eval) [@S24] and [WorM](https://github.com/ZhangLab-DeepNeuroCogLab/WorM) [@S25] build on memory experiments from psychology. Several working memory benchmarks for language models use the n-back task, in which a model says whether the current item matches the one n steps earlier. On an n-back task with positions in a grid, the models Qwen2.5 and Qwen2.5-VL are more accurate when the grid is given as text than as an image [@S70].
+For general streaming video, [StreamingBench](https://streamingbench.github.io/) [@S22] and [OVO-Bench](https://github.com/JoeLeelyf/OVO-Bench) [@S23] test online understanding. [OVO-S-Bench](https://internlm.github.io/OVO-S-Bench/) [@S80] asks where things are and how places are laid out, also after they have left the view. [M3Eval](https://github.com/PKU-VaLuE-Lab/m3eval) [@S24] and [WorM](https://github.com/ZhangLab-DeepNeuroCogLab/WorM) [@S25] build on memory experiments from psychology. Several working memory benchmarks for language models use the n-back task, in which a model says whether the current item matches the one n steps earlier. On an n-back task with positions in a grid, the models Qwen2.5 and Qwen2.5-VL are more accurate when the grid is given as text than as an image [@S70].
 
 The [comparison on the page of WM-Bench](https://amirmousavi.info/publications/wm-bench#comparison) covers six more benchmarks: SPACE and DeltaS for video, and WritePolicyBench, FiFA, Selective Memory Retention and What Eviction Destroys for AI agents [@S1].
 
@@ -1766,6 +1899,8 @@ Table: Methods differ in where the memory sits, inside the model or outside, and
 
 A recent window is a strong baseline. With only four recent frames, SimpleStream scored 67.7% on OVO-Bench and 80.59% on StreamingBench. HERMES, the best of the other streaming models in the same tests, scored 59.2% and 79.44% [@S35]. The memories in WM-Bench belong to the text family: they hold object names, and every policy receives the same recorded input [@S1].
 
+Memory tools for chat assistants, such as Mem0 and Hindsight, take facts out of conversations and find them again later [@S83; @S84]. A wearable assistant starts from video and sound instead [@S72]. The authors of StreamMemBench fed the recordings of EgoLife to eight memory systems as text: captions for the video and transcripts for the speech. Soon after a fact appeared in the text, they asked for help that depended on it. Run with three different language models, Mem0 used the fact in 18%, 26% and 35% of its first answers, and no system reached more than 42% in these runs [@S21].
+
 ### What does research on human memory add? {#human Human memory}
 
 Working memory is a term from psychology. In 1968, Atkinson and Shiffrin described separate stores for short-term and long-term memory [@S49]. Baddeley and Hitch proposed a working memory with three parts in 1974 [@S45]. Baddeley later added the episodic buffer, a limited store that binds information from several sources [@S46]. People can hold only a few items at once. Miller wrote of seven, plus or minus two [@S48], and Cowan argued for three to five chunks, which are groups that a person remembers as one unit [@S47]. In visual working memory, Luck and Vogel found room for about four colors or orientations [@S50].
@@ -1776,7 +1911,7 @@ AI systems borrow ideas from this research, such as separate short-term and long
 
 Score each of the five steps on its own, because a wrong answer can start at any of them.
 
-Table: Ten measures separate errors of perception, memory, retrieval and use. In the first four rows, a needed object was used before and is used again in the next five actions that start within thirty seconds [@S1].
+Table: Eleven measures separate errors of perception, memory, retrieval and use, and a twelfth gives the time per frame. In the first four rows, a needed object was used before and is used again in the next five actions that start within thirty seconds [@S1].
 | Question | Measure | How it is computed |
 |:--|:--|:--|
 | Did the model report the needed object? | Delivery Coverage [@S1] | share of the needed objects that were reported |
@@ -1785,10 +1920,12 @@ Table: Ten measures separate errors of perception, memory, retrieval and use. In
 | Can the assistant bring it back? | Availability after retrieval [@S1] | share of all needed objects that are held or retrieved |
 | Does the reader name the next object? | hit@3 [@S1] | share of tests with the right object among three guesses |
 | How does recall change with time? | Accuracy by delay [@S14] | right answers per delay, while the answer is still true |
+| Does a similar event mislead the model? | Event-linked error rate [@S20] | share of questions answered with a detail from a similar event |
 | Can the assistant show the evidence? | Grounded QA [@S15] | right answer and right time interval |
 | Does the answer come in time? | Real-Time Accuracy [@S13] | right answers inside a time window |
 | How long does a fact last? | Memory Persistence Time [@S13] | time from the first right answer to the first failure |
 | Did eviction cause the error? | Restore test [@S60] | the evidence is put back and the question asked again |
+| Does the assistant keep up with the camera? | Processing time per frame [@S14] | average seconds to process one frame of the video |
 
 Five rules keep the comparison fair:
 
@@ -1816,6 +1953,9 @@ Five rules keep the comparison fair:
 ### What is the difference between working memory and long-term memory in an AI assistant?
 Working memory is small and always at hand, while long-term memory stores much more and has to be searched. For a language model, the context window (the text and images that it can read at once) is the closest match to working memory. On the 101 recordings of WM-Bench, retrieval from long-term memory raised the share of all needed objects available from 0.170 to 0.375 for a seven-name FIFO working memory [@S1].
 
+### Do large language models have a working memory?
+Only in a loose sense: the context window works like one, but the model keeps nothing from one request to the next [@S71]. Huang and co-authors told 17 models to think of a number from one to ten and asked, in separate conversations, whether it was one, two and so on. Most models said no almost every time, as if they had no number in mind [@S81]. Models also confuse old values with new ones: the more often a text changed the value of an entry, the less often they returned the last value, and most errors were old values [@S82].
+
 ### Is episodic memory the same as working memory?
 No. Episodic memory is about past events: what happened, where and when [@S51]. Ego4D tests it with questions about the wearer's own earlier video [@S2]. Working memory is what the assistant holds now for the current task.
 
@@ -1831,7 +1971,7 @@ A system can also save space before anything is stored. A prototype for AR glass
 For a small memory, start with LRU or FIFO and add a rule for what may enter. In WM-Bench, admitting only the name that the model lists first for each frame raised the retention of a seven-name LRU memory from 0.210 to 0.369, while plain LRU held more at 192 names [@S1]. A policy that mixes recency and frequency, such as LRFU, is a good next step.
 
 ### Which benchmark should I use for egocentric memory?
-Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how recall changes with delay [@S14]. S-EMBER fits systems that must show evidence in smart-glasses video [@S15]. EgoMemReason fits reasoning over a week [@S17].
+Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how recall changes with delay [@S14]. The page on WM-Bench explains [how the two differ](https://amirmousavi.info/publications/wm-bench#how-does-wm-bench-differ-from-egostream). S-EMBER fits systems that must show evidence in smart-glasses video [@S15]. EgoMemReason fits reasoning over a week [@S17], and EgoDays fits daily routines: the best memory method is right on 43.4% of its questions, and a model that gets the video frames with the answer is right on 77.7% [@S77].
 
 ### Sources {#sources}
 
@@ -1893,19 +2033,29 @@ Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how re
 [S74]: Liu R, Zheng J, Chen Y, et al. *EgoExoMem: Cross-View Memory Reasoning over Synchronized Egocentric and Exocentric Videos*. arXiv:2605.18734, 2026. https://arxiv.org/abs/2605.18734
 [S75]: Yu Z, Yuan X, Zhang C. *MEMORA: Embodied Action Memory from Egocentric Videos for Reasoning and Planning*. Findings of EMNLP, 2026. https://aclanthology.org/2026.findings-emnlp.1211/
 [S76]: Wang Z, Liu C, Tjitrahardja E, et al. *EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning*. arXiv:2605.17262, 2026. https://arxiv.org/abs/2605.17262
+[S77]: Park J, Jang H, Lim S, et al. *Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences*. arXiv:2612.32646, 2026. https://arxiv.org/abs/2612.32646
+[S78]: Liao R, Kokowski M, Sun X, et al. *ProactEgoMem: Benchmarking Proactive Memory in Streaming Egocentric Video*. arXiv:2610.30089, 2026. https://arxiv.org/abs/2610.30089
+[S79]: Gong S, Yan T, Kang C, et al. *Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos*. ECCV, 156-174, 2026. https://arxiv.org/abs/2607.11523
+[S80]: Li Y, Liu P, Zang Y, et al. *OVO-S-Bench: A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs*. EMNLP, 53894-53941, 2026. https://arxiv.org/abs/2606.03890
+[S81]: Huang J, Sun K, Wang W, Dredze M. *On the Failure of Latent State Persistence in Large Language Models*. arXiv:2505.10571, 2025. https://arxiv.org/abs/2505.10571
+[S82]: Wang C, Sun JV. *Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length*. COLM, 322-349, 2026. https://arxiv.org/abs/2506.08184
+[S83]: Chhikara P, Khant D, Aryan S, Singh T, Yadav D. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. ECAI, 2993-3000, 2025. https://arxiv.org/abs/2504.19413
+[S84]: Latimer C, Boschi N, Neeser A, et al. *Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects*. ACL System Demonstrations, 275-285, 2026. https://aclanthology.org/2026.acl-demo.27/
 
 ## How to test augmented reality (AR) apps
 https://amirmousavi.info/research/augmented-reality-app-testing
 
-## What is augmented reality app testing? {#definition Definition}
-> An augmented reality (AR) app reacts to the room around the user. A test therefore has to control the room as well as the screen.
+To test an augmented reality (AR) app, use a simulator for quick checks, replay recorded AR sessions for the tests that you repeat after each change, and use real phones before a release. ARCore, Google's AR framework, can play a recorded session to the app in place of the live camera [@T1]. The test tool TARIPlay finds the areas of such a recording in which a surface stays stable, and sends taps and drags only there [@P1].
+
+### What is augmented reality app testing? {#definition Definition}
+> An AR app reacts to the room around the user. A test therefore has to control the room as well as the screen.
 
 Augmented reality app testing checks that an app behaves correctly while it draws virtual objects over a live camera view. Besides taps and swipes, the input includes the room, the light and the way the phone moves, which never repeat exactly between two AR sessions [@T4].
 
-Use a simulator for quick checks, play back recorded AR sessions to the app for regression tests, and use real phones before a release. This guide has a checklist and ten steps for an automated test. It compares the tools for ARCore testing on Android, ARKit testing on iOS and AR testing in Unity, a 3D engine. ARCore and ARKit are the AR frameworks of Google and Apple.
+This guide has a checklist and ten steps for an automated test. It compares the tools for ARCore testing on Android, ARKit testing on iOS and AR testing in Unity, a 3D engine. ARCore and ARKit are the AR frameworks of Google and Apple.
 
 Facts:
-10 | testing tools compared
+16 | testing tools compared
 97 | public ARCore recordings in ARTBank, ready for playback
 55.80% | mean branch coverage of AR-related code with TARIPlay, a test framework that taps only where a surface is stable; random input reaches 41.98% [@P1]
 79% | of 314 open-source virtual reality (VR) projects in one study had no automated tests [@P15]
@@ -1921,19 +2071,21 @@ A test tool for ordinary mobile apps reads the layout of the graphical user inte
 
 ### What belongs on an AR testing checklist? {#checklist Checklist}
 
-Table: An AR testing checklist has six kinds of tests. Steps refer to the Android guide below.
+Table: An AR testing checklist has eight kinds of tests. Steps refer to the Android guide below.
 | Kind of test | Question | How to test |
 |:--|:--|:--|
 | Function | Does each tap and drag do what it should on a real surface? | Replay a recorded session and check the results (steps 3 to 7) |
 | Surroundings | Does the app work in dim light, near glass and in small rooms? | Record scenes with these conditions (step 2) |
-| Performance | Do tracking and drawing keep up on a real phone? | Measure frame rate, battery use and heat [@T16] |
+| Occlusion | Does a real object in front hide the virtual object behind it? | Use one phone with ARCore's Depth API, which estimates the distance to real surfaces [@T23], and one phone without it; Google's list marks the phones that have it [@T21] |
+| Performance | Do tracking and drawing keep up on a real phone? | Measure frame rate, battery use and heat [@T16], also after 30 minutes, because a hot phone slows down [@T24] |
 | Compatibility | Does the app run on the phones of its users? | Test on the classes of devices that represent them, as Google recommends [@T16] |
+| Interruptions | Does the session recover after a call or a locked phone? | Lock and unlock the phone and take a call during a session [@T24], then check that each object is still in its place |
 | Usability | Do people understand how to move and where to tap? | Watch people use the app, and alternate tasks with and without physical effort [@T18] |
 | Refusal and failure | What happens without the camera, or when tracking is lost? | Refuse the camera permission once, then cover the camera during a session |
 
 ### Which tools test AR apps? {#tools Tools}
 
-Simulations cannot replace tests on a device, says Unity [@T7]. XR in the tool names stands for extended reality, the group name for AR, VR and mixed reality.
+In an automated test, a recording or a simulator supplies the room, and an input tool such as Monkey, Appium or AltTester sends the taps. Simulations cannot replace tests on a device, says Unity [@T7]. XR in the tool names stands for extended reality, the group name for AR, VR and mixed reality.
 
 Table: AR testing tools, checked in December 2026. Recorded sessions keep the real surfaces and light of a room, and simulators let you change the scene.
 | Tool | What it does | Runs on | Good to know |
@@ -1946,8 +2098,14 @@ Table: AR testing tools, checked in December 2026. Recorded sessions keep the re
 | Unity Test Framework [@T8] | Runs C# tests in Edit Mode and Play Mode | Editor, Android, iOS | You write the checks |
 | Unity Code Coverage [@T9] | Shows which C# lines ran | Unity Editor | Also covers manual sessions |
 | Unity MARS [@T10] | Simulates indoor and outdoor places | Unity Editor | Deprecated; used in AR testing research [@P4] |
+| ARFoundationReplay [@T25] | Records a session of a Unity app on the phone and replays it in the Unity Editor | iOS (recording), macOS (replay) | Open source, in progress; replays surfaces, but not the anchors that hold virtual objects |
 | Meta XR Simulator [@T11] | Records and replays head motion and controller input | Windows, macOS | Runs on a build server too |
+| Immersive Web Emulator [@T26] | Simulates a Meta Quest headset for AR and VR apps that run in the browser (WebXR) | Chrome on a desktop | Its library IWER records and replays headset and controller movement (beta) [@T27] |
 | Android Monkey [@T13] | Sends random touches, gestures and system events | Android | Knows nothing about surfaces |
+| Appium [@T28; @T29] | Taps, drags and answers dialogs from a script | Android, iOS | Open source; reads the layout, which holds buttons but no surfaces [@P1] |
+| Airtest [@T30] | Finds a target by its picture on the screen and taps it | Android, iOS, Windows | Open source; needs no change to the app |
+| AltTester [@T31] | Finds and taps the objects of a Unity app | Android, iOS, Unity Editor | Its plugin goes into a test build of the app; free only for studios below €500,000 yearly revenue [@T32] |
+| GameDriver [@T33; @T34] | Tests apps made with Unity or Unreal, another 3D engine; its extension XR Driver simulates headset, hand and controller input | Android, iOS, headsets | Commercial; its plugin goes into a test build of the app |
 
 ### How does testing with a recorded session work? {#playback ARCore playback}
 
@@ -1997,6 +2155,7 @@ Table: Code coverage shows how much of the app ran, and gesture success shows wh
 | Gesture success rate | Whether gestures cause the intended reaction | Successful gestures divided by attempted gestures [@P1] |
 | Interactable object coverage | How many interactive objects the test reached | Objects used divided by all interactive objects [@P12] |
 | Placement quality | Whether objects look attached to a surface | Human ratings, or a model trained on them [@P2; @P3] |
+| Drift | How far a placed object moves away from its spot | Place an object on a sticker, walk away, return, place a second object there, and let the app compute the distance between the two [@P25]. The tool [RealityCheck](https://sites.google.com/view/arrealitycheck/home) measures drift in a screen recording if a printed marker pattern lies in the room and a virtual one replaces the object [@P24] |
 | Performance | Whether tracking and drawing keep up on a real phone | Frame rate, battery use, thermal status of the phone, and no "VIO frequency low" message in the log [@T16] |
 | Failures found | Whether the test finds faults | Crashes, hangs and confirmed bugs [@P9] |
 
@@ -2028,6 +2187,7 @@ A literature survey from 2025 covers 34 papers on software testing for XR. About
 - **Automatic judgment of placement.** PredART and VOPA learn from human ratings whether an object is placed well [@P2; @P3].
 - **VR scene exploration.** VRTest and VRGuide move the player's camera through a scene to find and use its objects [@P11; @P12]. In an AR recording the camera path is fixed, so these methods do not transfer directly [@P1].
 - **Interaction models.** XRintTest models VR interactions, such as grabbing, as a graph and covers 93% of the interactions of three types in the 10 VR scenes of XRBench3D [@P16].
+- **Test agents.** The Java library iv4XR is built to test 3D games and XR apps with agents, programs that choose their own actions to reach a goal. A team first connects the agents to its app [@P26].
 
 In a study of user reviews and GitHub issues of AR apps, hangs and crashes affect users most. The most common cause is wrong use of a programming interface [@P9].
 
@@ -2060,20 +2220,44 @@ Taps need one touch in one place: 96% to 99% of Monkey's taps succeed, and all o
 
 ### Common questions {#questions}
 
+### Can AR testing be automated?
+Yes, in part. A recorded session replaces the walk through the room, a script sends the taps, and the test reads the log (steps 3 to 7 above). TARIPlay also finds the places to tap: on four open-source apps, it covers 55.80% of the branches in AR-related code on average, against 41.98% with random input [@P1]. The hard part is the test oracle, the rule that decides whether a result is right, because a script does not see that an object floats above the table. PredART and VOPA learn this judgment from human ratings [@P2; @P3]. Whether people find the app easy to use still needs a test with people [@T18].
+
 ### How do I test an AR app without walking around?
-Record a session once and replay it. ARCore can use a recorded MP4 file in place of the live camera [@T1], and ARKit can replay a Reality Composer recording when the app runs from Xcode [@T4].
+Record a session once and replay it. ARCore can use a recorded MP4 file in place of the live camera [@T1], and ARKit can replay a Reality Composer recording when the app runs from Xcode [@T4]. Record with these tools and not with the camera app: their files also hold the data of the motion sensors, which the tracking needs [@T1; @T4; @T21].
 
 ### Can I test an ARCore app in the Android Emulator?
-Yes. Create a virtual device with an x86 or x86_64 image at API level 27 or later, and set the back camera to VirtualScene [@T5].
+Yes. Create a virtual device with an x86 or x86_64 image at API level 27 or later, and set the back camera to VirtualScene. The version of Google Play Services for AR on the new device is probably out of date, so download the emulator version from ARCore's release page on GitHub and install it with `adb install -r`. Hold Shift and press W, A, S, D, Q or E to move through the virtual room, and move the mouse to look around [@T5]. The front camera is not supported [@T21], so test face effects on a phone.
+
+### Can I test an AR app in the Unity editor?
+Only in part. The editor helps with layout and menus [@T24], and XR Simulation detects surfaces in a simulated room [@T7]. But the tracking never drifts in the editor [@T24], and Unity says that a simulation cannot replace tests on a device [@T7].
+
+### How do I know whether a phone supports ARCore?
+Look for the model in Google's list of supported devices [@T21]. In the app, `ArCoreApk.checkAvailabilityAsync()` reports whether the phone supports ARCore and has Google Play Services for AR, the app that contains the AR functions. If it is missing, `ArCoreApk.requestInstall()` installs it [@T22]. Test both cases, and a phone that ARCore does not support: Google Play offers an app marked AR Required only to supported phones, while an app marked AR Optional also has to run without ARCore [@T22].
+
+### Which phones should I test an AR app on?
+A small set of phones that differ: the oldest one that the app supports, a mid-range Android phone, one with a depth sensor and one without [@T24]. The Depth API also works without such a sensor, because it compares images from the moving camera [@T23]; in November 2026, more than 85% of the active ARCore devices supported it [@T21].
+
+### How do I reproduce an AR bug that happened once?
+Let testers record their sessions. ARCore saves the camera images and the motion sensor data in an MP4 file [@T1], so you can play the same session again at your desk. Play it more than once, because two plays can differ a little [@T2]. A recording does not repeat a hot phone or live network data. A small panel in the test build with the tracking state, the frame time and the number of anchors shows what went wrong [@T24].
 
 ### Can I test an ARKit app without a real iPhone?
-ARKit needs an iPhone or iPad with an A9 processor or later [@T17], so the AR features are tested on a device. There, a recorded session can replace the camera and the motion sensors [@T4].
+ARKit needs an iPhone or iPad with an A9 processor or later [@T17], so the AR features are tested on a device. There, a recorded session can replace the camera and the motion sensors [@T4]. In Unity, ARFoundationReplay replays its own recordings in the editor on a Mac, without the phone [@T25].
+
+### Can one test suite cover ARCore and ARKit?
+In part: share the checklist and the scenes, but record each scene twice and judge the results per platform. ARCore plays its own MP4 files [@T1], while ARKit replays recordings from Apple's app Reality Composer [@T4]. With AR Foundation, Unity's common interface to both, the Unity Test Framework can run the same tests on Android and iOS [@T8], except for features such as body tracking, which AR Foundation has on iOS only [@T35]. In a 2021 study with one iPhone and two Android phones, placed objects moved 4.1 cm from their spot on average with ARKit and 11.8 cm with ARCore after a pause of the app, but 25.1 cm with ARKit and 4.8 cm with ARCore after the user walked away and returned [@P25].
+
+### How do I test an AR app that runs in the browser (WebXR)?
+Start on a desktop with the Immersive Web Emulator, which simulates a headset, its controllers and a room with surfaces [@T26]. Then test on real devices, such as an Android phone, where Chrome runs WebXR through ARCore [@T37].
 
 ### Does the same recording always give the same result?
 The camera images are the same, but the detected surfaces can differ in number, time and place [@T2]. Repeat each test.
 
 ### Can Android Monkey test AR apps?
 Monkey runs on AR apps and finds crashes. In the TARIPlay study, 96% to 99% of its taps succeed, but fewer than half of its drags, because it cannot locate placed objects [@P1].
+
+### Is Appium enough to test an AR app?
+No. Appium can lock the phone, move the app to the background and answer dialogs [@T29], but it does not control the room: it finds no surfaces, because they are in no layout [@P1], and it sets camera images and sensor values only on an Android emulator [@T29]. On a real Android phone, let Appium copy the recorded MP4 file to the phone, start the app with the path of the file (step 3), and tap at the places and times from step 4 [@T29].
 
 ### What code coverage should an AR test reach?
 There is no agreed target. In the TARIPlay study, random gestures reach about 42% branch coverage of the AR-related code, and gestures on stable surfaces reach about 56% [@P1]. Compare the value for your app with a run without input.
@@ -2097,6 +2281,9 @@ Measure the distance between the object and the plane in code, then look at scre
 [P16]: Gu R, Rojas JM, Shin D. *Automated Testing of Prevalent 3D User Interactions in Virtual Reality Applications*. arXiv, 2026. https://arxiv.org/abs/2601.23139
 [P22]: Arcuri A, Briand L. *A practical guide for using statistical tests to assess randomized algorithms in software engineering*. ICSE, 2011. https://doi.org/10.1145/1985793.1985795
 [P23]: Kochhar PS, Thung F, Lo D. *Code coverage and test suite effectiveness: Empirical study with real bugs in large systems*. SANER, 2015. https://doi.org/10.1109/SANER.2015.7081877
+[P24]: Slocum C, Ran X, Chen J. *RealityCheck: A Tool to Evaluate Spatial Inconsistency in Augmented Reality*. IEEE International Symposium on Multimedia (ISM), 2021. https://doi.org/10.1109/ISM52913.2021.00018
+[P25]: Scargill T, Chen J, Gorlatova M. *Here To Stay: Measuring Hologram Stability in Markerless Smartphone Augmented Reality*. arXiv, 2021. https://arxiv.org/abs/2109.14757
+[P26]: Prasetya ISWB, Shirzadehhajimahmood S, Gholizadeh Ansari S, Fernandes P, Prada R. *An Agent-based Architecture for AI-Enhanced Automated Testing for XR Systems, a Short Paper*. ICST Workshops, 2021. https://doi.org/10.1109/ICSTW52544.2021.00044
 [D1]: Mousavi SA, Wang X. *TARIPlay: Metadata-Guided AR Testing Framework and Experiments*. Public package with apps and scripts, 2026. https://anonymous.4open.science/r/TARIPlay-53F4
 [T1]: Google. *Recording and playback introduction*. ARCore documentation. https://developers.google.com/ar/develop/recording-and-playback
 [T2]: Google. *Record and play back an AR session on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/developer-guide
@@ -2117,4 +2304,254 @@ Measure the distance between the object and the plane in code, then look at scre
 [T18]: Behnam S. *8 Guidelines for Testing Mobile Augmented-Reality Apps*. Nielsen Norman Group, 2022. https://www.nngroup.com/articles/testing-AR-apps/
 [T19]: Google. *Introduction to ARCore Recording and Playback API*. ARCore codelab. https://codelabs.developers.google.com/codelabs/arcore-record-and-playback-intro
 [T20]: Android Developers. *Android Debug Bridge (adb)*. Android Studio documentation. https://developer.android.com/tools/adb
+[T21]: Google. *ARCore supported devices*. ARCore documentation. https://developers.google.com/ar/devices
+[T22]: Google. *Enable AR in your Android app*. ARCore documentation. https://developers.google.com/ar/develop/java/enable-arcore
+[T23]: Google. *Depth adds realism*. ARCore documentation. https://developers.google.com/ar/develop/depth
+[T24]: Hassan N. *How to Test an AR App: Why the Editor Lies and What Field Testing Catches*. 2026. https://nabeelbaghoor.com/blog/testing-ar-apps-field-testing/
+[T25]: asus4. *AR Foundation Replay*. GitHub README, 2026. https://github.com/asus4/ARFoundationReplay
+[T26]: Meta. *Immersive Web Emulator*. Chrome Web Store, version 2.0.0, 2026. https://chromewebstore.google.com/detail/immersive-web-emulator/cgffilbpcibhmcfbgggfhfolhkfbhmik
+[T27]: Meta. *IWER in Action*. Immersive Web Emulation Runtime documentation. https://meta-quest.github.io/immersive-web-emulation-runtime/action.html
+[T28]: Appium. *How Does Appium Work?* Appium documentation. https://appium.io/docs/en/latest/intro/appium/
+[T29]: Appium. *Execute Methods*. UiAutomator2 driver documentation. https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/
+[T30]: NetEase. *Airtest*. GitHub README. https://github.com/AirtestProject/Airtest
+[T31]: AltTester. *Overview*. AltTester Unity SDK 2.4.2 documentation. https://alttester.com/docs/sdk/latest/pages/overview.html
+[T32]: AltTester. *Pricing*. Product page. https://alttester.com/pricing/
+[T33]: GameDriver. *Product Availability Matrix*. GameDriver knowledge base. https://kb.gamedriver.ai/gamedriver-product-availability-matrix
+[T34]: GameDriver. *XR Driver*. Product page. https://gamedriver.ai/products/xr-driver
+[T35]: Unity. *AR Foundation*. Version 6.7 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.7/manual/index.html
+[T37]: Google. *WebXR*. ARCore documentation. https://developers.google.com/ar/develop/webxr
+
+## CLARE and CL-Drive datasets for cognitive load: files, tests and results
+https://amirmousavi.info/research/clare-cl-drive-datasets
+
+CLARE and CL-Drive are two public datasets for estimating cognitive load, the demand that a task puts on working memory. The CLARE dataset has 24 people who did several computer tasks at once [@S1]. The CL-Drive dataset has 21 people who drove a car simulator [@S2]. Both hold signals of the heart (ECG), the brain (EEG), the skin (EDA) and the eyes (gaze), and a rating of mental effort every 10 seconds. Both are free for non-commercial use, and you can download them without a request [@S3; @S4].
+
+### What did the two studies record? {#what What they are}
+
+In both studies, people rated their mental effort every 10 seconds, and this rating is the measure of cognitive load (also called mental workload). Sensors recorded four signals at the same time [@S1; @S2]:
+
+- the electrocardiogram (ECG), the electrical signal of the heart
+- the electroencephalogram (EEG), the electrical signal of the brain
+- electrodermal activity (EDA), how well the skin conducts electricity
+- eye gaze: where the eyes look, how wide the pupils are and when the person blinks
+
+Researchers use the signals to train models, programs that learn from examples to tell low from high load. Mousavi and co-authors built two such models: [CogAdapt](https://amirmousavi.info/publications/cogadapt) reads the ECG, and [MambaGaze](https://amirmousavi.info/publications/mambagaze) reads the gaze. Below, each name stands for the model and for its paper.
+
+Facts:
+24 and 21 | people in CLARE and CL-Drive [@S1; @S2]
+36 and 27 min | task time per person [@S1; @S2]
+9 | difficulty levels in each dataset [@S1; @S2]
+10 s | between two ratings on a scale from 1 to 9 [@S1; @S2]
+
+### Should I use CLARE or CL-Drive? {#choose Comparison}
+
+Use CLARE for desk work with several tasks at once, and CL-Drive for driving. If both fit your question, compare two differences. In CL-Drive, the difficulty stays the same during a whole drive. In CLARE, it changes during each session, so one recording shows how the signals follow the change [@S1; @S2]. For a study of heart signals, start with CL-Drive. Between low and high load, the mean time between heartbeats differs by 0.65 standard deviations in CL-Drive and by 0.21 in CLARE [@S5].
+
+Table: CLARE and CL-Drive share sensor types, sampling rates and rating scale. They differ in task, session length, place of the EDA sensor and number of people. In this table, Hz is the number of samples (single measurements) per second. Sources [@S1; @S2; @S3; @S4], unless a row names another.
+| Property | CLARE | CL-Drive |
+|:--|:--|:--|
+| Made at | Queen's University, Kingston, Canada | Same |
+| People | 24 in the study, 20 in the label files | 21 |
+| Task | Up to four computer tasks at once: monitoring, tracking, radio calls and fuel control (NASA's Multi-Attribute Task Battery, MATB-II) | Driving in a simulator, from a highway to a narrow alley |
+| Sessions per person | Four of nine minutes | Nine drives of three minutes |
+| Rest recording | Three minutes before the first session; for some people also two minutes before later sessions | Two minutes before each drive |
+| ECG | 512 Hz, Shimmer sensor, five electrodes on chest and abdomen | Same |
+| EEG | 256 Hz, Muse S headband, four channels | Same |
+| EDA | 128 Hz, two fingers | 128 Hz, left side of the abdomen |
+| Eye gaze | 50 Hz, Tobii Pro Glasses 2 | Same |
+| Rating | 1 to 9, spoken every 10 seconds | Same |
+| People in CogAdapt (ECG) [@S5] | 20 | 21 |
+| People in MambaGaze (gaze) [@S6] | 20 | 15 |
+| Share of 5-second pieces with high load (ratings 5 to 9) in CogAdapt [@S5] | 66.7% | 58.5% |
+| License | CC BY-NC 4.0 (non-commercial) | Same |
+
+### Which files are in the download? {#files Files}
+
+Each dataset has six files: one RAR archive (a packed folder, like a ZIP file) for each signal, one for the labels, and a README [@S3; @S4]. The labels are the ratings, which a model learns to predict.
+
+Table: ECG is the largest archive in both datasets. Sizes as shown on the download pages [@S3; @S4].
+| Archive | CLARE | CL-Drive |
+|:--|---|---|
+| ECG.rar | 443.0 MB | 647.8 MB |
+| Gaze.rar | 169.0 MB | 285.1 MB |
+| EEG.rar | 128.9 MB | 143.6 MB |
+| EDA.rar | 99.1 MB | 150.1 MB |
+| Labels.rar | 4.9 KB | 4.5 KB |
+| All files | 840.1 MB | 1.2 GB |
+
+A signal archive has one folder per person, named by a four-digit number. The folder holds one CSV table for each session or drive and one for each rest recording [@S3; @S8; @S10].
+
+Table: The file name gives the session in CLARE and the difficulty level in CL-Drive. Sources: README files [@S3; @S7] and public code [@S8; @S9; @S10], unless a row names another.
+| Item | CLARE | CL-Drive |
+|:--|:--|:--|
+| EEG files | `eeg_data_exp_0` to `_3` | `eeg_data_level_1` to `_9` |
+| EEG at rest | `eeg_baseline_0` to `_3` | `eeg_baseline_level_1` to `_9` |
+| EEG columns | `TP9`, `AF7`, `AF8`, `TP10` | Same |
+| ECG files | `ecg_data_experiment_0` to `_3` | `ecg_data_level_1` to `_9` |
+| ECG columns: lead II, lead I and a chest lead (a lead is one electrical view of the heart) [@S5; @S11] | `ECG LL-RA CAL`, `ECG LA-RA CAL`, `ECG Vx-RL CAL` | LL-RA, LA-RA and Vx-RL, each raw and in millivolts |
+| Gaze files [@S3; @S4] | `gaze_data_experiment_0` to `_3` | `gaze_data_level_1` to `_9` |
+| Labels of one person, one row for each rating | 54 rows, columns `level_0` to `level_3` (one person has no `level_3`) | 18 rows, columns `time` and `lvl_1` to `lvl_9` |
+
+The label column `level_0` in CLARE holds the ratings of the first session. The number in its name is the session, not the difficulty level [@S3]. A rating describes the 10 seconds before it, so the first one covers seconds 0 to 10 [@S9; @S10].
+
+Check two things when you open the files:
+
+- **Time stamps.** They are in seconds, and the first one can be far above 0: up to 130 in the CLARE gaze sessions [@S3], and about 120 in most CL-Drive drives, because the clock starts with the rest recording [@S4; @S8]. Subtract the first time stamp of a file from all its time stamps before you match the ratings.
+- **Empty rows.** Most rows of a gaze file are empty: 5.5% hold a gaze sample in CLARE [@S3] and 6.4% in CL-Drive [@S4]. The ECG, EDA and gaze files of CLARE share one time line [@S11]. In the ECG files of CL-Drive, about every other row is empty in each ECG column [@S9]. Drop the empty rows of each signal.
+
+### What do the ratings mean, and how do they become classes? {#ratings Ratings}
+
+People rated their mental effort on a nine-point scale by Paas [@S17]: 1 means very, very low, 5 neither low nor high, and 9 very, very high [@S1].
+
+To train a model that answers low or high, researchers cut the scale into groups of ratings, called classes. The CLARE authors put 5 on the high side, because many people said in interviews that 5 already felt relatively high [@S1].
+
+Table: Counting a rating of 5 as low instead of high lowers the share of high load by 19 to 20 percentage points. Based on the label files: 4,254 ratings of 20 people in CLARE [@S3] and 3,312 ratings of 21 people in CL-Drive [@S4].
+| Classes | High load in CLARE | High load in CL-Drive | Used, for example, in |
+|:--|---|---|:--|
+| Low 1 to 4, high 5 to 9 | 71.1% | 58.9% | Dataset papers [@S1; @S2], CogAdapt [@S5], MambaGaze [@S6] |
+| Low 1 to 5, high 6 to 9 | 52.2% | 39.0% | Later EEG papers [@S12; @S13] |
+| Low 1 to 3, medium 4 to 6, high 7 to 9 | 30.2% | 22.0% | CL-Drive paper [@S2] |
+
+The figures in the dataset papers add up to other shares for classes 1 to 4 and 5 to 9: 68.8% in CLARE and 61.9% in CL-Drive [@S1; @S2]. A gap between your score and theirs can therefore come partly from the labels. Report the share in your own data.
+
+People use the scale differently. In CLARE, 25.5% of one person's ratings are 5 or higher, and another person has no rating below 5 [@S3].
+
+### How do I prepare the recordings? {#prepare Preparation}
+
+Each step names its source. After the steps, a model can read the signal itself or measures such as heart rate and pupil size. The guides to [cognitive load from ECG](https://amirmousavi.info/research/cognitive-load-ecg) and [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) explain these measures.
+
+1. **Choose people.** Keep everybody who has both ratings and the signal you study. Some drives are missing in CL-Drive: the paper names three people with four to six of the nine drives [@S2]. In the public files, three people have six or seven drives with EEG [@S8], and five have four to seven with gaze [@S4].
+2. **Check each recording.** In some CL-Drive drives, an ECG signal is empty or nearly empty [@S9]. In the CLARE gaze files, a position of -1 means that the eye tracker lost the eye. A pupil size of exactly 5.0 looks like a fill-in value, written when nothing was measured [@S3]. Treat both as missing. In the median session, the eye tracker lost the eye in 1.5% of the samples (77 sessions of 20 people). In ten sessions, it lost the eye in more than 20% of the samples, and in five, the pupil size is always 5.0 [@S3].
+3. **Mark or fill the gaps.** MambaGaze first notes which gaze values were measured. It then fills a gap with the last value and reads two more inputs: whether the value was measured, and the time since the last measurement [@S6]. CogAdapt drops ECG samples that are missing in all leads and sets other gaps to zero [@S5].
+4. **Make the time between samples equal.** MambaGaze uses 50 gaze samples per second [@S6]. CogAdapt converts the ECG to 500 samples per second and keeps frequencies from 0.5 to 40 Hz (cycles per second) [@S5].
+5. **Cut windows.** A window is a short piece of a recording with one label. MambaGaze uses 10 seconds, the time between two ratings [@S6]. CogAdapt uses 5 seconds and gives each window the rating of the 10-second interval in which the middle of the window lies [@S5].
+6. **Scale the values** so that people become comparable: subtract a mean and divide by a standard deviation. The CLARE paper takes both from all recordings of a person [@S1], MambaGaze from the person's rest recording [@S6], and CogAdapt from each window [@S5]. For a test on new people, use the rest recording or the window. A whole recording also contains the part after the window that the model judges.
+7. **Balance the classes.** MambaGaze gives errors in the smaller class more weight in training [@S6].
+
+### How do I test a model on new people? {#testing New people}
+
+Split the data by person: the model learns from some people (the training data) and is tested on others (the test data). The usual test is leave-one-subject-out: a model trains on everybody except one person and is tested on that person, once for each person.
+
+A model that saw the test person in training can recognize the person and repeat that person's usual rating. In CL-Drive, a model that always gives a person's more frequent class would have 73.4% accuracy, the share of right answers. A model that always answers high would have 58.2% (both computed from the ratings in [@S9], means over 21 people).
+
+In the next table, CNN (a convolutional network) and Transformer are neural networks, and XGBoost combines decision trees.
+
+Table: Accuracy is lower on new people than in 10-fold cross-validation, which splits the data into ten parts and tests on each part once. Values in percent; classes 1 to 4 and 5 to 9. Shaded rows: models by Mousavi and co-authors.
+| Model | Signals | 10-fold | New people |
+|:--|:--|---|---|
+| CLARE | < | < | < |
+| CNN [@S1] | ECG | 78.45 | 63.28 |
+| Transformer [@S1] | All four | 85.58 | 72.70 |
+|> CogAdapt [@S5] | ECG | 81.3 | 73.6 |
+| CL-Drive | < | < | < |
+| XGBoost [@S2] | All four | 83.67 | 71.48 |
+|> CogAdapt [@S5] | ECG | 86.2 | 83.1 |
+
+In the 10-fold tests of CogAdapt and of CogMoE, another model, one person has windows in several parts [@S5; @S14], so the model has already seen the test person. The ten parts can also be groups of people, as in the second test of the MambaGaze paper [@S6].
+
+- **Add a model without sensors.** It shows how much the task alone tells about the rating. In CL-Drive, such a model knows only the driving level and the time within the drive. It has 73.7% accuracy on new people (classes 1 to 4 and 5 to 9) [@S15].
+- **Report macro-F1 beside accuracy.** Macro-F1 is the mean of the F1 scores of the classes: 100% is perfect, and both missed cases and false alarms lower it. A model that always answers high has a low macro-F1, because its F1 score for low load is 0.
+- **Choose without the test person's data:** the measures you compute, the length of training and the threshold, the model score from which the answer is high. Only scaling may use that person's data (step 6 above).
+- **Keep each 10-second interval whole.** All data between two ratings share one label. When you split the recordings of one person, put these data on the same side.
+
+### Which results are published? {#results Results}
+
+Compare rows only within a group, and check first that people and windows match. For example, a CNN on ECG has 63.28% accuracy on new people in the CLARE paper and 73.5% in the CogAdapt paper [@S1; @S5]. Windows last 10 seconds, except in CogAdapt, where they last 5 [@S5]. All tests on new people here use leave-one-subject-out.
+
+The rows "Always answering high" are computed from the share of high load in CogAdapt's windows [@S5]. In the label files, the share is 71.1% for CLARE and 58.9% for CL-Drive [@S3; @S4]. Compare your macro-F1 only with these rows, the CogAdapt paper and the MambaGaze paper, because other papers may average F1 over the classes in another way. VGG and ResNet are CNNs.
+
+Table: CLARE. In the CLARE paper, the Transformer scores higher on new people with all four signals together than with any single signal. Values in percent; shaded rows: models by Mousavi and co-authors.
+| Paper and model | Signals | Accuracy | F1 |
+|:--|:--|---|---|
+| New people, classes 1-4 and 5-9 | < | < | < |
+| Always answering high | None | 66.7 | 40 |
+| CLARE paper, Transformer [@S1] | All four | 72.70 | 69.46 |
+| ^ | EEG | 67.77 | 57.03 |
+| ^ | ECG | 66.15 | 54.20 |
+| ^ | Gaze | 65.87 | 51.73 |
+| CLARE paper, CNN [@S1] | EDA | 64.08 | 54.80 |
+| CogAdapt paper, CNN [@S5] | ECG | 73.5 | 51.4 |
+|> CogAdapt [@S5] | ECG | 73.6 | 62.6 |
+| MambaGaze paper, Transformer [@S6] | Gaze | 74.0 | 49.3 |
+|> MambaGaze [@S6] | Gaze | 77.1 | 59.2 |
+| New people, classes 1-5 and 6-9 | < | < | < |
+| Angkan et al., 2026 [@S12] | EEG | 74.96 | 61.62 |
+| GEEGA [@S13] | EEG | 73.29 | 60.68 |
+| 10-fold, classes 1-4 and 5-9 | < | < | < |
+| CLARE paper, Transformer [@S1] | All four | 85.58 | 81.18 |
+|> CogAdapt [@S5] | ECG | 81.3 | 78.5 |
+
+Table: CL-Drive. In the CL-Drive paper, the VGG network scores higher on new people with EEG, ECG and EDA than with EEG alone. Values in percent; shaded rows: models by Mousavi and co-authors.
+| Paper and model | Signals | Accuracy | F1 |
+|:--|:--|---|---|
+| New people, classes 1-4 and 5-9 | < | < | < |
+| Always answering high | None | 58.5 | 37 |
+| CL-Drive paper, VGG [@S2] | EEG, ECG, EDA | 76.17 | 71.72 |
+| ^ | All four | 75.52 | 72.44 |
+| ^ | EEG | 70.70 | 64.22 |
+| UniPhyNet [@S16] | EEG, ECG, EDA | 73.94 | 74.59 |
+| CogAdapt paper, CNN [@S5] | ECG | 71.6 | 60.7 |
+|> CogAdapt [@S5] | ECG | 83.1 | 76.8 |
+| MambaGaze paper, CNN [@S6] | Gaze | 64.3 | 54.6 |
+|> MambaGaze [@S6] | Gaze | 69.4 | 51.5 |
+| New people, classes 1-5 and 6-9 | < | < | < |
+| Angkan et al., 2026 [@S12] | EEG | 75.40 | 66.00 |
+| GEEGA [@S13] | EEG | 74.64 | 64.53 |
+| New people, classes 1-3, 4-6 and 7-9 | < | < | < |
+| CL-Drive paper, ResNet [@S2] | EEG, ECG, gaze | 64.53 | 51.40 |
+| UniPhyNet [@S16] | EEG, ECG, EDA | 63.76 | 63.58 |
+| 10-fold, classes 1-4 and 5-9 | < | < | < |
+| CL-Drive paper, XGBoost [@S2] | All four | 83.67 | 82.05 |
+| CogMoE [@S14] | All four | 94.52 | 93.25 |
+|> CogAdapt [@S5] | ECG | 86.2 | 86.0 |
+
+Averaged over the two datasets, MambaGaze has the highest macro-F1 of the ten models in its paper: 55.3%, against 54.3% for the next model (arXiv version 3) [@S6]. On CL-Drive alone, the CNN has the highest macro-F1 [@S6].
+
+### How do I download and cite the datasets? {#download Download}
+
+Download [CLARE](https://doi.org/10.5683/SP3/H0AELT) and [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) from Borealis, a Canadian research data archive. All files are public. You can download them together as one ZIP file, with the RAR archives inside, or one by one.
+
+The license, CC BY-NC 4.0, lets you use and share the data for non-commercial purposes if you give credit [@S3; @S4]. Cite the paper and the data record (full titles in the source list):
+
+- **CLARE paper:** Bhatti et al., IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025, [doi.org/10.1109/TCDS.2025.3555517](https://doi.org/10.1109/TCDS.2025.3555517)
+- **CLARE data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/H0AELT](https://doi.org/10.5683/SP3/H0AELT)
+- **CL-Drive paper:** Angkan et al., IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024, [doi.org/10.1109/TITS.2023.3345846](https://doi.org/10.1109/TITS.2023.3345846)
+- **CL-Drive data:** Angkan, Borealis, V1, 2025, [doi.org/10.5683/SP3/JJ2YZZ](https://doi.org/10.5683/SP3/JJ2YZZ)
+
+### What else should I know? {#questions Questions}
+
+### How many people are in CLARE: 24, 20 or 19?
+The study had 24 people [@S1]. The public label files hold ratings of 20 [@S3], and CogAdapt and MambaGaze use 20 people [@S5; @S6]. In a later paper, authors of the dataset count 19 people with public data [@S12]. Count the people in your download, and report that number.
+
+### Does CLARE give the difficulty of each minute?
+For the first session, yes: the difficulty rises from level 1 to level 9, one level per minute. In the other three sessions, the levels come in mixed order [@S1], so use the ratings as labels.
+
+### Can I train on one dataset and test on the other?
+In part from CLARE to CL-Drive, and hardly in the other direction. CogAdapt trained on CLARE reaches a macro-F1 of 58.9% on CL-Drive, against 76.8% when it is trained on CL-Drive itself [@S5]. Trained on CL-Drive, it reaches 45.1% on CLARE, against 62.6% when it is trained on CLARE itself [@S5]. Always answering high gives 40% on CLARE, so include recordings from your own setting.
+
+### Is there code for CLARE and CL-Drive on GitHub?
+Yes. The authors have a page for [CLARE](https://github.com/Prithila05/CLARE) and one for [CL-Drive](https://github.com/Prithila05/CL-Drive), with the folder structure and the link to the download. Public code of other people reads the files of CLARE [@S10; @S11] and of CL-Drive [@S8; @S9].
+
+### Are there other datasets for cognitive load?
+Yes. The guide to cognitive load from ECG compares [datasets with heart signals](https://amirmousavi.info/research/cognitive-load-ecg#datasets), and the guide to mental workload from gaze data compares [eye-tracking datasets](https://amirmousavi.info/research/mental-workload-gaze-data#datasets).
+
+### Sources {#sources}
+
+[S1]: Bhatti A, Angkan P, Behinaein B, Mahmud Z, Rodenburg D, Braund H, Mclellan PJ, Ruberto A, Harrison G, Wilson D, Szulewski A, Howes D, Etemad A, Hungler P. *CLARE: Cognitive Load Assessment in Real-Time With Multimodal Data*. IEEE Transactions on Cognitive and Developmental Systems 17(6):1337-1349, 2025. Preprint, version 2. https://arxiv.org/abs/2404.17098
+[S2]: Angkan P, Behinaein B, Mahmud Z, Bhatti A, Rodenburg D, Hungler P, Etemad A. *Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines*. IEEE Transactions on Intelligent Transportation Systems 25(6):5949-5964, 2024. Preprint, version 2. https://arxiv.org/abs/2304.04273
+[S3]: Angkan P. *CLARE: Cognitive Load Assessment in REaltime with Multimodal Data*. Data record with README, label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/H0AELT
+[S4]: Angkan P. *CL-Drive (Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines)*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/JJ2YZZ
+[S5]: Mousavi A, Nourbakhsh E, Sirjani MS, Xie M, Slavin R, Neely L, Davis J, Quarles J. *CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment*. arXiv, 2026. https://arxiv.org/abs/2605.22774
+[S6]: Mousavi A, Sirjani MS, Nourbakhsh E, Xie M, Slavin R, Neely L, Davis J, Quarles J. *MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data*. arXiv, version 3, 2026. https://arxiv.org/abs/2605.22775
+[S7]: Angkan P. *CL-Drive*. README with the folder structure. GitHub. https://github.com/Prithila05/CL-Drive
+[S8]: BHARATHRAJ-2996. *CL_DRIVE_EEG*. Notebook that reads the EEG and label files of CL-Drive. GitHub. https://github.com/BHARATHRAJ-2996/CL_DRIVE_EEG
+[S9]: shailendra-cloud. *cldrive-eeg-ecg-fusion*. Code that reads the EEG, ECG and label files of CL-Drive. GitHub. https://github.com/shailendra-cloud/shailendra-cloud-cldrive-eeg-ecg-fusion
+[S10]: harshitha689. *cognitive-load-classificcation*. Code that reads the files of CLARE. GitHub. https://github.com/harshitha689/cognitive-load-classificcation
+[S11]: m-ausm. *Clare-Cognitive-Load-Pipeline-v2*. Code that reads the files of CLARE. GitHub. https://github.com/m-ausm/Clare-Cognitive-Load-Pipeline-v2
+[S12]: Angkan P, Jalali A, Hungler P, Etemad A. *Multidomain EEG Representation Learning With Orthogonal Mapping and Attention-Based Fusion for Cognitive Load Classification*. IEEE Transactions on Human-Machine Systems 56(2):343-355, 2026. Preprint. https://arxiv.org/abs/2511.12394
+[S13]: Angkan P, Jalali A, Hungler P, Etemad A. *Graph-Based Learning of Spectro-Topographical EEG Representations with Gradient Alignment for Brain-Computer Interfaces* (GEEGA). ICASSP, 2026. https://arxiv.org/abs/2512.07820
+[S14]: Shah A, Wen Y, Hu R, Chen J, Contreras-Vidal J, Wu X, Fu X. *CogMoE: Signal-Quality-Guided Multimodal MoE for Cognitive Load Prediction*. ICLR, 2026. https://proceedings.iclr.cc/paper_files/paper/2026/hash/b360fd42ced877429882a2a68b4a4343-Abstract-Conference.html
+[S15]: Jeribi F, Khubrani MM. *MTEP: A Matched Temporal Evaluation Protocol for Cognitive Fatigue Detection from In-Task Self-Reports*. Diagnostics 16(21):3556, 2026. https://doi.org/10.3390/diagnostics16213556
+[S16]: Qiu R, Selvan R. *UniPhyNet: A Unified Network For Multimodal Physiological Raw Signal Classification*. IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2025. https://arxiv.org/abs/2507.14163
+[S17]: Paas FGWC. *Training Strategies for Attaining Transfer of Problem-Solving Skill in Statistics: A Cognitive-Load Approach*. Journal of Educational Psychology 84(4):429-434, 1992. https://doi.org/10.1037/0022-0663.84.4.429
 

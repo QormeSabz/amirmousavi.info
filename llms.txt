@@ -15,10 +15,11 @@
 - [SecVanet: provably secure authentication protocol for sending emergency events in VANET](https://amirmousavi.info/publications/secvanet): SecVanet is an authentication protocol for emergency messages between vehicles (VANET). Its security is proven, and it needs less computation than similar protocols.
 
 ## Research guides
-- [Cognitive load from ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg): Heart rate usually rises and most HRV measures fall with cognitive load. Compare 21 public ECG and PPG datasets, six methods and tests on new people.
-- [How to estimate mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data): Pupil size rises with mental workload in most studies. Compare eye-tracking measures, 11 public datasets, handling of missing gaze data and tests on new people.
-- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 15 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory keeps more needed objects when it selects what enters.
-- [How to test augmented reality (AR) apps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 10 tools compared, ten steps for Android and 97 public recordings.
+- [Cognitive load from ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg): Heart rate usually rises and most HRV measures fall with cognitive load. Compare 31 public ECG and PPG datasets, six methods and tests on new people.
+- [How to estimate mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data): Pupil size rises with mental workload in most studies. Compare eye-tracking measures, 14 public datasets, handling of missing gaze data and tests on new people.
+- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory keeps more needed objects when it selects what enters.
+- [How to test augmented reality (AR) apps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 16 tools compared, ten steps for Android and 97 public recordings.
+- [CLARE and CL-Drive datasets for cognitive load: files, tests and results](https://amirmousavi.info/research/clare-cl-drive-datasets): CLARE (24 people, multitasking) and CL-Drive (21 people, driving): heart (ECG), brain (EEG), skin (EDA) and eye-gaze data with a load rating every 10 seconds.
 
 ## Pages
 - [Home](https://amirmousavi.info/)
