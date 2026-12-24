@@ -28,6 +28,7 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 - [Egocentric video benchmarks and datasets, compared by task](https://amirmousavi.info/research/egocentric-video-benchmarks)
 
 ## Papers
+- [Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models](https://amirmousavi.info/publications/cognitive-load-ecg-review). Technical report, 2026.
 - [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench). arXiv preprint, 2026.
 - [Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods](https://amirmousavi.info/publications/llm-benchmark-contamination). Fifth Workshop on Generation, Evaluation and Metrics (GEM 2026), co-located with ACL 2026, 2026.
 - [CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment](https://amirmousavi.info/publications/cogadapt). IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI 2026), 2026.

@@ -8,6 +8,29 @@ Another part of the Ph.D. asks what smart glasses should remember: WM-Bench is a
 
 The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
 
+## Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models
+Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/cognitive-load-ecg-review
+Cite: Mousavi, A. (2026). Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models. Technical report. https://amirmousavi.info/publications/cognitive-load-ecg-review
+
+Cognitive load is the demand that a task puts on a person's working memory. Researchers estimate it for drivers, pilots and programmers from the electrocardiogram (ECG), the electrical signal of the heart, because a wearable can record this signal while the person keeps working. The estimate is hard because movement and stress change the same signal, hearts differ between people, and public datasets are small. This report reviews what the estimate needs: heart measures, public datasets, methods and tests. In a published review of 91 studies, the heart rate usually rises with load, and most measures of heart rate variability, the variation of the time between beats, fall. The report compares 31 public datasets with a heart signal by people, task, labels and license. It describes six families of methods, from statistics on the heart rate to foundation models, networks pretrained on large collections of recordings. A fair test uses people who are not in the training data. On the dataset CLARE, the accuracy of one neural network is 78 percent when the test ignores which person the data come from, and 63 percent on new people. On new people, the adapted foundation model CogAdapt reaches a macro-F1, the mean of the scores for low and for high load, of 0.63 on CLARE and 0.77 on the driving dataset CL-Drive. The best network without pretraining reaches 0.51 and 0.61. Eight steps then show how to build a detector and test it on new people.
+
+## What the report answers {#contents Contents}
+> Eight sections lead from the heart signal to a detector that is tested on new people.
+
+Table: The eight sections of the report.
+| Section | What you find there |
+|:--|:--|
+| 1. Introduction | What cognitive load is, how the heart shows it, and three reasons why the estimate is hard |
+| 2. How mental effort changes the ECG signal | The way from mental effort to the time between heartbeats, with a drawing |
+| 3. Heart rate and HRV measures | 12 measures, the direction in which each one changes, and the studies behind it |
+| 4. Public ECG and PPG datasets | 31 datasets by people, signals, task, labels and license |
+| 5. Methods | Six families of methods with examples, and six pretrained models with public code |
+| 6. Testing on new people | Five rules for a fair test, and five common mistakes |
+| 7. Building a detector in eight steps | From the choice of the output to the test on a second dataset |
+| 8. Cognitive load versus stress | Why both look alike in the heart signal, and four datasets with labels for both |
+
+The guide to [cognitive load assessment using ECG](https://amirmousavi.info/research/cognitive-load-ecg) has the same review as a web page, with a link to each dataset and answers to common questions. Two related guides compare [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) and [foundation models for cognitive load](https://amirmousavi.info/research/cognitive-load-foundation-model).
+
 ## WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants
 Amir Mousavi, Leslie Neely, John Davis, John Quarles. arXiv preprint, 2026. https://amirmousavi.info/publications/wm-bench
 Cite: Mousavi, A., Neely, L., Davis, J., & Quarles, J. (2026). WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants. arXiv:2611.38397. https://doi.org/10.48550/arXiv.2611.38397
