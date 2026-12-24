@@ -4,9 +4,14 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 
 ## Research guides
 ### Cognitive load
+- [Predicting cognitive load: which signals work, and how well on new people](https://amirmousavi.info/research/predicting-cognitive-load)
 - [Cognitive load assessment using ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg)
 - [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
-- [CLARE and CL-Drive datasets for cognitive load: files, tests and results](https://amirmousavi.info/research/clare-cl-drive-datasets)
+- [How to choose and adapt a cognitive load foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model)
+- [120 public cognitive load datasets: signals, labels, people and licenses](https://amirmousavi.info/research/cognitive-load-datasets)
+- [The CLARE dataset for cognitive load: what the files hold and how to use them](https://amirmousavi.info/research/clare-dataset)
+- [The CL-Drive dataset: driver cognitive load in nine simulated drives](https://amirmousavi.info/research/cl-drive-dataset)
+- [CLARE vs CL-Drive: two datasets for cognitive load compared](https://amirmousavi.info/research/clare-cl-drive-datasets)
 
 ### AR and VR testing
 - [Augmented reality app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing)
