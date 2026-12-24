@@ -1288,14 +1288,14 @@ Table: Public datasets with a heart signal and labels for cognitive load (mental
 | Dataset | Year | People | Signals | Task | Labels | Access |
 |:--|---|---|:--|:--|:--|:--|
 | ECG with cognitive load labels | < | < | < | < | < | < |
-| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@S18] | 2024 | 24 | ECG, EDA, EEG, gaze | MATB-II | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
+| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@S18] | 2024 | 24 (20 with public ratings) | ECG, EDA, EEG, gaze | MATB-II | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
 | [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) [@S19] | 2023 | 21 | ECG, EDA, EEG, gaze | Driving simulator, nine levels | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
 | [MAUS](https://doi.org/10.21227/q4td-yd35) [@S34] | 2021 | 22 | ECG, PPG, EDA | n-back | Level, NASA-TLX | CC BY 4.0 |
 | [WAUC](https://musaelab.ca/wauc-dataset/) [@D1] | 2020 | 48 | ECG, PPG, EEG, EDA, breathing, motion | MATB-II at three levels of physical activity | NASA-TLX, fatigue | Open download |
 | [ADABase](https://adabase-dataset.github.io) [@D2] | 2022 | 30 | ECG, PPG, EDA, EMG, eye tracking | n-back, simulated driving | Level, NASA-TLX | On request, academic use |
 | [CLAS](https://doi.org/10.17632/8hm59ryzb8.1) [@D3] | 2019 | 62 | ECG, PPG, EDA, motion | Math, logic, Stroop test | Task type, success rate | CC BY 4.0 |
 | [Digit span, ds003838](https://openneuro.org/datasets/ds003838) [@D4] | 2022 | 86 (83 with ECG) | ECG, PPG, EEG, gaze, pupil size | Memorize 5, 9 or 13 digits | Digits, recall | CC0 |
-| [Overload and rest, ds008302](https://doi.org/10.18112/openneuro.ds008302.v1.0.4) | 2026 | 124 (122 with ECG during digit span) | ECG, PPG, EEG, eye tracking | Digit span, rest | Digits, recall | CC0 |
+| [Overload and rest, ds008302](https://doi.org/10.18112/openneuro.ds008302.v1.0.4) | 2026 | 124 (122 with ECG during digit span) | ECG, PPG, EEG, eye tracking | Digit span, rest | Digits, recall, mental demand rating (100 people) | CC0 |
 | [Four-level n-back](https://doi.org/10.57760/sciencedb.01bgt) | 2026 | 147 | ECG, pulse and facial movements from video | 1- to 4-back | Level, NASA-TLX | CC BY 4.0 |
 | [Sternberg EEG-ECG](https://doi.org/10.5281/zenodo.23464852) | 2026 | 47 | ECG, EEG | Memorize 3 or 5 letters | Low or high load | CC BY 4.0 |
 | [COG-BCI](https://doi.org/10.5281/zenodo.7413650) [@D13; @D14] | 2022 | 29 (28 different) | ECG, EEG | n-back and MATB-II with three levels each, on three days | Level, effort rating | CC BY 4.0 |
@@ -1496,13 +1496,13 @@ Yes, after training on cognitive load data. CogAdapt does this with ECG-FM, a mo
 ## How to estimate mental workload using gaze data
 https://amirmousavi.info/research/mental-workload-gaze-data
 
-You can estimate mental workload using gaze data from an eye tracker, because the pupil and the eye movements change when a person thinks harder. The size of the pupil is the most consistent sign [@R16], and it grows in most studies [@R15]. A model should be tested on new people, because it scores higher on people whose data it has already seen [@R48]. In a test of ten models on new people, MambaGaze has the highest macro-F1, 55.3%, averaged over the public datasets CLARE and CL-Drive [@R1]. Macro-F1 is the average of the scores for low and for high workload: 100% is perfect, and a model that always gives the same answer gets at most 50%.
+You can estimate mental workload using gaze data from an eye tracker, because the pupil and the eye movements change when a person thinks harder. The size of the pupil is the most consistent sign [@R16], and it grows in most studies [@R15]. A model should be tested on new people, because it scores higher on people whose data it has already seen [@R48]. In a test of ten models on new people, the neural network MambaGaze has the highest macro-F1, 55.3%, averaged over the public datasets CLARE and CL-Drive [@R1]. Macro-F1 is the average of the scores for low and for high workload: 100% is perfect, and a model that always gives the same answer gets at most 50%.
 
 ### What is mental workload, and how does it differ from cognitive load? {#definition Definition}
 
 Mental workload is the share of a person's limited attention that a task takes up while the person tries to meet its demands. Researchers have no single agreed definition [@R15]. Task load is the work set from outside, and mental workload is how one person experiences that work.
 
-Cognitive load comes from research on learning, where it is split into the load of the task itself (intrinsic load) and the load of unrelated elements around it (extraneous load) [@R20]. A third kind, germane load, is the effort that helps a person learn [@R53]. Many papers use both terms for the same target, and so does this guide.
+Cognitive load is the demand that a task puts on working memory. The term comes from research on learning, where it is split into the load of the task itself (intrinsic load) and the load of unrelated elements around it (extraneous load) [@R20]. A third kind, germane load, is the effort that helps a person learn [@R53]. Many papers use both terms for the same target, and so does this guide.
 
 To estimate mental workload using gaze data, a system records the eyes during a task and predicts a workload label from them. The label is usually a rating by the person or the difficulty level of the task. The input is pupil size, fixations (moments in which the eye rests on one spot), saccades (the jumps between them), blinks and gaze position. Studies test such estimates with drivers [@R18; @R33], in air traffic control [@R15], with people who work beside robots [@R6] and in training with virtual reality [@R54].
 
@@ -1510,11 +1510,11 @@ Facts:
 79% | of the pupil studies in one review found a larger pupil in demanding tasks
 14 | public datasets with eye data compared below
 10 s | between two workload ratings in the datasets CLARE and CL-Drive
-2 | extra model inputs per gaze feature describe missing samples: whether the value was measured, and the time since the last measurement
+2 | extra inputs per gaze feature tell the model MambaGaze about gaps: whether the value was measured, and the time since the last measurement
 
 ### How do the eyes show mental workload? {#signal How it works}
 
-The pupil responds to thought as well as to light. It narrows in bright light and for near objects, and it widens with arousal and mental effort [@R27]. The widening that follows a mental task is called the task-evoked pupillary response [@R19]. In 1964, Hess and Polt showed that the pupil grows with the difficulty of a multiplication problem [@R24]. In 1966, Kahneman and Beatty showed that it follows the amount of material held in short-term memory [@R25].
+The pupil responds to thought as well as to light. It narrows in bright light and for near objects, and it widens with arousal (how alert or excited a person is) and mental effort [@R27]. The widening that a mental task causes is called the task-evoked pupillary response [@R19]. In 1964, Hess and Polt showed that the pupil grows with the difficulty of a multiplication problem [@R24]. In 1966, Kahneman and Beatty showed that it follows the amount of material held in short-term memory [@R25].
 
 Load also changes where and how long people look. In one experiment, more cognitive load gave longer and fewer fixations, while more perceptual load (more to see) gave shorter and more fixations [@R21].
 
@@ -1524,26 +1524,26 @@ Light can hide the effect of workload on the pupil. One model therefore combines
 
 Start with pupil size, which a review of simulator and game studies calls the most consistent sign of mental effort [@R16]. Then add fixations, saccades and blinks: a review of driver studies recommends combining several measures [@R18].
 
-Gaze entropy describes how irregular the gaze is. Stationary entropy measures the spread over the scene, and transition entropy measures how unpredictable the next jump is.
+Gaze entropy describes how irregular the gaze is. Stationary gaze entropy measures the spread over the scene, and gaze transition entropy measures how unpredictable the next jump is.
 
 The Index of Pupillary Activity (IPA) measures how fast the pupil size oscillates, and its Low/High version (LHIPA) is the ratio of slow to fast oscillations. Duchowski and colleagues published the full calculation of both, so you can program them yourself [@R30; @R31]. The Index of Cognitive Activity (ICA) counts quick, small widenings of the pupil. Sandra Marshall patented it in 2000, and a commercial program computes it [@R55]. A change of light moves the pupil more slowly than mental effort does, so the ICA and the IPA are meant to separate the two [@R16; @R62]. In a 2024 study, however, screen brightness changed both indices, and neither separated the difficulty levels of mental arithmetic [@R62].
 
 Microsaccades are tiny jumps that the eye makes while it rests on one spot. The n-back memory test asks whether the current item matches the one shown n steps earlier, so a larger n means more load.
 
-Table: Pupil size rises with workload in most studies, and the direction of fixation measures differs by load and study.
+Table: Pupil size rises with workload in most studies, and the direction of fixation measures depends on the type of load and on the study.
 | Measure | Under higher workload | Evidence |
 |:--|:--|:--|
-| Pupil diameter | Rises | 79% of studies that measured it found a larger pupil in demanding tasks [@R15]; it can fall again at very high load [@R22] |
+| Pupil size (diameter) | Rises | 79% of studies that measured it found a larger pupil in demanding tasks [@R15]; it can fall again at very high load [@R22] |
 | Fixation duration | Depends on the type of load | Longer with cognitive load and shorter with perceptual load [@R21] |
-| Peak (maximum) fixation duration | Fell in one study | In an n-back experiment with 21 students, the best of 17 eye measures [@R52]; opposite to the cognitive-load result above |
+| Peak (maximum) fixation duration | Fell in one study | It was the best of 17 eye measures for estimating workload in an n-back experiment with 21 students [@R52]. The direction is the opposite of the result for cognitive load in the row above |
 | Number of fixations | Depends on the type of load | Fewer with cognitive load and more with perceptual load [@R21] |
 | Saccade length | Mostly falls | Shorter in demanding air traffic control [@R15] |
 | Saccade peak speed | Mixed | Lower in several simulator studies and higher in a Tetris study [@R16] |
 | Microsaccade size | Rises | Larger during hard than easy mental arithmetic in 13 people who kept their gaze still [@R19] |
 | Blink rate | Mostly falls in visual tasks | It can rise when attention turns inward [@R16] |
-| Blink duration | Mostly falls | Negative link in 58% of the studies that measured it [@R15] |
-| Stationary gaze entropy | Depends on the type of load | A statistical model fitted to 38 drivers predicts a fall for 92% of drivers during a memory task [@R33]. In a simulator test of 685 drivers, it fell for 81% (highway) and 75% (city) when a memory task was added, and it rose for 92% from highway to city driving, which they rated as more demanding [@R63] |
-| Gaze transition entropy | Falls, less reliably | The model fitted to 38 drivers predicts a fall for 66% of drivers [@R33] |
+| Blink duration | Mostly falls | Shorter with more workload in 58% of the studies that measured it [@R15] |
+| Stationary gaze entropy | Depends on the type of load | A statistical model fitted to 38 drivers predicts a fall for 92% of drivers when a memory task is added to hands-off automated driving [@R33]. In a simulator test of 685 drivers, it fell for 81% (highway) and 75% (city) when a memory task was added, and it rose for 92% from highway to city driving, which they rated as more demanding [@R63] |
+| Gaze transition entropy | Mixed | The model fitted to 38 drivers predicts a fall for 66% of drivers [@R33]. In the test of 685 drivers, a memory task lowered it on the highway (for 79%) and raised it in the city (for 73%) [@R63] |
 | Index of Pupillary Activity | Mixed | Rose with harder mental arithmetic in an experiment in which people looked at one point [@R30; @R31]; fell when people typed harder sentences with their eyes [@R31] |
 | Low/High Index of Pupillary Activity | Falls | Lower during hard mental arithmetic and n-back than without a task, and lower when people typed harder sentences with their eyes; no clear difference between 1-back and 2-back [@R31] |
 | Index of Cognitive Activity | Mixed | Larger with harder sentences, but smaller with a harder second task, while the pupil grew [@R55] |
@@ -1552,13 +1552,15 @@ Table: Pupil size rises with workload in most studies, and the direction of fixa
 
 CLARE, CL-Drive and COLET are good starting points: all three are free for research and come with workload ratings. CLARE and CL-Drive have a rating every 10 seconds, which suits real-time estimates, but their licenses exclude commercial use. The page on [the CLARE and CL-Drive datasets](https://amirmousavi.info/research/clare-cl-drive-datasets) describes the files and the published results.
 
+Short names in the table: NASA-TLX is a questionnaire with six scales that a person fills in after a task [@R49]; ECG records the heart, EEG the brain, EMG the muscles, EDA the skin conductance and PPG the blood flow.
+
 Table: Public datasets with eye data and workload ratings or set load levels, checked in December 2026.
 | Dataset | People | Eye data | Task | Workload label | Access |
 |:--|---|:--|:--|:--|:--|
-| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@R2] | 24 | Glasses, 50 Hz; also ECG, EDA, EEG | Computer multitasking (NASA software MATB-II) | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
+| [CLARE](https://doi.org/10.5683/SP3/H0AELT) [@R2] | 24 (20 with public ratings) | Glasses, 50 Hz; also ECG, EDA, EEG | Computer multitasking (NASA software MATB-II) | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
 | [CL-Drive](https://doi.org/10.5683/SP3/JJ2YZZ) [@R3] | 21 | Glasses, 50 Hz; also EEG, ECG, EDA | Driving simulator, nine levels | Self-rating 1 to 9 every 10 s | CC BY-NC 4.0 |
 | [COLET](https://doi.org/10.5281/zenodo.7766785) [@R4] | 47 | Gaze, pupil, blinks | Visual search, with and without time pressure | NASA-TLX | CC BY 4.0 |
-| [ADABase](https://adabase-dataset.github.io) [@R5] | 30 public | 250 Hz; also ECG, EDA, EMG, PPG | n-back and simulated driving | NASA-TLX, performance, task level | On request, academic use |
+| [ADABase](https://adabase-dataset.github.io) [@R5] | 30 (of 51 in the study) | 250 Hz; also ECG, EDA, EMG, PPG | n-back and simulated driving | NASA-TLX, performance, task level | On request, academic use |
 | [GAZELOAD](https://doi.org/10.17632/9smd7nbtwc.1) [@R6] | 26 | Aria smart glasses, features per 250 ms, light level | Assembly with two robots | Self-rating 1 to 10, task level | CC BY 4.0 |
 | [EM-COGLOAD](https://osf.io/zjtdq/) [@R7] | 75 | Eye images, 160 per second | Visual tracking, with or without mental arithmetic | Low or high condition | Open on osf.io |
 | [Driving with n-back](https://doi.org/10.17632/nmnfjry6vb.1) [@R59] | 16 | Fixations; raw eye data and ECG for 14 people each | Driving simulator, alone or with 0-back or 2-back | NASA-TLX, n-back level | CC BY 4.0 |
@@ -1568,11 +1570,9 @@ Table: Public datasets with eye data and workload ratings or set load levels, ch
 | [Overload and rest, ds008302](https://openneuro.org/datasets/ds008302) [@R66] | 124 (122 with eye data) | Gaze and pupil, about 125 Hz; also EEG, ECG, PPG | Remember digit sequences that get longer or shorter with the person's success | Number of digits; mental demand rating from 100 people | CC0 |
 | [Distracted driving](https://osf.io/c42cn/) [@R11] | 68 | Gaze and pupil in 426 of 544 recordings; also EDA, heart rate | Driving simulator, four drives | NASA-TLX, distraction type | Open on osf.io |
 | EveLoad [@R12] | 20 | Event-camera recordings of the eye (changes in brightness) | n-back with on-screen targets | Six levels of memory load and speed | IEEE DataPort |
-| [MOCAS](https://doi.org/10.5281/zenodo.7023242) [@R10] | 21 | Eye openness from a webcam; also EEG, PPG | Watching camera feeds | NASA-TLX | License form |
+| [MOCAS](https://doi.org/10.5281/zenodo.7023242) [@R10] | 21 | Eye openness from a webcam; also EEG, EDA, PPG | Watching camera feeds | NASA-TLX, self-rating | License form |
 
-NASA-TLX is a questionnaire with six scales that a person fills in after a task [@R49]. ECG records the heart, EEG the brain, EMG the muscles, EDA the skin conductance and PPG the blood flow.
-
-CL-AeroEye, published in October 2026, has pupil and saccade data of 38 people in a simulated flight task at 50 Hz. Read its record before you plan a test on new people: the files do not mark the person or the load stage [@R58].
+CL-AeroEye, published in October 2026, has pupil and saccade data of 38 people in a simulated flight task at 50 Hz. Read its record before you plan a test on new people: the files do not mark the person or the load stage [@R58]. The guide to cognitive load from ECG lists [three more datasets](https://amirmousavi.info/research/cognitive-load-ecg#datasets) with eye tracking and load levels or ratings: eDREAM, VR piloting and COVRD.
 
 Two papers describe more datasets but offer no open download (checked in December 2026). The link to the n-back data of Pillai et al. (28 people) leads to a sign-in page [@R8]. The preprint on CogLoad-Bench (152 people with smart glasses) gives no address for the files [@R61].
 
@@ -1583,30 +1583,30 @@ For pupil measures, mark the missing samples first, then trim the edges of each 
 Table: Six ways to treat gaps in gaze data. For deep learning, masks and time gaps keep the record of what was measured.
 | Method | What it does | Best for |
 |:--|:--|:--|
-| Drop windows with gaps | Keeps complete windows only | Statistics on long recordings |
+| Drop windows with gaps | Keeps only complete windows (short pieces of the recording) | Statistics on long recordings |
 | Trim the edges | Removes samples next to a blink, for example 50 ms on each side [@R29] | Every pupil measurement |
 | Linear or cubic fill | Draws a line or curve over the gap [@R42] | Short gaps |
 | Hold the last value | Repeats the last good sample | Simple live systems |
 | Learned fill | A network predicts the missing samples [@R44] | Long gaps with much training data |
-| Masks and time gaps as inputs | Fills every gap and tells the model which values were measured and how old each is [@R43] | Deep models |
+| Masks and time gaps as inputs | Fills every gap and tells the model which values were measured and how old each is [@R43] | Deep networks |
 
 Some systems record missing gaze as the point (0, 0) [@R42], and a model reads this as a real look at the corner of the screen.
 
 ### Which models estimate mental workload from gaze? {#models Models}
 
-Classical methods summarize each window of data in a few numbers, for example the mean pupil size, and give them to a model such as a random forest or a support vector machine. The first results on COLET, CLARE and CL-Drive include such models [@R4; @R2; @R3]. For low against high workload, the COLET paper reports an accuracy of up to 88% [@R4]. The CLARE paper reports accuracies of 58.8% (random forest) and 51.6% (support vector machine) on gaze data from new people, who are not in the training data [@R2]. Deep networks learn from the signal itself. Examples are convolutional networks on eye-movement traces [@R7] or driver video [@R37], a Transformer on gaze data [@R2] and a vision transformer tested on new people [@R40]. Start with a random forest on window averages, and use a deep network only if it scores higher on new people.
+Classical methods summarize each window of data in a few numbers, for example the mean pupil size, and give them to a model such as a random forest (many decision trees combined) or a support vector machine. The first results on COLET, CLARE and CL-Drive include such models [@R4; @R2; @R3]. For low against high workload, the COLET paper reports an accuracy of up to 88% [@R4]. The CLARE paper reports accuracies of 58.8% (random forest) and 51.6% (support vector machine) on gaze data from new people, who are not in the training data [@R2]. Deep networks learn from the signal itself. Examples are convolutional networks on eye-movement traces [@R7] or driver video [@R37], a Transformer on gaze data [@R2] and a vision transformer tested on new people [@R40]. Start with a random forest on window averages, and use a deep network only if it scores higher on new people.
 
 State space models are a newer group. They read a signal step by step and keep a running summary. Their computing cost grows in proportion to the length of the signal [@R47], not with its square as in a Transformer [@R1].
 
 ### MambaGaze: missing samples as information
-[MambaGaze](https://amirmousavi.info/publications/mambagaze) is a two-way state space model for cognitive load from gaze data [@R1]. Its input has each of ten gaze features three times: the value, a mask (measured or filled) and the time gap since the last measurement.
+[MambaGaze](https://amirmousavi.info/publications/mambagaze) is a two-way state space model for cognitive load from gaze data: it reads the signal forward and backward [@R1]. Its input has each of ten gaze features three times: the value, a mask (measured or filled) and the time gap since the last measurement.
 
 ![Flow diagram from left to right. Pupil and gaze curves with grey gaps are turned into three rows: filled values, a zero-one mask, and time since the last sample. Two stacks of Mamba-2 layers read them forward and backward. Pooling and a final layer output low or high load.](mambagaze/pipeline)
 Caption: MambaGaze turns gaze data into values, masks and time gaps, and reads them in both directions.
 
 The paper tests ten models (seven in the table) on new people: 20 from CLARE and 15 from CL-Drive. The first four come from the CLARE and CL-Drive papers: a Transformer and three convolutional networks. The last three are state space models.
 
-Unlike the accuracies above, the score is macro-F1, the mean of the F1 scores for low load (ratings 1 to 4) and high load (ratings 5 to 9). F1 combines precision and recall (100% is perfect). A model that always gives the same answer gets at most 50%: its F1 for the other answer is 0.
+Unlike the accuracies above, the score is macro-F1, the mean of the F1 scores for low load (ratings 1 to 4) and high load (ratings 5 to 9). F1 is high when the model finds most cases of a class (recall) and is usually right when it names that class (precision). A model that always gives the same answer gets at most 50%, because its F1 for the other answer is 0.
 
 Table: MambaGaze has the highest macro-F1 averaged over CLARE and CL-Drive (new people, gaze data only, in percent; standard deviation over people: 5.0 to 11.4 points).
 | Model | CLARE | CL-Drive | Average |
@@ -1619,15 +1619,15 @@ Table: MambaGaze has the highest macro-F1 averaged over CLARE and CL-Drive (new 
 | Mamba-2, one-way | 58.3 | 47.0 | 52.7 |
 |> MambaGaze | **59.2** | 51.5 | **55.3** |
 
-On CL-Drive, the CNN is highest (54.6%). On CLARE, MambaGaze has 44.7% with filled values only and 59.2% with masks and time gaps too. The time gaps alone reach 54.2%, so the missing samples (from blinks, looking away and tracking failures) carry information about the load.
+On CL-Drive, the CNN is highest (54.6%). On CLARE, MambaGaze has 44.7% with filled values only and 59.2% with masks and time gaps too. The time gaps alone reach 54.2%, so the missing samples (from blinks, a covered eye and tracking failures) carry information about the load.
 
 ### How do you test a workload model on new people? {#evaluation Evaluation}
 
-Split the data by person. If windows of the same person are in both the training and the test data, the model can recognize the person, and the score is higher than for a new person [@R48]. In the CLARE paper, a Transformer on gaze data has an accuracy of 74.7% in 10-fold cross-validation and 65.9% when each test person is new (leave-one-subject-out) [@R2].
+Split the data by person. If windows of the same person are in both the training and the test data, the model can recognize the person, and the score is higher than for a new person [@R48]. In the CLARE paper, a Transformer on gaze data has an accuracy of 74.7% in 10-fold cross-validation, which splits the data into ten parts without separating the people. The same Transformer has 65.9% in leave-one-subject-out cross-validation, which tests on one person and trains on all others, once for each person [@R2].
 
 1. Use leave-one-subject-out or grouped cross-validation (groups of new people), and name the split in the report.
-2. Choose thresholds, features and normalization with the training people only, except each person's resting baseline.
-3. Report macro-F1 or balanced accuracy and AUC (how well scores rank high above low load) beside accuracy. Workload labels are often uneven, and a model that always answers with the larger class has a high accuracy.
+2. Choose thresholds, features and normalization with the training people only. From a test person, use only the recording at rest, as the baseline.
+3. Report macro-F1 or balanced accuracy (the average share of right answers per class) and AUC (how well the scores rank high load above low load) beside accuracy. Workload labels are often uneven, and a model that always answers with the larger class has a high accuracy.
 4. Give the spread over people as well as the mean.
 5. Compare with two simple models: always the larger class, and a random forest on window averages.
 6. State what the label is. A rating, a task level and a performance score are three different targets.
@@ -1637,9 +1637,9 @@ Split the data by person. If windows of the same person are in both the training
 
 1. Choose the label: a rating every few seconds, a NASA-TLX score after each block, or the task level.
 2. Keep the light constant, or record it. Record each person at rest for a baseline.
-3. Save the raw samples with time stamps and the validity codes of the tracker.
+3. Save the raw samples with time stamps and the validity codes of the tracker, which mark samples without a detected eye.
 4. Mark missing samples, then trim the edges of each blink.
-5. Save a mask and the time since the last measured sample. Fill only short gaps for the features in step 8, and all gaps for a sequence model, for example with the last value.
+5. Save a mask and the time since the last measured sample. Fill only short gaps for the features in step 8, and all gaps for a sequence model (a network that reads the samples in order), for example with the last value.
 6. Subtract the pupil baseline of each person. Subtracting is safer than dividing, because a blink during the baseline distorts a ratio more than a difference [@R28].
 7. Cut windows that match the label interval, for example 10 seconds.
 8. Compute pupil, fixation, saccade, blink and entropy features. Use one algorithm to find the fixations and saccades in all recordings, and name it in the report. In a test of ten algorithms, the durations depended strongly on the algorithm, and with moving pictures the algorithms were barely better than chance [@R56].
@@ -1648,7 +1648,7 @@ Split the data by person. If windows of the same person are in both the training
 
 ### Steps 4 to 8 for the pupil in Python
 
-The code reads two files with the columns `time` (seconds) and `pupil` (millimeters, 0 when missing): a recording at rest and one of the task. The result has one row for each window of 10 seconds. `measured` is the share of samples that are left after the blinks are cut out.
+The code reads two files with the columns `time` (seconds) and `pupil` (millimeters, 0 when missing): a recording at rest and one of the task. Most rows in the gaze files of CLARE and CL-Drive are empty: [drop these rows](https://amirmousavi.info/research/clare-cl-drive-datasets#files) first. The result has one row for each window of 10 seconds. `measured` is the share of samples that are left after the blinks are cut out.
 
 ```python
 import pandas as pd
@@ -1669,8 +1669,8 @@ def load(path, edge=3):
 rest, task = load("rest.csv"), load("task.csv")
 # Step 6: subtract the pupil size at rest
 task["pupil"] -= rest["pupil"][rest["mask"] == 1].median()
-# Step 7: windows of 10 seconds
-task["window"] = (task["time"] // 10).astype(int)
+# Step 7: windows of 10 seconds, counted from the first time stamp
+task["window"] = ((task["time"] - task["time"].iloc[0]).round(3) // 10).astype(int)
 # Step 8: features of the measured samples
 good = task["pupil"].where(task["mask"] == 1)
 table = good.groupby(task["window"]).agg(["mean", "max", "std"])
@@ -1685,13 +1685,13 @@ PupEyes [@R51] and pymovements [@R50] are open Python packages for pupil and eye
 ### Common questions {#questions}
 
 ### Can eye tracking measure mental workload?
-Yes, as an estimate. Pupil size, fixations, saccades and blinks change with workload, and pupil diameter is the most consistent of them [@R16]. The accuracy is lower for people the model has not seen, so check how a study was tested.
+Yes, as an estimate. Pupil size, fixations, saccades and blinks change with workload, and pupil size is the most consistent of them [@R16]. The accuracy is lower for people the model has not seen, so check how a study was tested.
 
 ### Does the pupil get bigger with cognitive load?
-In most studies, yes. The pupil grew with the difficulty of a calculation as early as 1964 [@R24]. Light, near objects and arousal also change it, so keep the light constant and use a baseline for each person.
+In most studies, yes. An experiment showed this as early as 1964: the pupil grew with the difficulty of a calculation [@R24]. Light, near objects and arousal also change it, so keep the light constant and use a baseline for each person.
 
 ### Does the pupil keep growing with more load?
-No. When people memorize digits, the pupil grows with each digit up to a limit, nine digits in one study and 13 in another, and then it narrows [@R57]. A smaller pupil at a high task level can therefore be a sign of overload. Record how well the person does the task as well.
+No. When people memorize digits, the pupil grows with each digit up to a limit, nine digits in one study and 13 in another, and then it narrows [@R57]. A smaller pupil at a high task level can therefore be a sign of overload. Also record how well the person does the task.
 
 ### Does the blink rate go up or down with workload?
 It mostly goes down in visual tasks. It can go up when attention turns inward, for example while a person holds items in memory [@R16]: in an n-back memory test with 21 students, blinks became more frequent with load [@R52]. For drivers the results are mixed [@R18].
@@ -1700,10 +1700,10 @@ It mostly goes down in visual tasks. It can go up when attention turns inward, f
 Gaze entropy is a number for how hard it is to predict where a person looks, computed with Shannon's formula for uncertainty [@R33; @R64]. Stationary gaze entropy uses the share of fixations in each cell of a grid over the scene: it is low when the eyes stay on a few places. Gaze transition entropy uses the chance of each jump from one cell to another: it is low when the eyes follow a fixed order [@R33]. Workload can lower or raise gaze entropy: a memory task lowered the stationary entropy of most drivers [@R33; @R63], and harder exercises in simulated surgery raised gaze entropy in a study of 18 trainee surgeons [@R65].
 
 ### Can workload be detected in real time?
-Yes, once per window. A model that reads 10 seconds of data answers every 10 seconds, plus the computing time. MambaGaze needs 28 to 37 milliseconds per window on small NVIDIA Jetson Orin computers [@R1].
+Yes, once per window. A model that reads windows of 10 seconds gives one answer every 10 seconds. Each answer comes after a short computing time: MambaGaze needs 28 to 37 milliseconds per window on small NVIDIA Jetson Orin computers [@R1].
 
 ### How fast must an eye tracker be?
-It depends on the measure. CLARE and CL-Drive record pupil size and gaze 50 times per second (50 Hz) [@R2; @R3], and ADABase records at 250 Hz [@R5]. A study of microsaccades used 500 Hz, because the shortest ones that it counted last 6 milliseconds, which is three samples [@R19].
+It depends on the measure. CLARE and CL-Drive record pupil size and gaze 50 times per second (50 Hz) [@R2; @R3], and ADABase records at 250 Hz [@R5]. A study of microsaccades used 500 Hz and counted only those that last at least 6 milliseconds, which is three samples [@R19].
 
 ### How are fixations and saccades found in gaze data?
 A program sorts the gaze samples by speed or by place. With a velocity threshold, for example 45 degrees of eye rotation per second, faster samples belong to a saccade and slower ones to a fixation. With a dispersion threshold, samples that stay in a small area for a minimum time form a fixation. The choice changes the result: in the same recordings of people looking at photos, the velocity method found 827 fixations (114 milliseconds on average) and the dispersion method 242 (399 milliseconds); two experts marked 380 and 369 by hand [@R56].
@@ -1740,7 +1740,7 @@ On new people in CLARE, accuracy is about the same. A Transformer reaches 65.9% 
 [R27]: Mathôt S. *Pupillometry: Psychology, Physiology, and Function*. Journal of Cognition, 2018. https://doi.org/10.5334/joc.18
 [R28]: Mathôt S, Fabius J, Van Heusden E, Van der Stigchel S. *Safe and sensible preprocessing and baseline correction of pupil-size data*. Behavior Research Methods, 2018. https://doi.org/10.3758/s13428-017-1007-2
 [R29]: Kret ME, Sjak-Shie EE. *Preprocessing pupil size data: Guidelines and code*. Behavior Research Methods, 2018. https://doi.org/10.3758/s13428-018-1075-y
-[R30]: Duchowski AT, Krejtz K, Krejtz I, et al. *The Index of Pupillary Activity*. CHI, 2018. https://doi.org/10.1145/3173574.3173856
+[R30]: Duchowski AT, Krejtz K, Krejtz I, et al. *The Index of Pupillary Activity: Measuring Cognitive Load vis-à-vis Task Difficulty with Pupil Oscillation*. CHI, 2018. https://doi.org/10.1145/3173574.3173856
 [R31]: Duchowski AT, Krejtz K, Gehrer NA, Bafna T, Bækgaard P. *The Low/High Index of Pupillary Activity*. CHI, 2020. https://doi.org/10.1145/3313831.3376394
 [R32]: Pfleging B, Fekety DK, Schmidt A, Kun AL. *A Model Relating Pupil Diameter to Mental Workload and Lighting Conditions*. CHI, 2016. https://doi.org/10.1145/2858036.2858117
 [R33]: Goodridge CM, Gonçalves RC, Arabian A, et al. *Gaze entropy metrics for mental workload estimation are heterogenous during hands-off level 2 automation*. Accident Analysis & Prevention, 2024. https://doi.org/10.1016/j.aap.2024.107560
@@ -1760,7 +1760,7 @@ On new people in CLARE, accuracy is about the same. A Transformer reaches 65.9% 
 [R55]: Vogels J, Demberg V, Kray J. *The Index of Cognitive Activity as a Measure of Cognitive Processing Load in Dual Task Settings*. Frontiers in Psychology, 2018. https://doi.org/10.3389/fpsyg.2018.02276
 [R56]: Andersson R, Larsson L, Holmqvist K, Stridh M, Nyström M. *One algorithm to rule them all? An evaluation and discussion of ten eye movement event-detection algorithms*. Behavior Research Methods, 2017. https://doi.org/10.3758/s13428-016-0738-9
 [R57]: van der Wel P, van Steenbergen H. *Pupil dilation as an index of effort in cognitive control tasks: A review*. Psychonomic Bulletin & Review, 2018. https://doi.org/10.3758/s13423-018-1432-y
-[R58]: Wang S, Liu J, Wang W, Qu J, Liu H. *CL-AeroEye: A Four-Stage Cognitive-Load Eye-Tracking Dataset of Pupil and Saccade Signals*. IEEE DataPort, 2026. https://doi.org/10.21227/dzq5-vf32
+[R58]: Wang S, Liu J, Wang W, Qu J, Liu H. *CL-AeroEye: A Four-Stage Cognitive-Load Eye-Tracking Dataset of Pupil and Saccade Signals in a Simulated Aviation Multi-Parameter Monitoring Task*. IEEE DataPort, 2026. https://doi.org/10.21227/dzq5-vf32
 [R59]: Pillai P, Ramakrishnan P, Balasingam B, Biondi F. *Response Time and Eye Tracking Datasets for Activities Demanding Varying Cognitive Load in a Driving Simulator*. Mendeley Data, 2022. https://doi.org/10.17632/nmnfjry6vb.1
 [R60]: Barras M, Booth L. *Multimodal Cognitive Workload n-back Task, 4 Difficulties*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds007169.v1.0.5
 [R61]: Wang B, Liu Y, Newman B, et al. *GazeMind: A Gaze-Guided LLM Agent for Personalized Cognitive Load Assessment*. arXiv, 2026. https://arxiv.org/abs/2605.05790
@@ -1768,7 +1768,7 @@ On new people in CLARE, accuracy is about the same. A Transformer reaches 65.9% 
 [R63]: Bakhchina A, Arutyunova K, Burashnikov E, et al. *Discriminative Capabilities of Eye Gaze Measures for Cognitive Load Evaluation in a Driving Simulation Task*. Journal of Eye Movement Research, 2026. https://doi.org/10.3390/jemr19010001
 [R64]: Shiferaw B, Downey L, Crewther D. *A review of gaze entropy as a measure of visual scanning efficiency*. Neuroscience & Biobehavioral Reviews, 2019. https://doi.org/10.1016/j.neubiorev.2018.12.007
 [R65]: Di Stasi LL, Diaz-Piedra C, Rieiro H, et al. *Gaze entropy reflects surgical task load*. Surgical Endoscopy, 2016. https://doi.org/10.1007/s00464-016-4851-8
-[R66]: Pavlov YG. *Cognitive overload and rest dataset. Simultaneous EEG + PPG + ECG + eye-tracking*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds008302.v1.0.4
+[R66]: Pavlov YG, Kasanov D, Zaitseva AI, Kotyusov AI. *Cognitive overload and rest dataset. Simultaneous EEG + PPG + ECG + eye-tracking*. OpenNeuro, 2026. https://doi.org/10.18112/openneuro.ds008302.v1.0.4
 [R67]: Booth L, Mehmood A, Zeinali M. *Benchmarking Multimodal Workload Classification: Effects of Modality, Validation Protocol, and Segmentation Contrast on an Open Graded-Arithmetic Dataset*. Bioengineering 13(7):820, 2026. https://doi.org/10.3390/bioengineering13070820
 
 ## Working memory for egocentric visual assistants
