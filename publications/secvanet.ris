@@ -1,0 +1,21 @@
+TY  - CONF
+AU  - Mousavi, Seyed Amir
+AU  - Sirjani, Mohammad Sadegh
+AU  - Razavi, Seyyed Javad Bozorg Zadeh
+AU  - Nikooghadam, Morteza
+TI  - SecVanet: provably secure authentication protocol for sending emergency events in VANET
+T2  - 2023 14th International Conference on Information and Knowledge Technology (IKT)
+PY  - 2023
+DA  - 2023/12/26
+SP  - 86
+EP  - 91
+PB  - IEEE
+DO  - 10.1109/IKT62039.2023.10433027
+UR  - https://doi.org/10.1109/IKT62039.2023.10433027
+KW  - VANET
+KW  - Authentication protocol
+KW  - Vehicular networks
+KW  - Scyther
+KW  - Network security
+AB  - Recently, the number of accidents resulting in irreparable damages like death has risen due to the increased number of vehicles worldwide. Vehicular ad hoc network (VANET) is a new technology for enhancing road safety, reducing traffic load, and providing emergency services. Vehicles can send warnings in a network to announce accidents and seek help from emergency vehicles. Security and privacy are now significant concerns in developing vehicular ad hoc networks despite the many advantages of VANET. The communication channel in this network is public and insecure, so there is concern about eavesdropping, message manipulation, and impersonation, which creates significant risks. For this reason, a safe and efficient protocol is proposed in this article to ensure data security in VANET. The security of the proposed protocol has been proven by the Scyther tool. The security analysis performed on the protocol also shows that the proposed protocol is resistant to many attacks and meets various security requirements. We also evaluated the performance of the proposed protocol in terms of computational complexity and showed that the proposed scheme has less computational complexity than similar schemes.
+ER  - 

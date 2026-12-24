@@ -1,0 +1,22 @@
+TY  - CONF
+AU  - Sirjani, Mohammad Sadegh
+AU  - Ahmad, Mohammad
+AU  - Mousavi, Amir
+AU  - Nourbakhsh, Erfan
+AU  - Nguyen, Khoa
+TI  - Optimizing Task Scheduling in Fog Computing with Deadline Awareness
+T2  - 2026 IEEE 2nd International Conference on Secure IoT, Assured and Trusted Computing (SATC)
+PY  - 2026
+DA  - 2026/03/24
+SP  - 1
+EP  - 5
+PB  - IEEE
+DO  - 10.1109/SATC69565.2026.11542230
+UR  - https://doi.org/10.1109/SATC69565.2026.11542230
+KW  - Fog computing
+KW  - Task scheduling
+KW  - Internet of Things
+KW  - Golden Eagle Optimization
+KW  - Reinforcement learning
+AB  - The rise of Internet of Things (IoT) devices has led to the development of numerous time-sensitive applications that require quick responses and low latency. Fog computing has emerged as a solution for processing these IoT applications, but it faces challenges such as resource allocation and job scheduling. Therefore, it is crucial to determine how to assign and schedule tasks on Fog nodes. This work aims to schedule tasks in IoT while minimizing the total energy consumption of nodes and enhancing the Quality of Service (QoS) requirements of IoT tasks, taking into account task deadlines. This paper classifies Fog nodes into two categories based on their traffic level: low and high. It schedules short-deadline tasks on low-traffic nodes using an Improved Golden Eagle Optimization (IGEO) algorithm, an enhancement that utilizes genetic operators for discretization. Long-deadline tasks are processed on high-traffic nodes using reinforcement learning (RL). This combined approach is called the Reinforcement Improved Golden Eagle Optimization (RIGEO) algorithm. Experimental results demonstrate that RIGEO achieves up to a 29% reduction in energy consumption, up to an 86% improvement in response time, and up to a 19% reduction in deadline violations compared to state-of-the-art algorithms.
+ER  - 

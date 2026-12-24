@@ -137,7 +137,7 @@ for (const b of all('[aria-controls^=abstract]')) {
   panel.addEventListener('beforematch', () => show(true));
 }
 
-// BibTeX copy
+// Copy buttons: BibTeX files, references and DOI links
 for (const b of all('[data-bib]')) b.onclick = async () => {
   const text = fetch(b.dataset.bib).then((r) => (r.ok ? r.text() : Promise.reject()));
   try {
@@ -145,6 +145,13 @@ for (const b of all('[data-bib]')) b.onclick = async () => {
     else await navigator.clipboard.writeText(await text);
     toast('BibTeX copied');
   } catch { toast('Could not copy. Opening the file instead.', true); location.href = b.dataset.bib; }
+};
+for (const b of all('[data-copy]')) b.onclick = async () => {
+  const text = b.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(text.startsWith('https') ? 'DOI link copied' : 'Reference copied');
+  } catch { toast('Could not copy. Please select the text.', true); }
 };
 
 // Publications page: search and filter

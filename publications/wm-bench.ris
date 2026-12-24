@@ -1,0 +1,18 @@
+TY  - JOUR
+AU  - Mousavi, Amir
+AU  - Neely, Leslie
+AU  - Davis, John
+AU  - Quarles, John
+TI  - WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants
+T2  - arXiv preprint arXiv:2611.38397
+PY  - 2026
+DA  - 2026/11/28
+DO  - 10.48550/arXiv.2611.38397
+UR  - https://doi.org/10.48550/arXiv.2611.38397
+KW  - Working memory
+KW  - Egocentric vision
+KW  - Vision-language models
+KW  - Benchmark
+KW  - Smart glasses
+AB  - Egocentric visual assistants must keep information about previously observed objects accessible while new observations arrive under limited working-memory capacity. An object's relevance may become clear only during a later action. A vision-language model (VLM) reports object names; working memory retains some, long-term memory retrieves older names, and a reader uses the current frame and available names to predict the next object. End-to-end accuracy cannot identify where needed information was lost. We introduce WM-Bench, a benchmark that separates these stages using fixed VLM name streams. It evaluates 54 memory policies on 101 held-out egocentric recordings (11.55 hours), reserving future-action annotations for independent scoring and offline reference policies. Policies include conventional caches, cognitively inspired implementations, and proxies for published memory systems, with separate behavioral tests. With seven stored names, selecting the first reported name per frame improves retention by 15.9 percentage points over the same least-recently-used cache without selection; retrieval raises availability by 20.5 points. Where the current frame's name report omits the target, a list built from future actions improves next-object prediction within three guesses by 34.7 points over an unrelated list. A deployable policy combining selective admission with recency and frequency improves by 6.0 points over first-in-first-out memory. WM-Bench distinguishes what is reported, retained, retrieved, and used.
+ER  - 

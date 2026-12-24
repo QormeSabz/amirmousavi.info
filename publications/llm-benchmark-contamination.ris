@@ -1,0 +1,24 @@
+TY  - CONF
+AU  - Nourbakhsh, Erfan
+AU  - Sirjani, Mohammad Sadegh
+AU  - Mousavi, Amir
+AU  - Nguyen, Khoa
+AU  - Quarles, John
+AU  - Xie, Mimi
+AU  - Slavin, Rocky
+TI  - Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods
+T2  - Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM)
+PY  - 2026
+DA  - 2026/07/04
+SP  - 518
+EP  - 539
+PB  - Association for Computational Linguistics
+DO  - 10.18653/v1/2026.gem-main.50
+UR  - https://doi.org/10.18653/v1/2026.gem-main.50
+KW  - Large language models
+KW  - Benchmark contamination
+KW  - Data leakage
+KW  - Evaluation
+KW  - Systematic review
+AB  - Large Language Models (LLMs) are trained on web-scale corpora, increasing the risk that benchmark test data appears in training sets and inflates reported performance. We present a systematic literature review of 55 studies on LLM benchmark contamination through late 2025. Our contributions are: (1) a four-tier contamination taxonomy (Exact, Syntactic, Semantic, Task-Level; T1–T4); (2) a comparative analysis of five detection families (string-matching, likelihood-based, membership inference, LLM-prompted detection, and benchmark auditing), including access assumptions and failure modes; (3) a synthesis of contamination evidence on MMLU, GSM8K, HumanEval, and HellaSwag by measurement construct; (4) a comparative evaluation of mitigation strategies across lifecycle points, access assumptions, and evidence maturity; and (5) a Contamination Transparency Card (CTC) framework for future releases. Across studies, no detection method is consistently reliable across contamination tiers, model-access settings, and training stages. We identify instruction tuning as a persistent blind spot, note that RL/post-training contamination auditing is only beginning to mature, and report inflation estimates spanning roughly 6%–40% under benchmark- and setting-dependent assumptions.
+ER  - 

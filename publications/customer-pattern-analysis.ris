@@ -1,0 +1,19 @@
+TY  - CONF
+AU  - Sirjani, Mohammad Sadegh
+AU  - Mousavi, Seyed Amir
+AU  - Sadeghi, Mostafa
+TI  - Data Mining and Cloud Computing for Customer Pattern Analysis and Value Maximization
+T2  - 2024 10th International Conference on Artificial Intelligence and Robotics (QICAR)
+PY  - 2024
+DA  - 2024/02/29
+SP  - 339
+EP  - 344
+PB  - IEEE
+DO  - 10.1109/QICAR61538.2024.10496623
+UR  - https://doi.org/10.1109/QICAR61538.2024.10496623
+KW  - Data mining
+KW  - Cloud computing
+KW  - Customer life cycle value
+KW  - Clustering
+AB  - In the contemporary business landscape, companies are seeking efficient methods to analyze customer behavior and extract actionable insights to foster customer relationships and drive business growth. This paper presents a novel approach that combines the strengths of cloud computing, software engineering, and data mining techniques to analyze customer patterns and optimize the value of the customer life cycle. By employing data mining techniques, including clustering, classification, association analysis, and predictive modeling, businesses can identify customer patterns and behaviors. Through the extensive analysis of customer data, organizations can uncover concealed patterns, preferences, and trends, which facilitate informed decisions regarding customer acquisition, retention, upselling, and personalized marketing strategies, ultimately maximizing the value of the customer life cycle. The integration of cloud computing, software engineering, and data mining enables businesses to leverage advanced analytics and extract valuable insights from customer data. This approach enables organizations to gain a comprehensive understanding of customer patterns and behaviors, thereby facilitating targeted marketing campaigns, personalized customer experiences, and improved customer satisfaction.
+ER  - 
