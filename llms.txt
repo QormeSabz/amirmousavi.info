@@ -2,7 +2,7 @@
 > Amir Mousavi, PhD candidate at UT San Antonio, estimates cognitive load via ECG and eye gaze data and studies memory for smart glasses and AR app testing.
 
 ## Publications
-- [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench): WM-Bench tests 54 rules for what egocentric visual assistants keep in working memory. A small memory holds more needed objects if it selects what enters.
+- [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench): WM-Bench tests 54 rules for what egocentric visual assistants keep in working memory. A small memory can hold more needed objects if it selects what enters.
 - [Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods](https://amirmousavi.info/publications/llm-benchmark-contamination): A review of 55 studies on LLM benchmark contamination: test questions leak into training data, and no detection method is reliable in every setting.
 - [CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment](https://amirmousavi.info/publications/cogadapt): CogAdapt adapts a hospital ECG model to estimate cognitive load from wearable ECG. On new people, macro-F1 is 0.626 in multitasking and 0.768 in driving.
 - [MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data](https://amirmousavi.info/publications/mambagaze): MambaGaze estimates cognitive load (mental workload) from eye gaze. Marking missing samples raises macro-F1 on new people in one dataset from 44.7% to 59.2%.
@@ -17,7 +17,7 @@
 ## Research guides
 - [Cognitive load from ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg): Heart rate usually rises and most HRV measures fall with cognitive load. Compare 31 public ECG and PPG datasets, six methods and tests on new people.
 - [How to estimate mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data): Pupil size rises with mental workload in most studies. Compare eye-tracking measures, 14 public datasets, handling of missing gaze data and tests on new people.
-- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory keeps more needed objects when it selects what enters.
+- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory can keep more needed objects if it selects what enters.
 - [How to test augmented reality (AR) apps](https://amirmousavi.info/research/augmented-reality-app-testing): How to test AR apps with recorded ARCore sessions, ARKit replay and simulators: a checklist, 16 tools compared, ten steps for Android and 97 public recordings.
 - [CLARE and CL-Drive datasets for cognitive load: files, tests and results](https://amirmousavi.info/research/clare-cl-drive-datasets): CLARE (24 people, multitasking) and CL-Drive (21 people, driving): heart (ECG), brain (EEG), skin (EDA) and eye-gaze data with a load rating every 10 seconds.
 
