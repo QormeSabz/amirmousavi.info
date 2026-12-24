@@ -22,6 +22,10 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 
 ### Memory for visual assistants
 - [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory)
+- [Working memory in large language models and vision-language models](https://amirmousavi.info/research/working-memory-language-models)
+- [How smart glasses memory works: what AI assistants keep](https://amirmousavi.info/research/smart-glasses-memory)
+- [Streaming video understanding: memory benchmarks and results](https://amirmousavi.info/research/streaming-video-memory)
+- [Egocentric video benchmarks and datasets, compared by task](https://amirmousavi.info/research/egocentric-video-benchmarks)
 
 ## Papers
 - [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench). arXiv preprint, 2026.

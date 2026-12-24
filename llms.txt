@@ -29,6 +29,10 @@
 - [VR testing: how to test virtual reality apps and their GUI](https://amirmousavi.info/research/vr-testing): VR testing for app makers: limits from Meta and Google, 13 simulators and test tools, a Unity test to copy, and eleven research tools compared.
 - [Testing AR and VR apps: methods, tools and test cases](https://amirmousavi.info/research/ar-vr-testing): How to test AR, VR and mixed reality apps: simulators, replay and automation tools for nine platforms, 24 test cases to copy, and what research found.
 - [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory): Compare 18 benchmarks and 6 video datasets for egocentric memory. An assistant's small working memory can keep more needed objects if it selects what enters.
+- [Working memory in large language models and vision-language models](https://amirmousavi.info/research/working-memory-language-models): Working memory tests for LLMs and VLMs: 30 published results, 13 benchmarks, and an n-back test in Python. 18 LLMs tracked 3 to 7 updates in 31.7% of cases.
+- [How smart glasses memory works: what AI assistants keep](https://amirmousavi.info/research/smart-glasses-memory): What AI glasses remember in December 2026: six products compared, storage for a day of video, and how soon people return to an object, from 50,647 returns.
+- [Streaming video understanding: memory benchmarks and results](https://amirmousavi.info/research/streaming-video-memory): Compare 24 streaming video benchmarks and eight memory methods. With only its latest five frames, a model scored 8.5 of 100 on events 30 seconds back.
+- [Egocentric video benchmarks and datasets, compared by task](https://amirmousavi.info/research/egocentric-video-benchmarks): Compare 60 egocentric video benchmarks and datasets by task, size, sensors and license, from 5.8 hours of toy assembly to 100,405 hours of factory work.
 
 ## Pages
 - [Home](https://amirmousavi.info/)

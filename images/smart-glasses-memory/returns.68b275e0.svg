@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Arial,Liberation Sans,Roboto,sans-serif" fill="#252b32">
+<title>Share of returns to an object that a memory of the most recent objects covers</title>
+<rect width="640" height="440" fill="#fff"/>
+<text x="20" y="32" font-size="19" font-weight="bold">Seven recent objects cover most returns, but few late ones</text>
+<text x="20" y="58" font-size="14" fill="#59616b">Share of returns to an object that is still in memory</text>
+<line x1="62" x2="470" y1="372.0" y2="372.0" stroke="#e3e6ea"/><text x="54" y="377.0" font-size="13" fill="#59616b" text-anchor="end">0%</text>
+<line x1="62" x2="470" y1="300.0" y2="300.0" stroke="#e3e6ea"/><text x="54" y="305.0" font-size="13" fill="#59616b" text-anchor="end">25%</text>
+<line x1="62" x2="470" y1="228.0" y2="228.0" stroke="#e3e6ea"/><text x="54" y="233.0" font-size="13" fill="#59616b" text-anchor="end">50%</text>
+<line x1="62" x2="470" y1="156.0" y2="156.0" stroke="#e3e6ea"/><text x="54" y="161.0" font-size="13" fill="#59616b" text-anchor="end">75%</text>
+<line x1="62" x2="470" y1="84.0" y2="84.0" stroke="#e3e6ea"/><text x="54" y="89.0" font-size="13" fill="#59616b" text-anchor="end">100%</text>
+<line x1="146.4" x2="146.4" y1="84" y2="372" stroke="#c3d3ea" stroke-width="2"/>
+<text x="62.0" y="392" font-size="13" fill="#59616b" text-anchor="middle">1</text>
+<text x="146.4" y="392" font-size="13" fill="#59616b" text-anchor="middle">7</text>
+<text x="188.6" y="392" font-size="13" fill="#59616b" text-anchor="middle">10</text>
+<text x="259.0" y="392" font-size="13" fill="#59616b" text-anchor="middle">15</text>
+<text x="329.3" y="392" font-size="13" fill="#59616b" text-anchor="middle">20</text>
+<text x="399.7" y="392" font-size="13" fill="#59616b" text-anchor="middle">25</text>
+<text x="470.0" y="392" font-size="13" fill="#59616b" text-anchor="middle">30</text>
+<text x="266" y="418" font-size="14" fill="#59616b" text-anchor="middle">Number of objects kept (the most recent different ones)</text>
+<polyline points="62.0,372.0 76.1,315.8 90.1,262.3 104.2,223.4 118.3,197.8 132.3,179.6 146.4,166.9 160.5,157.4 174.6,150.5 188.6,144.8 202.7,140.2 216.8,136.4 230.8,133.0 244.9,129.8 259.0,126.9 273.0,124.3 287.1,122.0 301.2,119.7 315.2,118.0 329.3,116.0 343.4,114.2 357.4,112.5 371.5,110.8 385.6,109.3 399.7,107.9 413.7,106.5 427.8,105.3 441.9,104.2 455.9,103.0 470.0,101.9" fill="none" stroke="#59616b" stroke-width="2.5"/>
+<polyline points="62.0,372.0 76.1,268.3 90.1,218.5 104.2,192.0 118.3,175.9 132.3,163.8 146.4,154.0 160.5,146.2 174.6,139.9 188.6,133.8 202.7,128.9 216.8,124.9 230.8,121.2 244.9,117.4 259.0,114.2 273.0,111.1 287.1,108.2 301.2,105.6 315.2,103.6 329.3,101.6 343.4,99.8 357.4,98.4 371.5,97.0 385.6,95.5 399.7,94.4 413.7,93.2 427.8,92.1 441.9,91.2 455.9,90.3 470.0,89.5" fill="none" stroke="#2459a6" stroke-width="2.5"/>
+<polyline points="62.0,372.0 76.1,370.6 90.1,367.1 104.2,361.6 118.3,354.1 132.3,344.4 146.4,331.7 160.5,317.3 174.6,302.3 188.6,284.7 202.7,268.9 216.8,254.2 230.8,239.8 244.9,225.7 259.0,212.7 273.0,199.5 287.1,186.8 301.2,176.4 315.2,168.1 329.3,159.5 343.4,152.3 357.4,145.3 371.5,139.3 385.6,133.5 399.7,128.9 413.7,123.2 427.8,118.3 441.9,114.2 455.9,110.8 470.0,107.9" fill="none" stroke="#2459a6" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="146.4" cy="154.0" r="4.5" fill="#2459a6"/><text x="137.4" y="146.0" font-size="14" font-weight="bold" fill="#2459a6" text-anchor="end">75.7%</text>
+<circle cx="146.4" cy="166.9" r="4.5" fill="#59616b"/><text x="156.4" y="186.9" font-size="14" font-weight="bold" fill="#59616b" text-anchor="start">71.2%</text>
+<circle cx="146.4" cy="331.7" r="4.5" fill="#2459a6"/><text x="138.4" y="322.7" font-size="14" font-weight="bold" fill="#2459a6" text-anchor="end">14.0%</text>
+<text x="482" y="80" font-size="14" fill="#2459a6" font-weight="bold">EPIC-KITCHENS</text>
+<text x="482" y="97" font-size="14" fill="#2459a6">all returns, 98.1%</text>
+<text x="482" y="118" font-size="14" fill="#59616b" font-weight="bold">HD-EPIC</text>
+<text x="482" y="135" font-size="14" fill="#59616b">all returns, 93.8%</text>
+<text x="482" y="156" font-size="14" fill="#2459a6" font-weight="bold">EPIC-KITCHENS</text>
+<text x="482" y="173" font-size="14" fill="#2459a6">only returns after</text>
+<text x="482" y="190" font-size="14" fill="#2459a6">more than a minute,</text>
+<text x="482" y="207" font-size="14" fill="#2459a6">91.7% (dashed)</text>
+</svg>

@@ -4,7 +4,7 @@ Amir Mousavi (also spelled Amir Moosavi) is a Ph.D. candidate in Computer Scienc
 
 In the Ph.D., Amir studies when smart glasses should help a person who is learning a hands-on task. One part is about predicting cognitive load, also called mental workload: how hard the person is thinking. CogAdapt estimates cognitive load from ECG, the electrical signal of the heart, with a foundation model that learned from hospital recordings. MambaGaze estimates mental workload from eye gaze data. Both were tested on new people in two public cognitive load datasets, CLARE and CL-Drive.
 
-Another part of the Ph.D. asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods.
+Another part of the Ph.D. asks what smart glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods.
 
 The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
 
@@ -143,7 +143,7 @@ Caption: Irrelevant names weaken a good list, although the right object stays in
 
 ### How does WM-Bench differ from other memory benchmarks? {#comparison Comparison}
 
-Seven of the nine other benchmarks below give every method the same input and include plain caches. WM-Bench adds matched caches and a test of the predicted behavior. The guide to [working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory) describes more datasets and benchmarks.
+Seven of the nine other benchmarks below give every method the same input and include plain caches. WM-Bench adds matched caches and a test of the predicted behavior. The guide to [working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory) describes more datasets and benchmarks, and two more guides compare [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks) and [memory in streaming video](https://amirmousavi.info/research/streaming-video-memory).
 
 Table: WM-Bench covers all six properties in full. The ratings come from the WM-Bench paper, and n/a means that the property does not apply.
 | Setting | Benchmark | Same input for all | Held names scored | Perception told apart from memory | Plain caches compared | Matched caches | Predicted behavior tested |
@@ -170,7 +170,7 @@ Table: WM-Bench covers all six properties in full. The ratings come from the WM-
 ### Questions and answers {#questions Questions}
 
 ### What is WM-Bench?
-WM-Bench is a benchmark for the working memory of egocentric visual assistants, such as those on smart glasses. It replays the object names from a vision-language model through 54 memory policies on 101 recordings and scores what is named, kept, retrieved and used. WM stands for working memory. Other projects with similar names test world models, watermarks in images or window managers for Linux.
+WM-Bench is a benchmark for the working memory of egocentric visual assistants, such as those on [smart glasses with a memory](https://amirmousavi.info/research/smart-glasses-memory). It replays the object names from a vision-language model through 54 memory policies on 101 recordings and scores what is named, kept, retrieved and used. WM stands for working memory. Other projects with similar names test world models, watermarks in images or window managers for Linux.
 
 ### How does WM-Bench differ from EgoStream?
 WM-Bench looks into the memory, and [EgoStream](https://coai-iplab.github.io/EgoStream/) asks questions. WM-Bench checks every second which needed object names the memory holds, and scores naming, keeping, retrieving and using them one by one. EgoStream has 2,245 questions about earlier video, for seven kinds of memory, and repeats them after set delays. Use WM-Bench to choose what a small memory keeps, and EgoStream to see how recall fades with time.
@@ -5548,7 +5548,7 @@ A list of names can help or hurt the reader. WM-Bench measures how often the rea
 
 ### Which datasets and benchmarks test egocentric memory? {#datasets Datasets}
 
-The data comes in two forms: collections of egocentric video, filmed by a camera on the wearer, and benchmarks that add memory tasks to such video.
+The data comes in two forms: collections of egocentric video, filmed by a camera on the wearer, and benchmarks that add memory tasks to such video. The guide to [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks) compares 60 of them, also for tasks other than memory.
 
 Table: Ego4D covers daily life in nine countries, EPIC-KITCHENS-100 and HD-EPIC cover cooking in detail, and EgoLife follows six people for a week.
 | Video collection | Year | Size | Content and labels |
@@ -5588,7 +5588,7 @@ The [comparison on the WM-Bench page](https://amirmousavi.info/publications/wm-b
 
 ### How do vision-language models remember streaming video? {#methods Methods}
 
-Vision-language models keep only a limited part of the video. A stream can run without end, and a model that keeps every frame needs more and more time and memory [@S67]. Seven families of methods limit what is kept.
+Vision-language models keep only a limited part of the video. A stream can run without end, and a model that keeps every frame needs more and more time and memory [@S67]. Seven families of methods limit what is kept. The guide to [streaming video memory](https://amirmousavi.info/research/streaming-video-memory) compares benchmarks and scores of such methods.
 
 Table: Methods differ in where the memory sits, inside the model or outside, and in what it holds.
 | Family | Idea | Examples |
@@ -5658,13 +5658,13 @@ Five rules keep the comparison fair:
 Working memory is small and always at hand, while long-term memory stores much more and has to be searched. For a language model, the context window (the text and images that it can read at once) is the closest match to working memory. On the 101 recordings of WM-Bench, retrieval from long-term memory raised the share of all needed objects available from 0.170 to 0.375 for a seven-name FIFO working memory [@S1].
 
 ### Do large language models have a working memory?
-Only in a loose sense: the context window works like one, but the model keeps nothing from one request to the next [@S71]. Huang and co-authors told 17 models to think of a number from one to ten and asked, in separate conversations, whether it was one, two and so on. Most models said no almost every time, as if they had no number in mind [@S81]. Models also confuse old values with new ones: the more often a text changed the value of an entry, the less often they returned the last value, and most errors were old values [@S82].
+Only in a loose sense, as the guide to [working memory in LLMs](https://amirmousavi.info/research/working-memory-language-models) shows: the context window works like one, but the model keeps nothing from one request to the next [@S71]. Huang and co-authors told 17 models to think of a number from one to ten and asked, in separate conversations, whether it was one, two and so on. Most models said no almost every time, as if they had no number in mind [@S81]. Models also confuse old values with new ones: the more often a text changed the value of an entry, the less often they returned the last value, and most errors were old values [@S82].
 
 ### Is episodic memory the same as working memory?
 No. Episodic memory is about past events: what happened, where and when [@S51]. Ego4D tests it with questions about the wearer's own earlier video [@S2]. Working memory is what the assistant holds now for the current task.
 
 ### Can smart glasses remember where I left my keys?
-Partly. In research, EMQA asks an assistant where an object was last seen [@S61], and OSNOM tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
+Partly. The guide to [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory) shows what products keep today. In research, EMQA asks an assistant where an object was last seen [@S61], and OSNOM tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
 
 ### Why does an assistant not store everything?
 Space is limited, and a model makes poorer use of a list that contains many irrelevant names. WM-Bench built a good list of seven names from the user's future actions. With this list, the share of test moments at which the reader found the next object within three guesses was 0.388. After irrelevant names had filled the list to 192, the share was 0.085 [@S1].
@@ -5745,4 +5745,1154 @@ Use WM-Bench to see what a small memory keeps [@S1], and EgoStream to see how re
 [S82]: Wang C, Sun JV. *Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length*. COLM, 322-349, 2026. https://arxiv.org/abs/2506.08184
 [S83]: Chhikara P, Khant D, Aryan S, Singh T, Yadav D. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. ECAI, 2993-3000, 2025. https://arxiv.org/abs/2504.19413
 [S84]: Latimer C, Boschi N, Neeser A, et al. *Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects*. ACL System Demonstrations, 275-285, 2026. https://aclanthology.org/2026.acl-demo.27/
+
+## Working memory in large language models and vision-language models
+https://amirmousavi.info/research/working-memory-language-models
+
+Working memory in large language models (LLMs) is the information that a model keeps ready and updates while it works on a task. A working memory benchmark measures how well the model does this when lists grow or values change. Models repeat long lists better than people: in one study, all ten LLMs repeated twenty digits without an error, while people managed 6.89 digits on average [@S50]. Models do worse when values change. After three to seven updates to a number, eighteen LLMs gave the right value in 31.7% of cases when they had to answer at once, and in 88.0% when they could write out the steps [@S19]. For vision-language models (VLMs), which also read images, the same task often becomes harder when its items arrive as pictures [@S22; @S26].
+
+### What is working memory in a language model? {#definition Definition}
+
+Working memory in a language model is the information that the model holds and changes during one task. The term comes from psychology. Baddeley and Hitch used it in 1974 for a system that keeps information in mind while a person thinks [@S2]. In a model, no single part has this job, so papers use the term for different things. The table separates six of them. A token is a piece of text, about a word or a part of a word.
+
+Table: In a model, the context window comes closest to a working memory. The other parts hold something else, or keep it for a shorter or longer time.
+| Term | What it holds | How long | What limits it |
+|:--|:--|:--|:--|
+| Human working memory | three to five chunks, which are groups of items remembered as one unit [@S4] | up to about 30 seconds in the memory stages that the benchmark EgoStream uses [@S6] | number of chunks |
+| Context window | all text that the model can refer to, its own answer included [@S7] | one request, or a conversation that is sent again each time | a maximum number of tokens, 1 million in most Claude models [@S7] |
+| Attention | nothing: it is the step that mixes the stored values and favors those that match the current token [@S8] | one computing step | similar items that compete [@S15] |
+| Key-value cache | the numbers computed for each token already read | as long as the server keeps them, by default 5 minutes in the prompt cache of Claude [@S10] | hardware memory: 180 GB for a 30-billion-parameter model with 128 texts of 1,024 tokens [@S9] |
+| External memory of an agent | notes, records or past events outside the model [@S11] | until the program deletes them | what the search brings back |
+| Weights | knowledge and skills from training [@S11] | until the next training | fixed while the model answers |
+
+The makers of models use the comparison too. The documentation of Claude, the LLM family of Anthropic, calls the context window a "working memory" for the model [@S7]. The framework CoALA, which describes language agents, puts working memory outside the model: a store with the information for the current decision, which lasts from one model call to the next. Each call sees only a part of this store [@S11]. For assistants that see through a camera, the guide to [egocentric working memory](https://amirmousavi.info/research/egocentric-working-memory#definition) explains the same terms with objects and places.
+
+### How is the working memory of language models tested? {#tests Tests}
+
+> Researchers give models the tests that psychologists give people, then compare the scores.
+
+The studies on this page use six kinds of test.
+
+- **Span.** The model repeats a list, forward or backward. In an operation span or a reading span, it also solves a small problem between the items.
+- **N-back.** Letters arrive one at a time. The model says whether the current letter equals the one n steps earlier, or names that earlier letter.
+- **Binding.** The model reads pairs, such as a name and its value, and returns the partner of one item. The result is a number of pairs, given in the [answers below](#questions).
+- **Change detection and delayed recall.** The model sees an object, then other images. It reports the object, or says whether a later object has the same category or place.
+- **State tracking.** Values or places change step by step, and the model gives the final state.
+- **Multitasking.** The model follows two streams at once, such as two videos side by side.
+
+### Where do models beat people, and where do they fall behind?
+
+Table: Models lead at repeating long lists. People lead at reversing short lists, at rejecting wrong matches and at all tasks with images or video. Scores are shares from 0 to 1 or percentages of correct answers unless the row says otherwise. Each row compares models and people on the task of one paper, so rows from different papers do not form a ranking. The human values in the rows of Llama 3.1 70B are rough estimates that the authors derived from earlier studies.
+| Task | Load | Model | Model score | Human score |
+|:--|:--|:--|---|---|
+| Digit span, forward (longest list, in digits) [@S50] | lists of up to 20 digits | each of 10 LLMs | **20** | 6.89 |
+| Digit span, forward [@S14] | 50 digits | Llama 3.1 70B | **1.00** | 0.00 |
+| Digit span, forward [@S17] | 9 digits | mean of 54 open models | **0.750** | 0.327 |
+| Digit span, backward [@S14] | 15 digits | Llama 3.1 70B | **0.83** | 0.00 |
+| Digit span, backward [@S17] | 3 digits | mean of 54 open models | 0.611 | **0.961** |
+| Operation span [@S14] | sums between items | Llama 3.1 70B | **0.99** | 0.53 |
+| Operation span [@S17] | equations between items | mean of 54 open models | 0.582 | **0.763** |
+| Reading span [@S14] | sentences between items | Llama 3.1 70B | **0.94** | 0.48 |
+| N-back [@S14] | 3-back | Llama 3.1 70B | **0.82** | 0.75 |
+| N-back, false alarms (lower is better) [@S17] | 2-back | mean of 54 open models | 0.328 | **0.071** |
+| Box search, text (0 to 1) [@S26] | 12 boxes | GPT-5 | **1.000** | 0.970 |
+| Box search, images (0 to 1) [@S26] | 12 boxes | Gemini 3 Pro | 0.793 | **0.957** |
+| Recall an object's category [@S24] | unrelated images in between | GPT-4o | 88.33% | **92.50%** |
+| Recall an object's place [@S24] | unrelated images in between | GPT-4o | 94.33% | **100.00%** |
+| Tell whether two objects share a category [@S24] | unrelated images in between | GPT-4o | 91.04% | **97.50%** |
+| Tell whether two objects share a place [@S24] | unrelated images in between | GPT-4o | 77.63% | **90.00%** |
+| Tell what happened in one of two videos [@S25] | shown side by side | Gemini 3.1 Pro | 62.50% | **89.58%** |
+| ^ | the videos swap sides ten times | Gemini 3.1 Pro | 37.50% | **81.25%** |
+| Track counts, places and attributes in video [@S28] | 834 clips | Gemini 3.1 Pro | 44.4% | **90.5%** |
+
+Forward and backward span show the pattern best. A model can copy a list from its context, so length costs it little. Reversing the list needs work on every item, and the 54 open models scored only 0.611 on average with three digits [@S17]. The two studies of operation span disagree. All six models of the first one, with 7 to 72 billion parameters, passed the estimated human score [@S14]. The second one averages over models from 0.36 to 141 billion parameters and uses measured human data [@S17].
+
+In the box search, the player opens boxes one at a time to find hidden objects and should not open a box again without need. Models and people both saw the list of earlier moves, so this test measures the use of the information more than its storage [@S26].
+
+### How does the score fall when the load grows?
+
+Table: Models lose accuracy when they look further back, read their own mistakes, track more changing values or get images instead of text. Each row compares two conditions of one paper. D-prime compares hits with false alarms: 0 is guessing, and higher is better.
+| Task | Model | Measure | Easier condition | Score | Harder condition | Score |
+|:--|:--|:--|:--|---|:--|---|
+| Name the letter n back [@S12] | Llama 3.1 70B | accuracy | 1-back | 1.00 | 3-back | 0.93 |
+| ^ | Qwen 1.5 14B | accuracy | 1-back | 1.00 | 3-back | 0.08 |
+| Name the letter 4 back [@S15] | Qwen 3.5 27B | accuracy | sees correct earlier answers | 0.99 | sees its own earlier answers | 0.84 |
+| ^ | Gemma 3 27B | accuracy | sees correct earlier answers | 0.93 | sees its own earlier answers | 0.08 |
+| Detect a match n back [@S16] | Qwen 2.5 14B | d-prime | 1-back | 4.28 | 6-back | 1.15 |
+| Running total [@S19] | 18 LLMs | accuracy | 1 calculation | 84.9% | 3 to 7 updates | 31.7% |
+| ^ | 18 LLMs | accuracy | 3 to 7 updates, steps written out | 88.0% | 3 to 7 updates, answer at once | 31.7% |
+| Last value of overwritten entries [@S21] | Llama 4 Maverick | accuracy | 2 entries tracked | almost 100% | 46 entries tracked | below 5% |
+| Shell game, three cups [@S22] | GPT-4o with written steps | accuracy | moves as text | 98.2% | moves as images | 36.6% |
+| ^ | Claude 3.7 Sonnet with written steps | accuracy | moves as text | 100.0% | moves as images | 77.4% |
+| Box search, 12 boxes [@S26] | GPT-5 | score, 0 to 1 | text | 1.000 | images | 0.631 |
+
+In the shell game, a ball lies under one of three cups that change places, so guessing gives 33.3% [@S22]. Some models that reason before they answer solved the version with images: Gemini 2.5 Pro and Claude 4.5 Opus reached 100%, while Gemini 2.5 Flash stayed at 42.0% [@S22].
+
+Video remains hard. In VET-Bench, clips show identical cups or cards that swap five times, and Gemini 3 Pro found the right one of three in 36.4% of 500 clips. A version of the open model Molmo2, trained to write down the path of the object before it answers, reached 91.4% [@S27]. In VSTAT, the test with 834 clips in the first table, always giving the most frequent answer would score 37.8%, not far below the 44.4% of Gemini 3.1 Pro [@S28].
+
+![Line chart of the share of letters recalled correctly by eight language models. All reach 1.00 in the 1-back task. In the 2-back and 3-back tasks: Llama 3.1 70B 0.99 and 0.93, Qwen 2 72B 0.81 and 0.84, GPT-3.5 Turbo 0.51 and 0.43, Gemma 2 27B 0.57 and 0.36, Qwen 1.5 32B 0.14 and 0.22, Gemma 2 9B 0.15 and 0.20, Llama 3.1 8B 0.14 and 0.17, Qwen 1.5 14B 0.09 and 0.08.](working-memory-language-models/n-back-models)
+Caption: One more step back separates the models. Each model named the letter n steps back in sequences of 24 letters, with fifty sequences per task. Drawn from Table 1 of Hu and Lewis [@S12].
+
+### Does a low n-back score mean a small memory? {#meaning What a score means}
+
+Not always: a model can fail an n-back test for three other reasons, and studies have measured each of them.
+
+**The model does another task.** Hu and Lewis found that the weakest models compared letters at a different distance than the instruction asked, even after examples. Middling models started correctly and then drifted to another distance. The authors conclude that low scores come at least partly from a poor understanding of the task [@S12].
+
+**The model's own mistakes mislead it.** Xiong and co-authors tested each model twice on sequences of fifty letters. When the context showed the correct earlier answers, Gemma 3 27B reached a 4-back accuracy of 0.93. When it showed the model's own earlier answers, the accuracy was 0.08 [@S15].
+
+**Similar letters compete.** A lure is a letter that matches a wrong position, for example one or three steps back in a 2-back test. Gong studied fifteen LLMs. In the 2-back test, the largest of them, Qwen 2.5 14B, reported a match on 63% of these lures and on 1% of the other letters without a match. Gong concludes that LLMs find the right position, but that nearby items disturb the reading of it [@S16].
+
+A useful report therefore states three things besides n: whether the model saw its own answers, how many lures the sequence had, and whether the model kept to the instructed n.
+
+### Which benchmarks test the memory of assistants and agents? {#benchmarks Benchmarks}
+
+> Most memory benchmarks for assistants feed in a long history and then ask questions about it.
+
+Table: Thirteen benchmarks differ in what goes in and in what they score. Most of them score the final answer, and WM-Bench, in the last row, scores each step of the memory.
+| Input | Benchmark | What goes in | What is asked | What is scored |
+|:--|:--|:--|:--|:--|
+| Text | LongMemEval [@S40] | chat histories of about 115,000 tokens or more | 500 questions on five abilities, such as updated facts | answers |
+| ^ | MemoryAgentBench [@S42] | long texts, fed in pieces | finding facts, learning from examples, forgetting old facts | answers |
+| ^ | BEAM [@S43] | 100 conversations of up to 10 million tokens | 2,000 questions | answers |
+| ^ | LoCoMo-Plus [@S44] | long conversations with unstated goals and values | replies that must respect them | agreement with the earlier hints |
+| Text and images | LoCoMo [@S39] | 50 conversations of about 300 turns, some with images | facts, summaries of events, next replies | answers, summaries and replies |
+| ^ | LongMemEval-V2 [@S41] | up to 500 records of web tasks | 451 questions on the websites and their workflows | answers |
+| ^ | MemLens [@S45] | conversations of 32,000 to 256,000 tokens | 789 questions on five abilities | answers |
+| ^ | MemEye [@S46] | 221 sessions with 438 images | 371 questions, each with and without choices | answers |
+| Robot or game | FindingDory [@S47] | video of a robot in simulated homes | 60 kinds of navigation tasks | whether the robot reaches the right target |
+| ^ | EMemBench [@S48] | the agent's own path through a game | questions built from that path | answers |
+| Video | M3Eval [@S25] | several clips at once or in turn | 2,403 questions | answers, compared with people |
+| ^ | EgoStream [@S6] | first-person video | 2,245 questions, repeated after set delays | answers by delay |
+|> ^ | [WM-Bench](https://amirmousavi.info/publications/wm-bench) [@S1] | object names from 101 first-person recordings | which names a small memory keeps | naming, holding, retrieval and use, one by one |
+
+Two further benchmarks give models and people the same tasks from psychology. WorM has ten working memory tasks for neural networks that are trained on them [@S49]. Wang and co-authors ran ten memory tasks, n-back and digit span among them, with ten LLMs and 100 people and published the human data [@S50].
+
+The benchmarks for assistants show how far recall drops: on LongMemEval, LLMs with long context windows and commercial assistants lost 30% accuracy when the facts were spread over many chats [@S40]. Images add a second problem. In MemLens, two leading models fell below 2% on the questions that need a picture once the pictures were removed [@S45]. A memory that stores only the text of a chat cannot answer them.
+
+The [list of egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks) gives sizes and download terms. The guide to [memory for smart glasses](https://amirmousavi.info/research/smart-glasses-memory) describes systems that people can wear.
+
+### Why is a long context window not a working memory? {#context Context window}
+
+A long context window stores more text, but it does not make the model use the right part of it. Studies have measured four effects.
+
+**Position.** GPT-3.5 Turbo answered questions from twenty documents, one of which held the answer. It was right in 75.8% of cases when this document came first, in 53.8% when it came tenth and in 63.2% when it came last. Without any documents it reached 56.1% [@S29].
+
+**Different words.** In NoLiMa, the question and the passage with the answer share almost no words. At 32,000 tokens, eleven of thirteen models scored below half of their own result on short texts. GPT-4o fell from 99.3% to 69.7% [@S30].
+
+**Distractors.** In the benchmark RULER, Yi-34B looked for a value in a text of 256,000 tokens. Its score dropped by 40 points when the text was full of similar, irrelevant entries [@S31]. A single irrelevant sentence can do harm too. Shi and co-authors added different ones to simple math problems, and the two OpenAI models code-davinci-002 and text-davinci-003 solved fewer than 30% of the problems no matter which sentence was added [@S32].
+
+**Interference from old values.** Wang and Sun updated the same entries again and again and asked for the last value. Each doubling of the number of updates cost about the same amount of accuracy. Larger models resisted better (p = 0.005), and the length of the context window made no significant difference (p = 0.886) [@S21].
+
+The documentation of Claude gives the same warning: as the number of tokens grows, accuracy and recall fall, which it calls context rot [@S7].
+
+### How do systems give a model a working memory? {#systems Systems}
+
+Systems put a small, managed memory between the long history and the model. These systems differ in what they keep and in what the memory costs.
+
+Table: Each way of keeping memory short trades detail, extra calls or training for a shorter input. The results come from different tasks and show what each system gained over its own baseline.
+| Way | Example | What stays in front of the model | Measured result | Cost |
+|:--|:--|:--|:--|:--|
+|> Fixed list of items | [WM-Bench](https://amirmousavi.info/publications/wm-bench#admission) [@S1] | seven object names | still holds 0.369 of the objects that were named and are needed, instead of 0.210, when only the first name of each frame may enter | the other names leave the list |
+| Summaries of finished steps | HiAgent [@S36] | current steps and one summary per finished subgoal | success 42% instead of 21% on five agent tasks | the details of a finished step have to be fetched when the model needs them |
+| Memory that is overwritten | MemAgent [@S34] | 1,024 tokens of notes and the next 5,000 tokens of text | loses less than 10% from 8,000 to 3.5 million tokens | training, and one model call per piece of text |
+| ^ | MEM1 [@S35] | one internal state, rewritten each turn | uses 3.7 times less memory than Qwen 2.5 14B on tasks with 16 questions each | training by reinforcement learning |
+| Paging to a long-term store | MemGPT [@S33] | instructions, key facts and recent messages | GPT-4 answers 92.5% of questions on old chats, instead of 32.1% with only a summary of them | function calls to save and search |
+| Learned memory tokens | gist tokens [@S37] | a few trained tokens in place of a prompt | prompts up to 26 times shorter | training of the model |
+| ^ | Recurrent Memory Transformer [@S38] | memory tokens handed from one text segment to the next | beats the earlier Transformer-XL at copying and reversing sequences that span many segments | training of the model |
+
+MemGPT shows how paging works. The model is warned when the window is, for example, 70% full, so that it can save key facts. When the window is full, the system moves out older messages, for example half a window of them, and leaves a summary [@S33]. For video, the choice is what to keep from each frame, and the guide to [memory for streaming video](https://amirmousavi.info/research/streaming-video-memory) covers these methods.
+
+### How does WM-Bench measure the working memory of a visual assistant? {#wm-bench WM-Bench}
+
+[WM-Bench](https://amirmousavi.info/publications/wm-bench) by Mousavi and co-authors looks inside the memory and scores every stage on its own [@S1]. The assistant sees through a camera that its user wears. A VLM names the objects in the video, a store with seven names keeps some of them, an archive can bring back others, and a second model call uses the list to guess the next object. The benchmark replays the same recorded names to 54 memory policies, the rules for what enters and what leaves. An object counts as needed when it was used before and is used again in the next five actions that start within thirty seconds.
+
+Facts:
+67.6% | of the needed objects had been named but were gone from a seven-name memory that drops the oldest name first
+0.210 to 0.369 | share of the named and needed objects still held, when a memory that drops the least recently used name admits only the first name of each frame
+0.170 to 0.375 | share of all needed objects available, when an archive returns up to seven older names to the oldest-first memory
+0.388 to 0.085 | share of moments at which one of three guesses names the next object, when a seven-name list that contains it is filled up with irrelevant names to 192
+
+The first three results come from 101 recordings and describe the memory. The last one describes the model that reads the list, at 3,536 moments when the VLM had not named the right object in the current picture. The right name stays in the longer list, and the model still overlooks it more often. The guide to egocentric working memory lists the [steps to evaluate such a memory](https://amirmousavi.info/research/egocentric-working-memory#evaluate).
+
+### How can you run an n-back test on your own model? {#code N-back in Python}
+
+This Python program builds the letter sequences, asks a function for each answer and computes hits, false alarms and d-prime. Each sequence has 24 letters and eight matches, the numbers that Hu and Lewis used [@S12]. It needs only the standard library.
+
+```python
+import random
+from statistics import NormalDist
+
+LETTERS = "BCDFGHJKLMNPQRSTVWXYZ"
+
+def make_sequence(n, length=24, matches=8, rng=random):
+    """Letters with exactly `matches` places that repeat the letter n steps back."""
+    hits = set(rng.sample(range(n, length), matches))
+    seq = []
+    for i in range(length):
+        if i in hits:
+            seq.append(seq[i - n])
+        else:
+            seq.append(rng.choice([c for c in LETTERS if i < n or c != seq[i - n]]))
+    return seq
+
+def score(n, seqs, answers):
+    """Return hit rate, false-alarm rate and d-prime over all sequences."""
+    hit = miss = false = right = 0
+    for seq, ans in zip(seqs, answers):
+        for i in range(n, len(seq)):
+            if seq[i] == seq[i - n]:
+                hit, miss = hit + ans[i], miss + (not ans[i])
+            else:
+                false, right = false + ans[i], right + (not ans[i])
+    z = NormalDist().inv_cdf
+    d = z((hit + 0.5) / (hit + miss + 1)) - z((false + 0.5) / (false + right + 1))
+    return hit / (hit + miss), false / (false + right), d
+
+def perfect(n, seen):
+    return len(seen) > n and seen[-1] == seen[-1 - n]
+
+def coin(n, seen):
+    return random.random() < 0.5
+
+def run(name, model, n, trials=50):
+    seqs = [make_sequence(n) for _ in range(trials)]
+    answers = [[model(n, s[:i + 1]) for i in range(len(s))] for s in seqs]
+    h, f, d = score(n, seqs, answers)
+    print(f"{name:8} {n}-back  hits {h:.2f}  false alarms {f:.2f}  d' {d:5.2f}")
+
+if __name__ == "__main__":
+    random.seed(1)
+    for name, model in (("perfect", perfect), ("coin", coin)):
+        for n in (1, 2, 3):
+            run(name, model, n)
+```
+
+The output for two stand-in models, one that always knows the answer and one that says "match" at random:
+
+```
+perfect  1-back  hits 1.00  false alarms 0.00  d'  6.23
+perfect  2-back  hits 1.00  false alarms 0.00  d'  6.21
+perfect  3-back  hits 1.00  false alarms 0.00  d'  6.19
+coin     1-back  hits 0.49  false alarms 0.50  d' -0.03
+coin     2-back  hits 0.50  false alarms 0.49  d'  0.02
+coin     3-back  hits 0.53  false alarms 0.51  d'  0.05
+```
+
+The perfect model stops near 6.2 because the function `score` adds 0.5 to the counts, which keeps d-prime finite. Random answers give a d-prime near 0.
+
+To test a language model, replace `perfect` with a function that sends the letters in `seen` and the value of `n` to the model and returns `True` when it answers "match". Three settings change the result: [whether the model sees its own earlier answers](#meaning), the share of lures, and whether the model may write out its steps. Keep them fixed when you compare models. This program shows the model only the letters, and lures appear in its sequences only by chance. A stricter version asks for the letter itself: a random guess among the 21 letters is right about 5% of the time.
+
+### Questions and answers {#questions Questions}
+
+### Do large language models have a working memory?
+LLMs have something that acts like a working memory, without a separate part for it. The context window holds the material, and attention selects from it. Tests show limits that look human, such as errors that grow with n and confusion between similar items [@S15]. The causes differ: in people, items fade quickly, while a model can still read the whole text in its window [@S14].
+
+### Is the context window the same as working memory?
+No. The context window is a limit on length, and working memory is the ability to hold and update the right items. In one study of overwritten values, a longer window did not predict better recall of the current value [@S21].
+
+### How many items can a language model keep in mind?
+The number depends on the task. One study counted at how many pairs recall drops halfway to guessing. For 29 open models with up to 12 billion parameters, this happened at 3 to 24 pairs, and 24 was the most that the test could measure. The median was 3 for models trained with methods from before 2023 and 16 for newer ones [@S20]. A list that only has to be repeated can be far longer. People keep about three to five chunks [@S4], or about four colors in visual tests [@S5]. Miller's older estimate was seven, plus or minus two [@S3].
+
+### What is the n-back test for language models?
+It is a memory test in which letters arrive one by one and the model compares the current letter with the one n places earlier. Gong and co-authors gave it to ChatGPT in 2023 and proposed it as a benchmark for the working memory of LLMs [@S13]. Later studies ask the model to name the earlier letter, which shows whether it found the right position.
+
+### Which benchmark measures working memory in vision-language models?
+The choice depends on the part of memory that you want to test. M3Eval uses n-back, interference and divided attention with video clips [@S25]. VSTAT and VET-Bench follow objects and states through a video [@S28; @S27]. Liang and co-authors gave the same n-back test, on positions in a grid, as text and as images, and accuracy was higher with text [@S23]. WM-Bench measures what a visual assistant keeps in a small list while its user works [@S1].
+
+### How is working memory different from long-term memory in AI agents?
+Working memory holds what the agent uses in the current step, and long-term memory is stored outside the model and has to be searched first [@S11]. An agent can lose a fact in two ways: the fact was pushed out of the window, or the search did not bring it back. Benchmarks such as LongMemEval test both together through the final answer [@S40].
+
+### What is WM-Bench?
+WM-Bench is a benchmark for the working memory of assistants that see through a worn camera. It uses 101 recordings with 11.55 hours of video and tells whether a needed object was never named, dropped, not retrieved or overlooked [@S1]. Other projects with similar names test world models or watermarks.
+
+### Sources {#sources}
+
+[S1]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
+[S2]: Baddeley AD, Hitch G. *Working Memory*. Psychology of Learning and Motivation, 47-89, 1974. https://doi.org/10.1016/S0079-7421(08)60452-1
+[S3]: Miller GA. *The magical number seven, plus or minus two: Some limits on our capacity for processing information*. Psychological Review 63(2), 81-97, 1956. https://doi.org/10.1037/h0043158
+[S4]: Cowan N. *The magical number 4 in short-term memory: A reconsideration of mental storage capacity*. Behavioral and Brain Sciences 24(1), 87-114, 2001. https://doi.org/10.1017/S0140525X01003922
+[S5]: Luck SJ, Vogel EK. *The capacity of visual working memory for features and conjunctions*. Nature 390(6657), 279-281, 1997. https://doi.org/10.1038/36846
+[S6]: Forte R, Lando G, Furnari A. *EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision*. NeurIPS, 2026. https://arxiv.org/abs/2605.31557
+[S7]: Anthropic. *Context windows*. Claude documentation, opened December 24, 2026. https://platform.claude.com/docs/en/build-with-claude/context-windows
+[S8]: Vaswani A, Shazeer N, Parmar N, et al. *Attention Is All You Need*. arXiv:1706.03762, 2017. https://doi.org/10.48550/arXiv.1706.03762
+[S9]: Zhang Z, Sheng Y, Zhou T, et al. *H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models*. arXiv:2306.14048, 2023. https://doi.org/10.48550/arXiv.2306.14048
+[S10]: Anthropic. *Prompt caching*. Claude documentation, opened December 24, 2026. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+[S11]: Sumers TR, Yao S, Narasimhan K, Griffiths TL. *Cognitive Architectures for Language Agents*. arXiv:2309.02427, 2023. https://arxiv.org/abs/2309.02427
+[S12]: Hu X, Lewis RL. *Do Language Models Understand the Cognitive Tasks Given to Them? Investigations with the N-Back Paradigm*. Findings of ACL, 2665-2677, 2025. https://doi.org/10.18653/v1/2025.findings-acl.136
+[S13]: Gong D, Wan X, Wang D. *Working Memory Capacity of ChatGPT: An Empirical Study*. AAAI 38(9), 10048-10056, 2024. https://doi.org/10.1609/aaai.v38i9.28868
+[S14]: De Langis K, Park JI, Hu B, et al. *Strong Memory, Weak Control: An Empirical Study of Executive Functioning in LLMs*. EACL, 5971-5986, 2026. https://doi.org/10.18653/v1/2026.eacl-long.281
+[S15]: Xiong HD, Ji-An L, Huang J, et al. *In-context superposition: human-like working memory interference in large language models*. COLM, 2026. https://doi.org/10.48550/arXiv.2604.09670
+[S16]: Gong D. *Language Models Share a Readout Bottleneck in Working Memory*. arXiv:2610.21176, 2026. https://doi.org/10.48550/arXiv.2610.21176
+[S17]: Hou D, Jiang L, Lin F, Yamada KD. *CogBattery: Human-Referenced Evaluation of Cognitive Task Behavior and Structure in Language Models*. arXiv:2607.24999, 2026. https://doi.org/10.48550/arXiv.2607.24999
+[S19]: Hou D, Jiang L, Li D, et al. *WMIP: A Working-Memory-Inspired Programmable Probe of Cumulative State Tracking in Large Language Models*. arXiv:2603.27343, 2026. https://doi.org/10.48550/arXiv.2603.27343
+[S20]: Ravulapalli MVS, Chadha SS. *In-Context Binding Capacity in Language Models*. arXiv:2609.30634, 2026. https://doi.org/10.48550/arXiv.2609.30634
+[S21]: Wang C, Sun JV. *Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length*. COLM, 322-349, 2026. https://doi.org/10.52202/087202-0012
+[S22]: Cohen V, Mooney R. *MET-Bench: Multimodal Entity Tracking for Evaluating the Limitations of Vision-Language and Reasoning Models*. ICML, 2026. https://doi.org/10.48550/arXiv.2502.10886
+[S23]: Liang S, Zhu H, Wang W, Zhou D. *Can Vision Replace Text in Working Memory? Evidence from Spatial n-Back in Vision-Language Models*. arXiv:2602.04355, 2026. https://arxiv.org/abs/2602.04355
+[S24]: Weng Z, Gomez L, Webb TW, Bashivan P. *Caption This, Reason That: VLMs Caught in the Middle*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2505.21538
+[S25]: Huang J, Liu R, Sun S, et al. *M3Eval: Multi-Modal Memory Evaluation through Cognitively-Grounded Video Tasks*. arXiv:2606.05008, 2026. https://arxiv.org/abs/2606.05008
+[S26]: Haznitrama FG, Ardi FR, Oh A. *A Neuropsychologically Grounded Evaluation of LLM Cognitive Abilities*. arXiv:2603.02540, 2026. https://doi.org/10.48550/arXiv.2603.02540
+[S27]: Liu T, Lee WS. *Can Vision-Language Models Solve the Shell Game?* EMNLP, 45198-45221, 2026. https://doi.org/10.18653/2026.emnlp-main.1987
+[S28]: Yu S, Ma N, Huang P, et al. *Benchmarking Visual State Tracking in Multimodal Video Understanding*. arXiv:2606.03920, 2026. https://doi.org/10.48550/arXiv.2606.03920
+[S29]: Liu NF, Lin K, Hewitt J, et al. *Lost in the Middle: How Language Models Use Long Contexts*. Transactions of the ACL 12, 157-173, 2024. https://doi.org/10.1162/tacl_a_00638
+[S30]: Modarressi A, Deilamsalehy H, Dernoncourt F, et al. *NoLiMa: Long-Context Evaluation Beyond Literal Matching*. ICML, 2025. https://doi.org/10.48550/arXiv.2502.05167
+[S31]: Hsieh CP, Sun S, Kriman S, et al. *RULER: What's the Real Context Size of Your Long-Context Language Models?* COLM, 2024. https://doi.org/10.48550/arXiv.2404.06654
+[S32]: Shi F, Chen X, Misra K, et al. *Large Language Models Can Be Easily Distracted by Irrelevant Context*. ICML, 2023. https://doi.org/10.48550/arXiv.2302.00093
+[S33]: Packer C, Wooders S, Lin K, et al. *MemGPT: Towards LLMs as Operating Systems*. arXiv:2310.08560, 2023. https://doi.org/10.48550/arXiv.2310.08560
+[S34]: Yu H, Chen T, Feng J, et al. *MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent*. ICLR, 2026. https://doi.org/10.48550/arXiv.2507.02259
+[S35]: Zhou Z, Qu A, Wu Z, et al. *MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents*. arXiv:2506.15841, 2025. https://doi.org/10.48550/arXiv.2506.15841
+[S36]: Hu M, Chen T, Chen Q, et al. *HiAgent: Hierarchical Working Memory Management for Solving Long-Horizon Agent Tasks with Large Language Model*. ACL, 32779-32798, 2025. https://doi.org/10.18653/v1/2025.acl-long.1575
+[S37]: Mu J, Li XL, Goodman N. *Learning to Compress Prompts with Gist Tokens*. NeurIPS, 2023. https://doi.org/10.48550/arXiv.2304.08467
+[S38]: Bulatov A, Kuratov Y, Burtsev MS. *Recurrent Memory Transformer*. NeurIPS, 2022. https://doi.org/10.48550/arXiv.2207.06881
+[S39]: Maharana A, Lee DH, Tulyakov S, et al. *Evaluating Very Long-Term Conversational Memory of LLM Agents*. ACL, 13851-13870, 2024. https://doi.org/10.18653/v1/2024.acl-long.747
+[S40]: Wu D, Wang H, Yu W, et al. *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. ICLR, 2025. https://doi.org/10.48550/arXiv.2410.10813
+[S41]: Wu D, Ji Z, Kawatkar A, et al. *LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues*. arXiv:2605.12493, 2026. https://doi.org/10.48550/arXiv.2605.12493
+[S42]: Hu Y, Wang Y, McAuley J. *Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions*. arXiv:2507.05257, 2025. https://doi.org/10.48550/arXiv.2507.05257
+[S43]: Tavakoli M, Salemi A, Ye C, et al. *Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs*. arXiv:2510.27246, 2025. https://doi.org/10.48550/arXiv.2510.27246
+[S44]: Li Y, Guo W, Zhang L, et al. *Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents*. arXiv:2602.10715, 2026. https://doi.org/10.48550/arXiv.2602.10715
+[S45]: Ren X, Wang Z, Du Y, et al. *MemLens: Benchmarking Multimodal Long-Term Memory in Large Vision-Language Models*. arXiv:2605.14906, 2026. https://doi.org/10.48550/arXiv.2605.14906
+[S46]: Guo M, Jiao Q, Shi Z, et al. *MemEye: A Visual-Centric Evaluation Framework for Multimodal Agent Memory*. arXiv:2605.15128, 2026. https://doi.org/10.48550/arXiv.2605.15128
+[S47]: Yadav K, Ali Y, Gupta G, Gal Y, Kira Z. *FindingDory: A Benchmark to Evaluate Memory in Embodied Agents*. arXiv:2506.15635, 2025. https://doi.org/10.48550/arXiv.2506.15635
+[S48]: Li X, Zhu Z, Liu S, et al. *EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents*. Findings of EMNLP, 19163-19192, 2026. https://doi.org/10.18653/2026.findings-emnlp.905
+[S49]: Sikarwar A, Zhang M. *Decoding the Enigma: Benchmarking Humans and AIs on the Many Facets of Working Memory*. NeurIPS, 2023. https://arxiv.org/abs/2307.10768
+[S50]: Wang Q, Tomlin N, Hu M, Dillon B, Linzen T. *Simulating Human Memory with Language Models*. NeurIPS, 2026. https://doi.org/10.48550/arXiv.2605.25680
+
+## How smart glasses memory works: what AI assistants keep
+https://amirmousavi.info/research/smart-glasses-memory
+
+Smart glasses memory is what the AI assistant in a pair of glasses keeps after a conversation or a view has passed. In December 2026, products keep mainly words: transcripts, chats and notes that the wearer asks them to save. Some can note a parking place on request. To find keys that someone put down without a word, the glasses would have to watch through the camera and record where each object was last seen. The small battery cannot power that all day. Choosing what to keep is hard too. In kitchen videos, a list of the last seven objects covers 75.7% of all returns to an object, but only 14.0% of the returns after more than a minute (computed from EPIC-KITCHENS-100 [@S2]).
+
+### Which AI glasses have a memory, and what do they keep? {#products Products}
+> Six makers describe a memory in enough detail to compare what is kept, where it is and how to delete it.
+
+All six products keep words. Three of them also have a camera: Google's eyewear, VIVE Eagle and Halo. Google leaves the camera images out of the chat history [@S4]. Its glasses can help to look for misplaced keys through the camera at the moment of the search [@S7], which is different from remembering where the keys were. VIVE Eagle keeps memos, and the wearer can attach a picture to a memo in the app [@S13].
+
+Table: The six products keep transcripts, chats or notes, and the wearer can delete them in every case. The entries follow the makers' own pages, read in December 2026.
+| Product | What it keeps | Where | How to ask | How to delete |
+|:--|:--|:--|:--|:--|
+| Google eyewear with Gemini [@S4; @S5; @S6] | Chats with Gemini, without the camera images | Gemini History | Ask Gemini, which can use past conversations | One chat or all; automatic after 18 months unless changed |
+| HTC VIVE Eagle [@S12; @S13; @S14; @S15] | Memos on request: a parking place, a list, the content of a fridge | VIVE Connect app; backup in iCloud or Google Drive | "Do you remember...", "What's on my memory?" | Memory page of the app |
+| MIRA [@S16; @S17] | Transcripts of sessions that the wearer starts | Cloud account | "Hey Mira", or search in the app | Press and hold a session in the app |
+| MemoMind One [@S18; @S19; @S20; @S21] | Recordings of speech, and a journal and to-dos made from them | App account; cloud services from Microsoft and Alibaba | Memo AI+ searches meetings and conversations | One recording, or all memory data on the Privacy page |
+| Even Realities G2 [@S22] | Transcripts and summaries; past interactions if AI Memory is on | Servers in the Netherlands | "Hey Even" | Conversate Records in the app |
+| Brilliant Labs Halo [@S23] | Transcripts, summaries and memory records made from them | Encrypted cloud storage | Ask the assistant, Noa | Controls in the app, or a request to the maker |
+
+MIRA, MemoMind One and Even G2 have no camera [@S16; @S18; @S22]. They can bring back what someone said about the keys, but they cannot see where the keys lie. Memory can also cost extra: MemoMind sells its long-term memory in a plan for $19.99 a month [@S18].
+
+Four more offer or show parts of a memory:
+
+- **Meta** added reminders and a parking memory to its Ray-Ban glasses in 2024 [@S9]. In the Meta AI app, which goes with the glasses, users can tell the assistant to remember facts about them [@S11].
+- **Rokid** Glasses record meetings and turn them into transcripts and summaries in the phone app. Photos and videos move to the phone and are removed from the glasses during the import [@S25].
+- **RayNeo iO**, glasses without a camera, have a function called Lifelog. It captures sound all day, and AI turns it into to-dos and summaries [@S26].
+- **Google's Project Astra**, a research prototype, had up to 10 minutes of memory within a session in December 2024. It could also remember earlier conversations [@S8].
+
+### How much storage does a day of memory need? {#storage Storage}
+> A day of video takes tens of gigabytes. The same day as object names takes a few megabytes.
+
+Glasses can keep the same hour in several forms. The most complete one is video. A smaller one is a picture every second. Smaller still is an *embedding*, a list of numbers that describes a picture so that a computer can search for similar ones. Text is the smallest: a sentence for each action, or only the names of the objects.
+
+Table: Even the names of all objects in reach need only about one eight-thousandth of the space of video. Sizes are computed from the assumptions in the second column, which the text below explains, for one hour and for a day of 16 waking hours, with 1 GB as one billion bytes.
+| What is kept | Assumption | One hour | One day |
+|:--|:--|---|---|
+| Video | 1080p at 30 pictures per second, 8 megabits per second, the rate YouTube recommends for uploads [@S27] | 3.6 GB | 57.6 GB |
+| One picture per second | 66 KB each, the mean of 725,950 pictures from a camera worn on the body [@S28] | 238 MB | 3.8 GB |
+| One embedding per second | 768 numbers of 4 bytes, as in the image model CLIP ViT-L/14 [@S29] | 11 MB | 177 MB |
+| Names of all objects one could touch | 8.77 names per second from an AI model [@S1], 14.4 bytes each with the time | 453 KB | 7.3 MB |
+| One sentence per action | 59,454 sentences in 41 hours of video [@S3], 80.6 bytes each | 117 KB | 1.9 MB |
+| Names of objects in use | 2.13 names per second from the same model [@S1], 14.4 bytes each with the time | 110 KB | 1.8 MB |
+
+The rate of one picture per second is the one that the research system LightMem-Ego uses [@S30]. The two rates of names come from the benchmark WM-Bench, in which an AI model names the objects in videos from head-worn cameras [@S1]. The sizes of the text come from two public sets of kitchen videos, in which people described each action. A sentence in HD-EPIC has 80.6 bytes on average [@S3]. An object name in EPIC-KITCHENS-100 has 6.4 bytes [@S2], and the time adds 8.
+
+Rokid Glasses have 32 GB of built-in storage [@S25]. Video at this rate would fill it in less than nine hours. The text of a day, about 23,000 sentences, would fit more than 17,000 times. So space limits video and pictures, not text. The harder question for text is which line to bring back at the right moment.
+
+### How soon do people return to an object? {#returns Returns}
+> In cooking videos, half of the returns come within ten seconds, and almost one in four comes after more than a minute.
+
+An assistant should remember an object if its user is going to need it again. EPIC-KITCHENS-100 [@S2] and HD-EPIC [@S3], both filmed with head-worn cameras, show how soon that happens. Their annotations list each action with its start, its end and its objects. The numbers in this section are computed from those annotations.
+
+A *return* is counted when three things hold:
+
+1. The person used the object earlier in the same video.
+2. The person then used at least one different object.
+3. The person uses the first object again.
+
+A person uses an object when an annotated action names it. An action with several objects counts as several uses, in the order of the annotation. The waiting time runs from the end of the last use to the start of the new one. An object here is a kind of object: two spoons count as one "spoon". The count covers the 633 videos of EPIC-KITCHENS-100 with public annotations and all 156 videos of HD-EPIC. The HD-EPIC annotations are denser, with about 55 object uses per minute of video against 17, so the waits are shorter.
+
+Facts:
+50,647 | returns to an object in 633 videos of EPIC-KITCHENS-100
+9.7 s | median waiting time before a return
+23.4% | of returns come after more than a minute
+17 | different kinds of object in the median video of EPIC-KITCHENS-100
+
+Table: Most returns are quick, and a few recent objects cover them. Late returns need a far longer list. Computed from the public annotations of both data sets.
+| | Measure | EPIC-KITCHENS-100 | HD-EPIC |
+|:--|:--|---|---|
+| Waiting time | Returns counted | 50,647 | 116,056 |
+| ^ | Median wait | 9.7 s | 2.2 s |
+| ^ | After more than one minute | 23.4% | 13.2% |
+| ^ | After more than five minutes | 5.9% | 3.3% |
+| Returns to an object that is still on the list | Last 3 objects | 53.3% | 38.1% |
+| ^ | Last 7 objects | 75.7% | 71.2% |
+| ^ | Last 20 objects | 93.9% | 88.9% |
+| The same, only returns after more than a minute | Last 7 objects | 14.0% | 0.5% |
+| ^ | Last 20 objects | 73.8% | 21.9% |
+
+![Line chart of the share of returns to an object that is still in memory, for 1 to 30 objects kept. With seven objects the share is 75.7% in EPIC-KITCHENS-100 and 71.2% in HD-EPIC. With thirty it is 98.1% and 93.8%. A dashed line for returns after more than a minute in EPIC-KITCHENS-100 starts near zero, reaches 14.0% at seven objects and 91.7% at thirty.](smart-glasses-memory/returns)
+Caption: The first seven places in memory do most of the work, but not for late returns. The memory always holds the most recent different objects. Computed from the annotations of EPIC-KITCHENS-100 and HD-EPIC.
+
+The list in this count is perfect: it knows every object that was used and nothing else. A real assistant must first recognize the objects in the picture, and it also sees many that nobody uses. The shares are therefore an upper limit for a list that keeps only the most recent objects.
+
+The two kinds of return ask for two kinds of memory. A short list serves the task at hand, such as the knife put down ten seconds ago. The keys left in the hall this morning need the other kind, a long-term record with one line per object: what it is, where it was last seen and when.
+
+### Does it help to choose what enters the memory? {#selection Selection}
+> Yes, for a small memory. In two studies, an assistant that stored less but chose it well lost little or did better.
+
+WM-Bench, a benchmark by Mousavi and co-authors, tests small memories on 101 recordings from head-worn cameras. A vision-language model, which is an AI model that reads images and writes text, names the objects in view. A memory keeps some of the names. The test then checks whether it holds the needed objects: those that the user has used before and uses again in the next five actions, within thirty seconds [@S1].
+
+- **Ask for less.** On forty-nine recordings, the model was asked only for objects being handled or used, instead of every object one could touch. It then gave 2.13 names per second instead of 8.77. A memory for the latest seven names held 0.297 of the needed objects, against 0.149 before. In exchange, the share of needed objects that were named at all fell slightly, from 0.696 to 0.639 [@S1].
+- **Keep an archive.** On all 101 recordings, a memory for the latest seven names held 0.170 of the needed objects. When it could also bring back up to seven older names from an archive, the share was 0.375 [@S1].
+- **Hand over a short list.** The model also had to guess the object of the next action from the current picture and a list of remembered names. The test used moments at which the model's own report on the picture left this object out. With seven names chosen from the user's future actions, the object was among three guesses in 0.388 of the cases. When irrelevant names lengthened the list to 192, this fell to 0.085 [@S1].
+
+The best rule depends on the size. With room for 192 names, a memory of the most recently named objects kept more when it admitted every name than when it admitted only the first one for each picture [@S1].
+
+The page on [WM-Bench](https://amirmousavi.info/publications/wm-bench#results) gives all results with their conditions, and the guide to [egocentric working memory](https://amirmousavi.info/research/egocentric-working-memory#remember) explains the rules that decide which name goes when the memory is full.
+
+EgoTrigger, a study with authors at Google, chooses pictures instead of names. A small audio model listens for sounds of hands on objects, such as a drawer that opens, and only then does the camera take pictures. The authors simulated this on recorded videos by removing all other pictures. An AI model then answered questions about the videos [@S31].
+
+Table: Listening for hand sounds removes more than half of the pictures and costs about one to two points of accuracy. One picture every five seconds removes 79% and costs five to seven points. Accuracy is the share of questions answered correctly by the same AI model [@S31].
+| When the camera takes pictures | Pictures removed | 340 questions about hands and objects (HME-QA) | 1,071 questions on daily videos (QA-Ego4D) |
+|:--|---|---|---|
+| All the time | 0% | 77.3% | 41.1% |
+| After a hand sound, until a second has passed | 54% | 75.7% | 40.1% |
+| Every five seconds | 79% | 71.9% | 34.6% |
+
+Good answers also need the *latest* place of an object. The benchmark RePin asks 5,669 questions about objects in kitchen videos: which one was used, where it lies and in which direction. After a person moved the object, eight of nine AI models named its place 13 to 34 points less accurately. Six of the seven models that anyone can download named the old place more often than the new one [@S45]. In the headset study Encode-Store-Retrieve, the assistant was sometimes wrong about a TV remote for a similar reason: it reported where the person had picked it up, not where they had put it [@S35].
+
+### How does a question travel from the camera to the answer? {#path Path to the answer}
+> The glasses capture, the phone connects, and in most products the cloud does the thinking.
+
+1. **Capture, on the glasses.** A microphone or a camera records, usually after a button press or a spoken name such as "Hey Mira" [@S16].
+2. **Filter, on the glasses or the phone.** Google's glasses are designed to hide faces before an image goes to Gemini [@S4]. MIRA separates the wearer's voice on the phone if Privacy mode is on [@S16].
+3. **Send, through the phone.** Google's glasses need a Bluetooth connection to a phone for questions about the surroundings [@S7].
+4. **Understand, in the cloud.** A large AI model turns sound into text or describes the image. Halo's assistant uses Google's Gemini services for this [@S23].
+5. **Store.** The words go to an account in the cloud or to the phone app, as listed in the [product table](#products).
+6. **Answer.** A later question starts a search in the stored words. The answer comes back as speech or as text on a display.
+
+LightMem-Ego, a research system in which a phone or glasses send pictures and sound to a server, shows how long this takes. The median time from a question about recent events to the answer was 6.42 seconds on a phone and 6.95 seconds with a program that imitates glasses. Questions about older events took 10.57 and 8.61 seconds. In a separate test with 27 questions about 45.7 minutes of video, human judges accepted 55.6% of the answers, and the same share of the nine answers about finding objects [@S30].
+
+### Why don't the glasses record all day?
+
+The battery is too small. Engineers at Meta start from glasses of about 50 grams with a battery of about 3 watt-hours. To last 15 hours, the whole device may use about 200 milliwatts on average [@S32]. The EgoTrigger authors estimate 770 milliwatts for a continuous high-resolution video stream [@S31], almost four times that budget. A small camera alone needs far less: the one in Halo, with 640 × 480 pixels, uses 40 milliwatts at its full picture rate, before anything is sent [@S24].
+
+Moving the computing onto the glasses saves some power. In the engineers' model of Meta's research glasses Aria Gen 2, computing on the device took 16% less power than sending all sensor data out for computing [@S32].
+
+Table: Two pairs of glasses with a camera limit a single video to ten minutes at most. Values from the makers' pages, December 2026.
+| | VIVE Eagle | Rokid Glasses |
+|:--|:--|:--|
+| Weight | under 49 g [@S43] | about 49 g [@S25] |
+| Battery | 235 mAh [@S12] | 210 mAh [@S25] |
+| Longest single video | 3 minutes, or 10 after a change in the settings [@S12] | 10 minutes [@S25] |
+| Light during recording | yes, and the camera stops if the light is covered [@S12] | yes [@S25] |
+
+### Do wearable memory assistants help people? {#help Studies with people}
+> Small studies say yes: people recalled more, and they found more objects when the assistant's answer was right.
+
+Research on wearable memory aids began long before AI glasses. A review from 2017 found 28 studies with wearable cameras [@S37]. In such a study, people wear a small camera such as SenseCam and look at its pictures later. In an early case from 2007, a patient with severe memory loss recalled about 80% of recent events after viewing the pictures, and about 49% after using a written diary [@S44]. Newer systems use AI to answer a question directly.
+
+Table: Studies with people report better memory for events, conversations and object places. Each row compares the aid with the condition named in the result.
+| Aid | People | Result |
+|:--|:--|:--|
+| SenseCam pictures, reviewed twice a week [@S36] | 51 patients with mild Alzheimer's disease | After six weeks and again six months later, better memory of their own life than groups with a diary or a memory training |
+| Memoro, an audio assistant that answers during a conversation [@S34] | 20 adults | Confidence in recall 80.0 of 100 when they asked it, 43.1 without a system |
+| Encode-Store-Retrieve, a headset that stores descriptions of what it sees [@S35] | 12 adults | Answers after five to seven days rated 4.1 of 5, the people's own answers 2.5 |
+| MemPal, a worn camera and a voice assistant for lost objects [@S33] | 15 older adults, at home | Objects found: 97% with spoken help, 81% without, in searches where the system answered correctly |
+| CrossSense, glasses with an assistant that names objects [@S40] | 23 people with dementia, each with a carer | Household items named: 82% with the glasses, 46% without; a preliminary study before peer review |
+
+MemPal comes closest to the question about the keys. People wore a phone on a neck mount as the camera and put twenty objects around their home. An AI model wrote a text log of what they did. Forty minutes later, they asked by voice where an object was. The system's spoken answer was correct in 72% of the searches, and the 97% counts only those. Over all searches, the gain in objects found was not statistically significant (p = 0.054), but people looked in fewer rooms with the spoken help (p = 0.007) [@S33]. So the value of such an assistant depends on how often it is right.
+
+CrossSense won the £1 million Longitude Prize on Dementia. It is designed for use at home, because it needs Wi-Fi [@S39], and its battery lasts one hour [@S40]. Among older adults with cognitive impairment in one study, with a survey of 26 people and a trial with 14, spoken reminders ranked first [@S38].
+
+### What about the people around the wearer? {#bystanders Bystanders}
+> Makers use a light, hidden faces and deletion of sound. The European Data Protection Board asks that a covered light stop the recording.
+
+**A light.** Google's eyewear, VIVE Eagle and Rokid Glasses show a light when they take pictures for the wearer. On the first two, covering it blocks the camera [@S4; @S12; @S25]. Researchers from Glasgow and Otago studied more than 15,000 Reddit comments about smart glasses. They conclude that the light on Meta's glasses is easy to miss and that its purpose is often unclear to people nearby [@S42].
+
+**Less data.** Google's glasses are designed to hide faces before Gemini sees an image [@S4]. MIRA and Even Realities delete the sound once it is text [@S16; @S22]. MemPal kept a text log of activities for its answers [@S33].
+
+**Law.** In the European Union, the General Data Protection Regulation (GDPR) covers the makers of glasses and their services. A wearer's purely personal or household use falls outside it. That exception ends, for example, when a video goes to a public account that anyone can see. The European Data Protection Board wrote this in October 2026. It also asks that recording be impossible while the indicator is covered, and it names limits on continuous recording and on storage time as useful measures [@S41].
+
+### How should an assistant's memory be designed? {#rules Design rules}
+> Eight rules follow from the numbers above.
+
+1. **Use two memories.** Keep a short list for the current task and a long-term record for later. Seven recent objects cover 75.7% of all returns but 14.0% of those after a minute.
+2. **Give the short list seven to twenty places.** In EPIC-KITCHENS-100, the share of returns covered grows from 75.7% to 93.9% between these sizes, and slowly after that.
+3. **Store the last place of each object, with the time.** Overwrite it when the object moves. After a move, most of the AI models in RePin named the old place more often than the new one [@S45].
+4. **Prefer objects in use.** Asking for them alone cut the names by three quarters and about doubled the share of needed objects in a seven-name memory [@S1].
+5. **Keep text for long, pictures for a short time.** A day of sentences takes 1.9 MB, a day of video 57.6 GB. Text also shows less of the people nearby. The older adults in the MemPal study were comfortable with a system that stores only text [@S33].
+6. **Let a cheap sensor wake the camera.** With hand sounds as the trigger, the camera took 54% fewer pictures and accuracy fell by one to two points [@S31].
+7. **Bring back few items.** Irrelevant names around a good list cut a model's correct guesses from 0.388 to 0.085 [@S1].
+8. **Show the source, and make deletion easy.** Say when and where the object was seen, so that the user can judge the answer. In MemPal, 28% of the spoken answers were wrong [@S33].
+
+For the research behind these rules, see the pages on [benchmarks for egocentric video](https://amirmousavi.info/research/egocentric-video-benchmarks), on [memory for video streams](https://amirmousavi.info/research/streaming-video-memory) and on [working memory in language models](https://amirmousavi.info/research/working-memory-language-models).
+
+### Questions and answers {#questions Questions}
+
+### Can smart glasses remember where I left my keys?
+
+Yes, if you tell them. VIVE Eagle saves what you say after "Remember the..." and brings it back when you ask later [@S12; @S15]. Google's glasses offer another kind of help: you ask Gemini to find the keys, and it guides you with what the camera sees at that moment [@S7]. To know where you put them down without a word, an assistant needs a camera that was watching. Research systems do this: older adults who used MemPal at home asked by voice for objects they had put down earlier and heard the place [@S33].
+
+### Which smart glasses have an AI memory?
+
+Google's eyewear with Gemini, HTC VIVE Eagle, MIRA, MemoMind One, Even Realities G2 and Brilliant Labs Halo each offer one. Ray-Ban Meta glasses can remember a parking spot [@S9]. The products differ most in their sensors: three of the six in the [table](#products) have no camera and remember only speech and text.
+
+### How much storage does a day of video need?
+
+About 58 GB for 16 hours at 8 megabits per second. A picture every second takes about 3.8 GB instead, and one written sentence per action about 1.9 MB.
+
+### Does the memory run on the glasses or in the cloud?
+
+Mostly in the cloud. MIRA and Halo store transcripts there [@S17; @S23], and Google keeps chats in the Gemini History [@S4]. VIVE Eagle keeps its memos in the phone app [@S13]. The glasses themselves handle capture, and some hide faces or detect a covered light.
+
+### Can smart glasses help people with memory loss?
+
+Small studies show gains in specific tasks: naming household items, finding objects and recalling past events. Fifty-one patients took part in the largest study in the [table above](#help), and they used a wearable camera instead of glasses. Veterans with memory loss who took part in a workshop with Meta said that its research glasses Aria Gen 2 could help them remember where they left keys or a phone [@S10].
+
+### How many objects should an assistant remember?
+
+For a running task, seven to twenty recent objects. Half of the returns in EPIC-KITCHENS-100 need only the last three objects, 90% need 16 and 99% need 36. For questions about the whole day, it should keep the last place of every object that the user handled, because the text takes almost no space.
+
+### What is an egocentric visual assistant?
+
+It is an AI assistant that sees what its user sees, through a camera on the head or chest. "Egocentric" means from the person's own point of view. The guide to [egocentric working memory](https://amirmousavi.info/research/egocentric-working-memory#definition) describes how such an assistant is built and tested.
+
+### Sources {#sources}
+[S1]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
+[S2]: Damen D, Doughty H, Farinella GM, Furnari A, et al. *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*. International Journal of Computer Vision 130(1), 33-55, 2022. https://doi.org/10.1007/s11263-021-01531-2
+[S3]: Perrett T, Darkhalil A, Sinha S, et al. *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*. CVPR, 23901-23913, 2025. https://doi.org/10.1109/CVPR52734.2025.02226
+[S4]: Google. *Privacy protections for intelligent eyewear*. 2026. https://blog.google/innovation-and-ai/technology/safety-security/intelligent-eyewear-privacy-protections/
+[S5]: Google. *10 things to try with intelligent eyewear*. 2026. https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/
+[S6]: Google. *Gemini Apps Privacy Hub*. Read in December 2026. https://support.google.com/gemini/answer/13594961
+[S7]: Google. *Intelligent Eyewear with Gemini*. Read in December 2026. https://glasses.google/
+[S8]: Google. *Introducing Gemini 2.0: our new AI model for the agentic era*. 2024. https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/
+[S9]: Meta. *Ray-Ban Meta Glasses Are Getting New AI Features and More Partner Integrations*. 2024. https://about.fb.com/news/2024/09/ray-ban-meta-glasses-new-ai-features-and-partner-integrations/
+[S10]: Meta. *Helping People With Memory Loss Find Their Way With AI Glasses*. 2026. https://about.fb.com/news/2026/02/helping-people-with-memory-loss-with-ai-glasses/
+[S11]: Meta. *Introducing the Meta AI App: A New Way to Access Your AI Assistant*. 2025. https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/
+[S12]: HTC. *VIVE Eagle: overview*. Read in December 2026. https://www.vive.com/us/product/vive-eagle/overview/
+[S13]: HTC. *VIVE Eagle support: Managing memos*. Read in December 2026. https://www.vive.com/us/support/vive-eagle/category_howto/managing-memos.html
+[S14]: HTC. *VIVE Eagle support: Cloud backup and restore*. Read in December 2026. https://www.vive.com/us/support/vive-eagle/category_howto/cloud-backup-and-restore.html
+[S15]: HTC. *VIVE Eagle support: Recommended voice commands*. Read in December 2026. https://www.vive.com/us/support/vive-eagle/category_howto/recommended-voice-commands-for-vive-ai.html
+[S16]: MIRA. *Does MIRA record conversations?* Read in December 2026. https://www.trymira.com/faq/does-mira-record-conversations
+[S17]: MIRA. *Privacy policy*. Read in December 2026. https://www.trymira.com/pages/privacy-policy
+[S18]: XGIMI. *MemoMind One*. Read in December 2026. https://www.memo-mind.com/pages/memomind-one
+[S19]: XGIMI. *MemoMind One FAQs*. Read in December 2026. https://www.memo-mind.com/en-us/pages/faqs
+[S20]: XGIMI. *How do I delete Memo Memory data?* Read in December 2026. https://support.memo-mind.com/hc/en-gb/articles/62680350083225-How-do-I-delete-Memo-Memory-data
+[S21]: XGIMI. *How do I turn Memo Memory on or off?* Read in December 2026. https://support.memo-mind.com/hc/en-gb/articles/62680331307801-How-do-I-turn-Memo-Memory-on-or-off
+[S22]: Even Realities. *Privacy and Security*. Read in December 2026. https://www.evenrealities.com/privacy-center
+[S23]: Brilliant Labs. *Privacy policy*. 2026. https://brilliant.xyz/pages/privacy-policy
+[S24]: Brilliant Labs. *Halo hardware*. Read in December 2026. https://docs.brilliant.xyz/halo/hardware/
+[S25]: Rokid. *Frequently asked questions*. Read in December 2026. https://global.rokid.com/pages/faq
+[S26]: RayNeo. *RayNeo iO Smart Glasses*. Read in December 2026. https://www.rayneo.com/pages/rayneo-io-ai-glasses
+[S27]: Google. *YouTube recommended upload encoding settings*. Read in December 2026. https://support.google.com/youtube/answer/1722171
+[S28]: Zhou L, Gurrin C, Healy G, et al. *Overview of the NTCIR-17 Lifelog-5 Task*. NTCIR-17 Conference, 2023. https://doi.org/10.20736/0002001329
+[S29]: Radford A, Kim JW, Hallacy C, et al. *Learning Transferable Visual Models From Natural Language Supervision*. arXiv:2103.00020, 2021. Size of the embedding: https://huggingface.co/openai/clip-vit-large-patch14
+[S30]: Chen Y, Xiao B, Zhao Y, et al. *LightMem-Ego: Your AI Memory for Everyday Life*. arXiv:2607.11487, 2026. https://arxiv.org/abs/2607.11487
+[S31]: Paruchuri A, Hersek S, Aggarwal L, Yang Q, Liu X, Kulshrestha A, et al. *EgoTrigger: Toward Audio-Driven Image Capture for Human Memory Enhancement in All-Day Energy-Efficient Smart Glasses*. IEEE Transactions on Visualization and Computer Graphics 31(11), 9720-9729, 2025. https://doi.org/10.1109/TVCG.2025.3616866
+[S32]: Lee VT, Alan T, Kim S, Ustun E, Suleiman A, Krisshna A, et al. *Full System Architecture Modeling for Wearable Egocentric Contextual AI*. arXiv:2512.16045, 2025. https://arxiv.org/abs/2512.16045
+[S33]: Maniar N, Chan SW, Zulfikar W, Ren S, Xu C, Maes P. *MemPal: Leveraging Multimodal AI and LLMs for Voice-Activated Object Retrieval in Homes of Older Adults*. IUI, 993-1015, 2025. https://doi.org/10.1145/3708359.3712151
+[S34]: Zulfikar WD, Chan S, Maes P. *Memoro: Using Large Language Models to Realize a Concise Interface for Real-Time Memory Augmentation*. CHI, 2024. https://doi.org/10.1145/3613904.3642450
+[S35]: Shen J, Dudley JJ, Kristensson PO. *Encode-Store-Retrieve: Augmenting Human Memory through Language-Encoded Egocentric Perception*. ISMAR, 923-931, 2024. https://doi.org/10.1109/ISMAR62088.2024.00108
+[S36]: Silva AR, Pinho MS, Macedo L, Moulin CJA. *The Cognitive Effects of Wearable Cameras in Mild Alzheimer Disease: An Experimental Study*. Current Alzheimer Research 14(12), 1270-1282, 2017. https://doi.org/10.2174/1567205014666170531083015
+[S37]: Allé MC, Manning L, Potheegadoo J, Coutelle R, Danion JM, Berna F. *Wearable Cameras Are Useful Tools to Investigate and Remediate Autobiographical Memory Impairment: A Systematic PRISMA Review*. Neuropsychology Review 27(1), 81-99, 2017. https://doi.org/10.1007/s11065-016-9337-x
+[S38]: Burch BF, Kim N, McPherson R, et al. *Smart Glasses for Older Adults With Cognitive Impairment: Explanatory Mixed Methods Study*. JMIR Aging 9, e81840, 2026. https://doi.org/10.2196/81840
+[S39]: Alzheimer's Society. *A friend in the house: a personalised AI assistant for people with early-stage dementia to use with smart glasses*. 2026. https://www.alzheimers.org.uk/cy/node/289341
+[S40]: Big Issue. *Meet the AI assistant helping people living with dementia*. 2026. https://www.bigissue.com/life/health/ai-assistant-dementia/
+[S41]: European Data Protection Board. *Statement 01/2026 on Smart Glasses*. 2026. https://www.edpb.europa.eu/system/files/2026-10/20261310_edpb_statement_smart-glasses_en.pdf
+[S42]: University of Glasgow. *News on the study "LED Astray" about recording lights on smart glasses*. 2026. https://www.gla.ac.uk/news/headline_1308052_en.html
+[S43]: HTC. *HTC Unveils VIVE Eagle AI Glasses*. 2025. https://www.vive.com/us/newsroom/2025-08-14/
+[S44]: Berry E, Kapur N, Williams L, Hodges S, et al. *The use of a wearable camera, SenseCam, as a pictorial diary to improve autobiographical memory in a patient with limbic encephalitis: A preliminary report*. Neuropsychological Rehabilitation 17(4-5), 582-601, 2007. https://doi.org/10.1080/09602010601029780
+[S45]: Jia W, Kim J, Rehg JM. *RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video*. arXiv:2612.01173, 2026. https://arxiv.org/abs/2612.01173
+
+## Streaming video understanding: memory benchmarks and results
+https://amirmousavi.info/research/streaming-video-memory
+
+Streaming video understanding means that a model watches a video while it runs and answers questions before the video ends. The model cannot see what comes next, and it cannot keep every frame (a single picture of the video). So it needs a memory, a store for what it saw earlier. A streaming video benchmark is a fixed set of videos and questions that measures how well this works. The result depends on the question. For the current scene, a model that sees only the last four or five frames often matches a model with a memory. For something that has left the view, the same model finds almost nothing. On the benchmark EOV-Bench it scored 75.4 of 100 for the present and 5.4 for the past [@S1].
+
+Facts:
+24 | benchmarks compared below, 11 of them with a human score
+8.5 to 3.7 | points out of 100 on EOV-Bench with only the latest five frames, for events 30 seconds to 32 minutes back
+38 minutes | of 1280 × 720 video at one frame per second fill 1,000,000 tokens, the units in which the model Qwen4-35B-A3B reads its input
+
+### What makes video understanding "streaming"? {#definition Definition}
+
+> In streaming, the question has a time, and only the video before that time may be used.
+
+A video language model reads pictures and text and answers in text. In the usual test it receives a finished video and then a question. In a streaming test, also called an online test, the video keeps running and the question arrives in the middle. The model may use only the part before the question. OVO-Bench sorts such questions by where the evidence lies [@S2]:
+
+- **Past** (backward tracing): What did the person put in the drawer?
+- **Present** (real-time perception): What does the sign say now?
+- **Future** (forward responding): Tell me when the water boils. The model has to wait until it has seen enough.
+
+Table: A finished video can be read again for every question. A stream passes once.
+| | Finished long video | Streaming video |
+|:--|:--|:--|
+| Question | after the whole video | at any moment, often several times |
+| Usable video | all of it | only what came before the question |
+| Choice of frames | can depend on the question | made before the question is known |
+| Right answer | fixed | can change while the video runs |
+| Silence | never needed | right until the awaited event happens |
+
+The third row is why streaming needs a memory. With a finished video, a model can search for the frames that fit the question. In a stream, it decides what to keep before anyone has asked. RTV-Bench tests the fourth row: it asks the same question at several times, and the right answer changes [@S3].
+
+### Which benchmarks test streaming video understanding? {#benchmarks Benchmarks}
+
+> The two tables list 24 benchmarks. Eleven of them publish a human score, and people lead in ten of these.
+
+The scores below are the best ones in the main results of the paper that introduced each benchmark, so newer models may score higher. Each benchmark has its own questions and its own scale. Compare a score with the human score in its row, not with the row above. In some rows the best model comes from the authors of the benchmark: Flash-VStream, VideoChat-Online, LiveRefer-7B, StreamDR-Live and AsyncMemFlow.
+
+Table: People lead in ten of eleven rows. In ProactiveVideoQA, whose score also rewards early answers, a model is ahead. Scores run from 0 to 100, and most are the percentage of right answers.
+| Benchmark | Videos | Questions | When the question comes | What tests memory | Best model | Score | Human |
+|:--|:--|---|:--|:--|:--|---|---|
+| [StreamingBench](https://arxiv.org/abs/2411.03628) 2024 [@S4] | 900, from 3 seconds to 24 minutes | 4,500 | five times in each video | linked questions that refer to earlier ones | Gemini 1.5 Pro | 67.1 | 91.7 |
+| [OVO-Bench](https://arxiv.org/abs/2501.05510) 2025 [@S2] | 644, up to half an hour | 2,814 | after 7.1 minutes on average | backward tracing | Gemini 1.5 Pro | 63.0 | 92.8 |
+| [SVBench](https://arxiv.org/abs/2502.10810) 2025 [@S5] | 200, mostly 1 to 4 minutes | 7,374 | in chains that follow the video | questions that build on earlier ones | GPT-4o | 58.2 | 80.2 |
+| [StreamBench](https://arxiv.org/abs/2501.13468) 2025 [@S6] | 306, 4.5 minutes on average | about 1,800 | six types, once each per video | recall after more than one minute | GPT-4o | 71.0 | 79.4 |
+| [ProactiveVideoQA](https://arxiv.org/abs/2507.09313) 2025 [@S7] | 1,377 | 1,427 | at the start; the model picks the time to answer | holding the question until its answer appears | GPT-4.1 mini | 65.8 | 38.2 |
+| [StreamGaze](https://arxiv.org/abs/2512.01707) 2026 [@S8] | 285, 13.6 minutes on average | 8,521 | after, during or before the event | objects that the camera wearer looked at before | Claude Opus 4.8 | 59.8 | 82.7 |
+| [SVCBench](https://arxiv.org/abs/2603.12703) 2026 [@S9] | 406 | 1,000 | at 4,576 points in time | counts that grow with the video | Gemini 3 Flash | 37.0 | 96.1 |
+| [OVO-S-Bench](https://arxiv.org/abs/2606.03890) 2026 [@S10] | 348 | 1,680 | after 8.8 minutes on average | places and routes seen earlier | Gemini 3.1 Pro | 59.2 | 92.2 |
+| [StreamArena](https://arxiv.org/abs/2608.05703) 2026 [@S11] | 243, 88.8 minutes on average | 3,646 | 12.1 minutes after the evidence (median) | 877 questions about the past | Gemini 3.5 Flash | 51.4 | 80.7 |
+| [TwinPast](https://arxiv.org/abs/2610.41983) 2026 [@S12] | 700 in 350 pairs, 58 seconds on average | 350 | 30 seconds after the evidence (median) | all questions; the two videos of a pair differ only in their earlier part | Qwen3.8-Omni-Flash-Realtime | 49.1 | 88.3 |
+| [LiveRefer-Bench](https://arxiv.org/abs/2612.33881) 2026 [@S13] | 454, from 15 seconds to 8 minutes | 3,048 | several times, about a marked object | earlier states of the object | LiveRefer-7B | 69.4 | 94.2 |
+
+Five rows need a note.
+
+- **SVBench.** The row describes the part used for testing. The complete collection has 1,353 videos and 49,979 questions. The scores come from its streaming test, in which a language model rated the answers [@S5].
+- **ProactiveVideoQA.** The scores come from its first-person videos. On its surveillance videos people lead, with 53.6 against 47.7 for the same model [@S7].
+- **OVO-S-Bench.** The people could replay the video up to the question. People who saw it once, as a stream, reached 86.6 [@S10].
+- **StreamArena.** The scores count only questions about the past. The people could watch the video again; without a second viewing they reached 63.4 [@S11].
+- **TwinPast.** Two videos form a pair: they end alike, and their earlier parts give the same question different answers. A pair counts only when both answers are right. The people could replay the video; after one viewing they reached 65.4. The model in this row watched the video as a stream. Models that got the complete video at once reached up to 91.4 [@S12].
+
+Table: Thirteen more streaming benchmarks cover longer videos, sound, changing answers and the moment to speak. Each score is the best one in the main results of the benchmark's own paper, on the part named beside it.
+| Benchmark | Videos | Questions | What it adds | Best model | Score | Part |
+|:--|:--|---|:--|:--|---|:--|
+| [VStream-QA](https://arxiv.org/abs/2406.08085) 2024 [@S14] | 32, 40 minutes on average | 3,500 | long first-person and film video | Flash-VStream | 57.3 | first-person |
+| [OVBench](https://arxiv.org/abs/2501.00584) 2025 [@S15] | 1,463 | 4,874 [@S17] | exact times, such as 8 seconds ago | VideoChat-Online | 54.9 | all |
+| [OmniMMI](https://arxiv.org/abs/2503.22952) 2025 [@S16] | 1,121, 5.4 minutes on average | 2,290 | sound, and questions that need the last answer | GPT-4o | 12.3 | linked questions |
+| [RTV-Bench](https://arxiv.org/abs/2505.02064) 2025 [@S3] | 552, 18.2 minutes on average | 4,631 | answers that change over time | GPT-4o | 50.0 | all |
+| [RIVER](https://arxiv.org/abs/2603.03985) 2026 [@S17] | 1,067 | 4,278 | recall after 15 seconds to one hour | GPT-4o | 59.6 | recall, multiple choice |
+| [PhoStream](https://arxiv.org/abs/2601.22575) 2026 [@S18] | 578, 13.3 minutes on average | 5,572 | phone screens and phone cameras | Gemini 3 Pro | 82.2 | past |
+| [OmniPro](https://arxiv.org/abs/2605.18577) 2026 [@S19] | 1,262, 189 seconds on average | 2,700 | sound, needed in 84% of the samples | Gemini 3 Flash | 40.4 | asked before and after the event |
+| [SLVMBench](https://arxiv.org/abs/2607.11312) 2026 [@S20] | 1,220, streams of up to 2 hours | 2,261 | a lesson hidden among hours of other videos | Gemini 3.1 Pro | 59.5 | long stream |
+| [StreamDR](https://arxiv.org/abs/2611.41405) 2026 [@S21] | 522, 10 minutes on average | 522 | web search during the video | StreamDR-Live | 50.3 | all |
+| [MemInStream](https://arxiv.org/abs/2611.15640) 2026 [@S22] | web videos and earlier benchmarks | 3,799 | only questions that fail without the evidence | Gemini 3.8 Flash | 45.0 | past events |
+| [EOV-Bench](https://arxiv.org/abs/2611.38004) 2026 [@S1] | 49, 54.3 hours in total | 4,337 | the same question after seven delays | AsyncMemFlow | 50.0 | past |
+| [SVUBench](https://arxiv.org/abs/2611.30541) 2026 [@S23] | 2,775 | 12,131 | unasked, repeated reports | MOSS-VL-Realtime | 14.6 | basic mode |
+| [StreamMT-Bench](https://arxiv.org/abs/2612.12526) 2026 [@S24] | 548, 53.8 minutes on average | 3,286 | long conversations about one video | StreamChat | 35.3 | all, F1 score |
+
+Two rows need a note. In StreamDR, some requests ask for several reports, so its 522 requests have 1,029 expected answers [@S21]. In EOV-Bench, an answer has at most five words and a language model rates it. Its score for the past is the mean of five delays, from 30 seconds to eight minutes. AsyncMemFlow reached 50.0 with descriptions from the larger model Qwen-VL-Max, and 43.9 with Qwen3-VL-8B for every step [@S1]. The tables below use 43.9, because the baseline beside it runs on Qwen3-VL-8B too.
+
+More first-person benchmarks are in the list of [egocentric memory benchmarks](https://amirmousavi.info/research/egocentric-working-memory#datasets) and in the overview of [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks).
+
+### Is a short window of recent frames enough? {#recent Recent frames}
+
+> For questions about the present, yes. For questions that need the past, no.
+
+Shen and co-authors tested this with a method they call SimpleStream: a common video language model gets only the latest frames and has no memory at all. With four frames, Qwen3-VL-8B scored 67.7 on OVO-Bench (the mean of its present and past questions) and 80.6 on the real-time part of StreamingBench. HERMES, the best system with a memory in the same table, scored 59.2 and 79.4 [@S25]. HERMES was built on an older base model, the video language model to which a method adds its memory. That model was Qwen2.5-VL-7B, and with it four frames still scored 65.1.
+
+The gain came from the present. With the older base model, four frames scored 78.4 on present questions, against 69.0 for HERMES. On past questions the scores were close: 51.9 for four frames, 49.4 for HERMES, 52.0 for StreamForest, another system with a memory, and 92.3 for people [@S25]. A longer window helped little. With 16 frames instead of four, Qwen3-VL-8B lost 3.5 points on present questions and gained 2.4 on past ones (computed from the paper's table). The authors of StreamingBench saw a similar effect. When Gemini 1.5 Pro got only the 60 seconds before each question, its score rose from 67.1 to 70.3 [@S4].
+
+The past group of OVO-Bench hides a part of the effect. One of its three tasks asks about things that the video never showed. It tests whether a model rejects a false question, not what it remembers. On the other two tasks, StreamForest scored 8.9 points higher than Qwen2.5-VL-7B with its two latest frames. On present questions it scored 13.8 points lower [@S25].
+
+Many questions also need no memory. The authors of TwinPast showed people 1,200 benchmark questions with only three or four recent frames. Those frames were enough for 54.8% of the OVO-Bench sample and 61.0% of the StreamingBench sample. In a separate sample from tasks labeled as history, they were enough for 32.0%. Qwen3-VL-8B also answered 40.8% of 4,276 benchmark questions from the question and the options alone, without any video [@S12]. A right answer on such a question says nothing about memory.
+
+A streaming system in this table is a model or method that takes in the video piece by piece.
+
+Table: With the same model and four or five recent frames, the score is high for the present. It falls to 10.2 or less when a benchmark removes questions that need no memory. All rows use Qwen3-VL-8B for the recent frames.
+| Benchmark and part | Frames | Recent frames only | Best streaming system | Its score |
+|:--|---|---|:--|---|
+| StreamingBench, present [@S25] | 4 | **80.6** | HERMES | 79.4 |
+| EOV-Bench, present [@S1] | 5 | **75.4** | AsyncMemFlow | 75.2 |
+| OVO-Bench, past [@S25] | 4 | **54.0** | StreamForest | 52.0 |
+| MemInStream, past events [@S22] | 4 | 10.2 | StreamForest | **42.0** |
+| EOV-Bench, past [@S1] | 5 | 5.4 | AsyncMemFlow | **43.9** |
+| TwinPast, both answers of a pair right [@S12] | 4 | 0.0 | Qwen3.8-Omni-Flash-Realtime | **49.1** |
+
+The last three benchmarks were built so that recent frames cannot give the answer. MemInStream keeps a question only if two strong models solve it with the evidence and fail with text or with later video [@S22]. In TwinPast, the ends of the two videos look the same.
+
+A memory can also mix up then and now. Kim and co-authors ask two questions at the same moment, one about the current state of a scene and one about an earlier state, and count a pair only if both answers are right. On 440 such pairs with the model LLaVA-OneVision-7B, recent frames alone reached 4.8% and HERMES 7.0%. The authors' own memory method, StreamLoG, reached 22.0% [@S42].
+
+### How much do memory methods improve the score? {#methods Methods}
+
+> In eight of the ten comparisons below, the method gains between 2.7 and 12.8 points.
+
+A model turns each frame into tokens, small units of its input. What it has computed for them is stored in the key-value cache, or KV cache. A memory method decides which frames, tokens, cache entries or sentences stay. The [table of method families](https://amirmousavi.info/research/egocentric-working-memory#methods) explains these ideas. The table here shows what eight memory methods, and the latest frames alone, gained. QAEgo4D asks about first-person video, and Video-MME about finished videos.
+
+Table: The gain depends on the baseline and on the test. It is largest on EOV-Bench, where recent frames alone almost always fail, and close to zero for HERMES with the small model Qwen3-VL-4B. Each row compares results for the same base model.
+| Method | What it keeps | Limit | Compared with | Test | Without | With |
+|:--|:--|:--|:--|:--|---|---|
+| SimpleStream [@S25] | latest frames | 4 frames | whole video, one frame per second | OVO-Bench, present and past | 52.3 | **65.1** |
+| HERMES [@S26] | part of the KV cache, chosen for each layer of the model | 4,000 tokens | Qwen2.5-VL-7B | StreamingBench, present | 73.3 | **79.4** |
+| ^ | ^ | ^ | Qwen3-VL-4B | ^ | **78.3** | 78.2 |
+| InfiniPot-V [@S27] | compressed KV cache | 4,000 tokens | evenly spaced frames, same limit | OVO-Bench, past | 44.5 | **47.6** |
+| ReKV [@S28] | full KV cache, outside the graphics card | 64 frames per question | 64 evenly spaced frames | QAEgo4D | 52.8 | **56.0** |
+| FluxMem [@S29] | tokens, thinned out in two steps with age | newest 8 frames in full | Qwen2.5-VL-7B | OVO-Bench, all | 49.8 | **53.3** |
+| StreamForest [@S30] | events, merged into trees | 8,192 tokens | newest frames, same limit | OVO-Bench, all | 52.9 | **55.6** |
+| StreamingVLM [@S31] | recent frames and a longer stretch of text | 16 seconds of video, 1,024 tokens of text | Qwen2.5-VL-7B, before extra training | OVO-Bench, present | 56.0 | **62.0** |
+| AURA, sampled past [@S32] | 10 latest and 20 earlier seconds | 30 seconds of video | the 30 latest seconds | Video-MME, 750 questions | 65.9 | **74.3** |
+| AsyncMemFlow [@S1] | text descriptions and a map of them | all descriptions | latest five frames | EOV-Bench, past | 5.4 | **43.9** |
+
+Three rows need a note. StreamingVLM was also trained further, so its gain does not come from the memory alone. AURA is a streaming system that normally sees only the latest 30 seconds; Yang and co-authors replaced 20 of them with earlier ones [@S32]. AsyncMemFlow comes from the authors of EOV-Bench.
+
+A gain on one benchmark does not carry over to the next. On OVO-S-Bench, which asks about places and routes, 13 of 15 specialized models scored below their own base model. Only HERMES and FluxMem gained, by 0.4 and 0.5 points [@S10].
+
+A memory also has a cost. ReKV keeps the whole cache, and for an hour of video at one frame every two seconds this takes 18.8 GB with the model LLaVA-OneVision-7B [@S28].
+
+### What happens when the question comes later?
+
+Most methods forget with time. EOV-Bench asks the same questions 30 seconds to 32 minutes after the evidence, each time in a new run. From 30 seconds to 32 minutes, HERMES fell from 42.2 to 22.2. AsyncMemFlow, which stores text, fell from 49.9 to 41.6 and lost almost nothing after the first two minutes [@S1].
+
+![Line chart of EOV-Bench scores for questions about the past at seven delays from 30 seconds to 32 minutes. AsyncMemFlow falls from 49.9 to 41.6, OASIS from 33.0 to 23.7, HERMES from 42.2 to 22.2, and the latest five frames from 8.5 to 3.7.](streaming-video-memory/score-by-delay)
+Caption: All four scores fall with the delay, but AsyncMemFlow stays near 42 from two minutes on. OASIS is another memory method and stores text and frames. The first five delays use 1,217 questions, 16 minutes uses 1,018 of them and 32 minutes uses 706. Drawn from Table 2 of the EOV-Bench paper [@S1].
+
+Other tests agree. On StreamArena, the system AURA answered 25.4% of the questions about the last five minutes and 10.5% of those more than 30 minutes back [@S11]. The authors of TwinPast put ten minutes of neutral video before the question. ReKV fell from 27.4% to 21.7% of the pairs and StreamForest from 35.1% to 21.7%. Qwen3-VL-4B, which could still read the whole video, stayed between 41.1% and 44.3% [@S12].
+
+EgoStream compares ways to shorten the KV cache on one model, Qwen3-VL, with first-person video. Right after the evidence, the best way gave 61.8% right answers. More than eight hours later, none gave more than 30.3%, and guessing gives 24.3% [@S43].
+
+### How fast does a context window fill up? {#window Context window}
+
+> At 1280 × 720 and one frame per second, Qwen4-35B-A3B fills 128,000 tokens in less than five minutes.
+
+The context window is the largest input a model can read at once, counted in tokens. Three numbers decide how long a stream fits:
+
+minutes = window ÷ (tokens per frame × frames per second × 60)
+
+Table: Tokens per frame decide the time, and they differ sixfold between these models. The last three columns give the minutes of video until that many tokens are full, for pictures only (computed from the makers' files and documentation).
+| Model and frame size | Largest window | Tokens per frame | Frames per second | 32,000 | 128,000 | 1,000,000 |
+|:--|---|---|---|---|---|---|
+| Gemini 4 and 3, default [@S33; @S34] | 1,048,576 | 70 | 1 | 7.6 | 30.5 | 238.1 |
+| Gemini 4 and 3, high [@S33; @S34] | 1,048,576 | 280 | 1 | 1.9 | 7.6 | 59.5 |
+| Gemma 4 31B [@S35] | 262,144 | 70 | 1 | 7.6 | 30.5 | 238.1 |
+| InternVL3.5-8B, 448 × 448 [@S36] | 40,960 | 256 | 1 | 2.1 | 8.3 | 65.1 |
+| Qwen4-35B-A3B, 640 × 360 [@S37; @S38] | 1,048,576 | 110 | 1 | 4.8 | 19.4 | 151.5 |
+| Qwen4-35B-A3B, 1280 × 720 [@S37; @S38] | 1,048,576 | 440 | 1 | 1.2 | 4.8 | 37.9 |
+| Qwen4-35B-A3B, 1280 × 720 [@S37; @S38] | 1,048,576 | 440 | 2 | 0.6 | 2.4 | 18.9 |
+
+The number for Qwen follows from its settings. One token covers 32 × 32 pixels in two frames in a row. A picture of 1280 × 720 gives 40 × 22 = 880 tokens for two frames, or 440 for each [@S37; @S38]. Two frames per second is its default. Some columns go beyond a model's own window; they compare how fast the models use tokens. The model card of Gemma 4 names 60 seconds at one frame per second as its longest video [@S35], so that row only shows how fast its tokens add up. For a finished video, Qwen's software shrinks the frames until the whole video fits a fixed limit. In a stream the final length is unknown, so the table keeps the frame size.
+
+Google's documentation gives a check: models with a window of a million tokens take up to three hours of video by default [@S39]. Sound adds 25 tokens per second to the 70 for the picture [@S33], and 1,048,576 ÷ (95 × 60) is 184 minutes (computed).
+
+A window that has room is not yet a good memory. In one test, AsyncMemFlow worked without the map that organizes its descriptions, and the model got all of them as one growing list. No description was removed, and the score still fell from 44.5 at 30 seconds to 26.3 at eight minutes [@S1]. The page on [working memory in language models](https://amirmousavi.info/research/working-memory-language-models) covers this effect for text.
+
+### Can text replace the frames? {#text Text memory}
+
+> Text keeps facts from long ago at a small size, but only what the model wrote down.
+
+A text memory stores names, captions or short descriptions with their times. Lando and co-authors described first-person video in text and let a language model answer from the text alone. On QAEgo4D this gave 56.0% right answers with 3.6 kB for each minute of video. ReKV had the same accuracy with 329.6 MB for each minute [@S40].
+
+What was not written down is gone. For present questions, AsyncMemFlow therefore also reads the latest five frames [@S1]. On StreamArena, a system that replaces old video with a text summary answered 21.2% of the questions about the past. AURA, which keeps only recent video, answered 22.7% [@S11].
+
+Text has another use: it makes a memory cheap to test. [WM-Bench](https://amirmousavi.info/publications/wm-bench), a benchmark by Mousavi and co-authors, runs a vision-language model once over 101 first-person recordings and stores the object names that it reports, each with its time. It then replays these names to 54 memory policies, rules for which names to keep. The replay runs on a CPU, and a new rule needs no new run of the model [@S41]. Every rule gets the same names, so a difference in the score comes from the memory and not from perception.
+
+Table: In WM-Bench, a memory that holds seven names keeps more of the needed objects when it selects what enters or can look up older names. Shares of the objects that the user needs next, from 0 to 1.
+| Memory with seven names | Measure | Basic rule | Changed rule |
+|:--|:--|---|---|
+|> Admit only the first name of each list, instead of every name | needed objects that were named and are still held | 0.210 | **0.369** |
+|> Look up as many as seven older names, instead of none | needed objects that are held or looked up | 0.170 | **0.375** |
+
+The first row removes the least recently used name when the memory is full, the second the oldest one [@S41]. The two rows use different measures. The [results of the paper](https://amirmousavi.info/publications/wm-bench#results) give all policies.
+
+### How do you evaluate the memory of a streaming model? {#evaluate Evaluation}
+
+> Remove every question that can be answered without the past, then report the score by delay.
+
+1. **Choose questions about the past.** Report them apart from present and future questions. An average hides a memory that fails, as the scores of 75.4 and 5.4 for the same model show [@S1].
+2. **Run a baseline without video.** Give the model only the question and the options. On the past questions of OVO-Bench, GPT-4 Turbo scored 53.8 this way, and 70.1 on the task about things that the video never showed [@S2].
+3. **Run a baseline with recent frames.** Use the same model with its latest four or five frames. A memory is useful only for what it adds to this score.
+4. **Check that the evidence matters.** Remove the decisive part of the video and ask again. On TwinPast, Qwen3.8-Omni-Flash fell from 82.9% to 12.0% on 175 pairs when the decisive part was masked [@S12].
+5. **Fix one limit for all methods.** State it in tokens, names or bytes, and state the frames per second. The authors of StreamForest compared five ways to keep video at the same number of tokens [@S30].
+6. **Keep the model the same.** Compare each memory with its own base model, because a newer base model brings a gain of its own. Without a memory method, Qwen2.5-VL-7B scored 73.3 on the real-time part of StreamingBench and Qwen3-VL-8B scored 78.9 [@S26].
+7. **Change the delay.** Ask the same question after 30 seconds, two minutes, eight minutes and longer, each time in a new run, so that an earlier answer does not help a later one [@S1].
+8. **Report by delay, with cost.** Give the score at each delay, the size of the memory and the time to answer.
+
+The [evaluation section for visual assistants](https://amirmousavi.info/research/egocentric-working-memory#evaluate) lists measures that separate errors of seeing, keeping and finding. More papers on methods and benchmarks are in the GitHub list [Awesome-Streaming-Video-Understanding](https://github.com/sotayang/Awesome-Streaming-Video-Understanding). What a wearable device should keep is the topic of the page on [memory for smart glasses](https://amirmousavi.info/research/smart-glasses-memory).
+
+### Questions and answers {#questions Questions}
+
+### What is streaming video understanding?
+
+It is the ability of a model to follow a video as it arrives, for example from a camera, and to answer at any moment from what it has seen so far. Some tasks also ask the model to speak up by itself when something happens.
+
+### Which benchmark tests memory in streaming video?
+
+TwinPast, MemInStream and EOV-Bench are built for it, because recent frames alone do not give their answers. EOV-Bench also shows how fast a memory fades. For videos longer than an hour, StreamArena has 877 questions about the past. In OVO-Bench, use the two recall tasks of the past group, Episodic Memory and Action Sequence Identification, and add a baseline with recent frames.
+
+### How is streaming video understanding different from long video understanding?
+
+Length is not the difference. A long video test hands over the complete file, so the model can pick frames after it has read the question. A streaming test hides the rest of the video and the question. A clip of one minute can be a streaming test, as in TwinPast, where videos last 58 seconds on average [@S12].
+
+### How do video language models remember earlier frames?
+
+Most of them shrink old input. They drop or merge tokens, keep a small part of the key-value cache, or group frames into events. Others move the full cache to main memory and load the parts that fit the question. A third group writes text and reads it later.
+
+### How many minutes of video fit into a context window?
+
+With 128,000 tokens and one frame per second, about 5 minutes at 440 tokens per frame and 30 minutes at 70 tokens per frame. Halving the frames per second doubles the time. Sound, the question and the answer need room too.
+
+### What is OVO-Bench?
+
+OVO-Bench is a test of online video understanding from CVPR 2025 with 12 tasks. Its three groups ask about earlier events, about the current scene, and about events for which the model has to wait [@S2]. Some later papers, such as SimpleStream, average only the first two groups, so check which average a paper means.
+
+### What is StreamingBench?
+
+StreamingBench has 18 tasks in three groups: real-time visual understanding, understanding of picture and sound together, and understanding of context. Papers on streaming models often report only the real-time group with 2,500 questions, on which people score 91.5 [@S4].
+
+### Can a text memory replace frames?
+
+For events from minutes ago, stored text did best in EOV-Bench. For the current scene a model still needs frames, because a description holds only what the model chose to write. AsyncMemFlow, the strongest system in that test, uses both.
+
+### Sources {#sources}
+
+[S1]: Dai Z, Liu J, Tao M, Yang Y, Wang P. *EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding*. arXiv:2611.38004, 2026. https://doi.org/10.48550/arXiv.2611.38004
+[S2]: Li Y, Niu J, Miao Z, et al. *OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?* CVPR, 18902-18913, 2025. https://doi.org/10.48550/arXiv.2501.05510
+[S3]: Xun S, Tao S, Li J, et al. *RTV-Bench: Benchmarking MLLM Continuous Perception, Understanding and Reasoning through Real-Time Video*. NeurIPS Datasets and Benchmarks, 2025. https://doi.org/10.48550/arXiv.2505.02064
+[S4]: Lin J, Fang Z, Chen C, et al. *StreamingBench: Assessing the Gap for MLLMs to Achieve Streaming Video Understanding*. arXiv:2411.03628, 2024. https://doi.org/10.48550/arXiv.2411.03628
+[S5]: Yang Z, Hu Y, Du Z, et al. *SVBench: A Benchmark with Temporal Multi-Turn Dialogues for Streaming Video Understanding*. ICLR, 2025. https://doi.org/10.48550/arXiv.2502.10810
+[S6]: Xiong H, Yang Z, Yu J, et al. *Streaming Video Understanding and Multi-round Interaction with Memory-enhanced Knowledge*. ICLR, 2025. https://doi.org/10.48550/arXiv.2501.13468
+[S7]: Wang Y, Meng X, Wang Y, Zhang H, Zhao D. *ProactiveVideoQA: A Comprehensive Benchmark Evaluating Proactive Interactions in Video Large Language Models*. arXiv:2507.09313, 2025. https://doi.org/10.48550/arXiv.2507.09313
+[S8]: Lee D, Mukherjee S, Kveton B, et al. *StreamGaze: Gaze-Guided Temporal Reasoning and Proactive Understanding in Streaming Videos*. NeurIPS, 2026. https://doi.org/10.48550/arXiv.2512.01707
+[S9]: Liu P, Shi Z, Hao H, et al. *SVCBench: A Streaming Video Counting Benchmark for Spatial-Temporal State Maintenance*. ECCV, 2026. https://doi.org/10.48550/arXiv.2603.12703
+[S10]: Li Y, Liu P, Zang Y, et al. *OVO-S-Bench: A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs*. EMNLP, 53894-53941, 2026. https://doi.org/10.48550/arXiv.2606.03890
+[S11]: Zhang X, Li G, Zhu Y, et al. *StreamArena: Toward Continuous, Interactive, and Long-Horizon Agentic Streaming Video Understanding*. arXiv:2608.05703, 2026. https://doi.org/10.48550/arXiv.2608.05703
+[S12]: Yang H, Chen Y, Peng C, et al. *TwinPast: Benchmarking Historical Evidence Use in Streaming Video Understanding with Evidence Contrastive Video Pairs*. arXiv:2610.41983, 2026. https://doi.org/10.48550/arXiv.2610.41983
+[S13]: Jia Y, Qi Z, Feng Y, et al. *LiveRefer: Towards Object-Centric Streaming Video Understanding*. arXiv:2612.33881, 2026. https://doi.org/10.48550/arXiv.2612.33881
+[S14]: Zhang H, Wang Y, Tang Y, et al. *Flash-VStream: Memory-Based Real-Time Understanding for Long Video Streams*. arXiv:2406.08085, 2024. https://doi.org/10.48550/arXiv.2406.08085
+[S15]: Huang Z, Li X, Li J, et al. *Online Video Understanding: OVBench and VideoChat-Online*. CVPR, 2025. https://doi.org/10.48550/arXiv.2501.00584
+[S16]: Wang Y, Wang Y, Chen B, et al. *OmniMMI: A Comprehensive Multi-modal Interaction Benchmark in Streaming Video Contexts*. CVPR, 2025. https://doi.org/10.48550/arXiv.2503.22952
+[S17]: Shi Y, Zhao Q, Jiang T, et al. *RIVER: A Real-Time Interaction Benchmark for Video LLMs*. ICLR, 2026. https://doi.org/10.48550/arXiv.2603.03985
+[S18]: Lu X, Guan H, Bo Y, et al. *PhoStream: Benchmarking Real-World Streaming for Omnimodal Assistants in Mobile Scenarios*. ICML, 2026. https://doi.org/10.48550/arXiv.2601.22575
+[S19]: Zhao R, Yang J, Xin Z, et al. *OmniPro: A Comprehensive Benchmark for Omni-Proactive Streaming Video Understanding*. arXiv:2605.18577, 2026. https://doi.org/10.48550/arXiv.2605.18577
+[S20]: Yang Y, Sun G, Li Y, Zhang C. *SLVMBench: Skill Learning from Video Memory*. arXiv:2607.11312, 2026. https://doi.org/10.48550/arXiv.2607.11312
+[S21]: Chen D, Xie X, Yihua T, et al. *StreamDR: Benchmarking Deep Research on Streaming Video*. arXiv:2611.41405, 2026. https://doi.org/10.48550/arXiv.2611.41405
+[S22]: He Z, Xu D, Bo Y, et al. *MemInStream: Memorizing or Merely Recognizing? Rethinking Streaming Video Memory Evaluation*. arXiv:2611.15640, 2026. https://doi.org/10.48550/arXiv.2611.15640
+[S23]: Liang Y, Zhang B, Yu H, et al. *SVUBench: A Comprehensive Benchmark for Proactive Streaming Video Understanding*. arXiv:2611.30541, 2026. https://doi.org/10.48550/arXiv.2611.30541
+[S24]: Chen J, Wang B, Yang Z, et al. *StreamMT-Bench: Benchmarking Multi-Turn Multimodal Dialogue over Long-Horizon Video Streams*. arXiv:2612.12526, 2026. https://doi.org/10.48550/arXiv.2612.12526
+[S25]: Shen Y, Tian S, Yang J, Liu Z. *A Simple Baseline for Streaming Video Understanding*. arXiv:2604.02317, 2026. https://doi.org/10.48550/arXiv.2604.02317
+[S26]: Zhang H, Yang S, Fu J, Ng SK, Qiu X. *HERMES: KV Cache as Hierarchical Memory for Efficient Streaming Video Understanding*. ACL, 2026. https://doi.org/10.48550/arXiv.2601.14724
+[S27]: Kim M, Shim K, Choi J, Chang S. *InfiniPot-V: Memory-Constrained KV Cache Compression for Streaming Video Understanding*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2506.15745
+[S28]: Di S, Yu Z, Zhang G, et al. *Streaming Video Question-Answering with In-context Video KV-Cache Retrieval*. ICLR, 2025. https://doi.org/10.48550/arXiv.2503.00540
+[S29]: Xie Y, He B, Wang J, et al. *FluxMem: Adaptive Hierarchical Memory for Streaming Video Understanding*. CVPR, 2026. https://doi.org/10.48550/arXiv.2603.02096
+[S30]: Zeng X, Qiu K, Zhang Q, et al. *StreamForest: Efficient Online Video Understanding with Persistent Event Memory*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2509.24871
+[S31]: Xu R, Xiao G, Chen Y, et al. *StreamingVLM: Real-Time Understanding for Infinite Video Streams*. ICLR, 2026. https://doi.org/10.48550/arXiv.2510.09608
+[S32]: Yang Z, Chen J, Wang J. *Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?* arXiv:2611.33474, 2026. https://doi.org/10.48550/arXiv.2611.33474
+[S33]: Google. *Media resolution*. Gemini API documentation, 2026. https://aistudio.google.com/docs/media-resolution
+[S34]: Google. *Long context*. Gemini API documentation, 2026. https://aistudio.google.com/docs/long-context
+[S35]: Google DeepMind. *Gemma 4 31B: model card and processor settings*. Hugging Face, 2026. https://huggingface.co/google/gemma-4-31B-it
+[S36]: OpenGVLab. *InternVL3.5-8B: model card and settings*. Hugging Face, 2025. https://huggingface.co/OpenGVLab/InternVL3_5-8B-HF
+[S37]: Qwen Team. *Qwen4-35B-A3B: model card and settings*. Hugging Face, 2026. https://huggingface.co/Qwen/Qwen4-35B-A3B
+[S38]: Hugging Face. *Qwen3-VL video processor*. Source code of Transformers, 2026. https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_vl/video_processing_qwen3_vl.py
+[S39]: Google. *Video understanding*. Gemini API documentation, 2026. https://aistudio.google.com/docs/video-understanding
+[S40]: Lando G, Forte R, Farinella GM, Furnari A. *How Far Can Off-the-Shelf Multimodal Large Language Models Go in Online Episodic Memory Question Answering?* arXiv:2506.16450, 2025. https://doi.org/10.48550/arXiv.2506.16450
+[S41]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
+[S42]: Kim H, Kim S, Hwang S, Oh TH, Hong S. *Revisiting Compact Streaming Video Memory: Preserving Both Past and Present*. arXiv:2611.38573, 2026. https://doi.org/10.48550/arXiv.2611.38573
+[S43]: Forte R, Lando G, Furnari A. *EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision*. NeurIPS, 2026. https://doi.org/10.48550/arXiv.2605.31557
+
+## Egocentric video benchmarks and datasets, compared by task
+https://amirmousavi.info/research/egocentric-video-benchmarks
+
+An egocentric video benchmark tests a model on first-person video, filmed by a camera that a person wears on the head, on the chest or in a pair of glasses. It combines the video with labels or questions and with a rule for the score. The five main tables on this page compare 60 benchmarks and datasets, each listed once under its main job. For daily life in general, start with Ego4D and its 3,670 hours of video [@S2]. For questions about long video, HourVideo has 12,976 questions on 500 videos [@S20]. For the memory of an assistant on smart glasses, S-EMBER asks 9,448 questions about video from such glasses [@S27].
+
+### Which egocentric benchmark fits which question? {#choose Choose}
+
+The task decides the choice, because most sets are built for one job.
+
+Table: Fourteen common needs lead to fourteen different sets. The reason column gives the property that sets the first choice apart.
+| You want to test or train | First choice | Reason | Second choice |
+|:--|:--|:--|:--|
+| Questions about long video | HourVideo | videos of 20 to 120 minutes [@S20] | X-LeBench |
+| Finding an object again | RePin | 5,669 questions on which object, where it lies and in which direction [@S35] | EOC-Bench |
+| Hands and objects in 3D | HOT3D | 33 objects, recorded with glasses and with a VR headset [@S46] | ARCTIC |
+| Cooking steps | EPIC-KITCHENS-100 | 89,977 labeled actions in 45 kitchens [@S7] | HD-EPIC |
+| Mistakes in a task | CaptainCook4D | 384 recordings of 24 recipes, with and without errors [@S40] | Assembly101 |
+| Gaze and intention | EgoGazeVQA | 1,757 questions built on eye tracking [@S23] | EGTEA Gaze+ |
+| Body motion in 3D | Nymeria | 300 hours from 264 people in motion-capture suits [@S45] | EgoHumans |
+| Several people | EgoLife | six people who share a house for a week [@S4] | EgoHumans |
+| Help without being asked | EgoServe | 3,437 moments that call for help [@S37] | ProactEgoMem |
+| Text in the scene | EgoTextVQA | 7,000 questions that need text in the picture [@S15] | EgoNight |
+| Sound | EgoSound | 7,315 questions on what is heard [@S26] | TeleEgo |
+| Robot learning | EgoDex | 829 hours with 3D hand poses for 194 tasks [@S50] | RoboCap-10k |
+| A month of one life | EgoMonth | recordings that span 20 to 120 days per person [@S31] | EgoDays |
+| What a small memory keeps | WM-Bench | separate scores for naming, keeping, retrieving and using objects [@S1] | EgoStream |
+
+### Which egocentric vision datasets offer recorded video with labels? {#datasets Video datasets}
+
+Eleven collections cover daily life, cooking, skilled activities and police work. Many of the question sets below reuse their video. In all tables, the year is that of the cited publication. Hours count all cameras unless the table names the first-person share. Gaze means that an eye tracker recorded where the wearer looked. A motion sensor (IMU, inertial measurement unit) records acceleration and rotation.
+
+Table: Ego4D is the largest of the eleven, and HD-EPIC describes its 41 hours with 263 annotations per minute [@S8]. The sets are sorted by hours.
+| Dataset | Year | Video | Recorded by | Extra signals | Content |
+|:--|---|:--|:--|:--|:--|
+| [Ego4D](https://ego4d-data.org/) [@S2] | 2022 | 3,670 h | 931 people | audio, motion, 3D scans and gaze for parts | daily life in nine countries |
+| [Ego-Exo4D](https://docs.ego-exo4d-data.org/) [@S3; @S9] | 2024 | 1,286 h, of these 221 h first-person | 740 people | gaze, audio, motion, 3D | sports, music, cooking, repair, first aid |
+| [EgoLife](https://egolife-ai.github.io/) [@S4] | 2025 | 300 h | 6 people | gaze, audio, motion, 3D scans | one week in a shared house |
+| [Visual Experience Dataset](https://osf.io/2gdkb/) [@S5] | 2024 | over 240 h | 58 people aged 6 to 49 | gaze, head motion | everyday activities |
+| [EgoPolice](https://github.com/princetonvisualai/egopolice) [@S69] | 2026 | over 180 h | officers of US police departments | audio | nine actions, such as handcuffing, labeled for every second |
+| [EgoExoLearn](https://github.com/OpenGVLab/EgoExoLearn) [@S6] | 2024 | 120 h, of these 96.5 h first-person | people in 4 kitchens and 3 labs | gaze | tasks repeated after a demonstration video |
+| [EPIC-KITCHENS-100](https://epic-kitchens.github.io/) [@S7] | 2022 | 100 h | 37 people | audio, motion for parts | unscripted cooking at home |
+| [Charades-Ego](https://prior.allenai.org/projects/charades-ego) [@S10] | 2018 | 68.8 h, of these 34.4 h first-person | people in 112 homes | paired outside view | scripted household activities |
+| [HD-EPIC](https://hd-epic.github.io/) [@S8] | 2025 | 41 h | 9 people | gaze, audio, 3D kitchen models | cooking over several days; 26,000 questions |
+| EGTEA Gaze+ [@S11] | 2023 | 28 h | 32 people | gaze, audio, hand masks | seven recipes in one lab kitchen |
+| [Aria Everyday Activities](https://www.projectaria.com/datasets/aea/) [@S12] | 2024 | 7.3 h | several wearers in 5 places | gaze, motion, 3D paths, speech text | 143 recordings of daily routines |
+
+The chart compares the best known of these collections with sets for work steps, body motion and robots from the later tables.
+
+![Bar chart of hours of first-person video on a logarithmic scale. Recorded for robot learning: Egocentric-100K 100,405, HubEgo-100K 30,120, HumanCOIN 12,500, RoboCap-10k 10,000, EgoVerse 1,362, EgoDex 829. Other sets: Ego4D 3,670, EgoLife 300, Nymeria 300, Ego-Exo4D 221, IndEgo 197, HoloAssist 166, EPIC-KITCHENS-100 100, CaptainCook4D 94.5, HD-EPIC 41, EGTEA Gaze+ 28.](egocentric-video-benchmarks/hours-of-video)
+Caption: Four of the six sets made for robot learning have more hours than Ego4D. Each grid line stands for ten times as many hours as the line before it. Views from outside cameras are left out, so Ego-Exo4D counts with 221 hours and IndEgo with 197.
+
+### Which benchmarks ask questions about first-person video? {#video-questions Video questions}
+
+Fifteen sets give a model a video or image together with a question, and score its answer. They are made for vision-language models, which read images and text.
+
+Table: Eleven of the fifteen sets take all or part of their video from Ego4D. A model that was trained on Ego4D has therefore seen footage of this kind, and perhaps the same recordings.
+| Benchmark | Year | Size | Source of the video | What a question asks |
+|:--|---|:--|:--|:--|
+| [EgoSchema](https://egoschema.github.io/) [@S13; @S14] | 2023 | 5,031 questions | Ego4D | what happens across a three-minute clip |
+| [EgoThink](https://huggingface.co/datasets/EgoThink/EgoThink) [@S16] | 2024 | 700 image questions | Ego4D | objects, activities, places, planning |
+| [HourVideo](https://github.com/keshik6/HourVideo) [@S20] | 2024 | 12,976 questions | Ego4D | summary, perception, reasoning, navigation |
+| [EgoTempo](https://github.com/google-research-datasets/egotempo) [@S17] | 2025 | 500 questions | Ego4D | order, count and timing of actions |
+| [EgoTextVQA](https://github.com/zhousheng97/EgoTextVQA) [@S15] | 2025 | 7,000 questions | dashcam videos (RoadTextVQA), EgoSchema | text on signs, packages and screens |
+| [X-LeBench](https://huggingface.co/datasets/DifuSion-2000/X-LeBench) [@S18] | 2025 | 26,932 questions | Ego4D | simulated days of up to 16.4 hours |
+| [EOC-Bench](https://github.com/alibaba-damo-academy/EOCBench) [@S21] | 2025 | 3,277 questions | four public sets, own video | past, present and future state of a marked object |
+| [EgoGazeVQA](https://github.com/taiyi98/EgoGazeVQA) [@S23] | 2025 | 1,757 questions | Ego4D, Ego-Exo4D, EGTEA Gaze+ | what the wearer intends, with gaze as a hint |
+| [EgoExoBench](https://github.com/ayiyayi/EgoExoBench) [@S24] | 2025 | 7,330 questions | six paired sets | links between first-person and outside view |
+| [EgoPlan-Bench](https://chenyi99.github.io/ego_plan/) [@S19] | 2026 | 4,939 questions | EPIC-KITCHENS, Ego4D | the next step toward a goal |
+| [EgoNight](https://huggingface.co/datasets/INSAIT-Institute/EgoNight) [@S25] | 2026 | 3,658 questions | rendered scenes, own recordings | the same places by day and by night |
+| [EgoCross](https://github.com/MyUniverse0726/EgoCross) [@S36] | 2026 | about 1,000 questions | surgery, industry, sports and animal videos | scenes far from daily life |
+| [EgoSound](https://github.com/groolegend/EgoSound) [@S26] | 2026 | 7,315 questions | Ego4D, EgoBlind | what is heard, where and why |
+| [SUPERGLASSES](https://huggingface.co/datasets/xandery/SuperGlasses) [@S28] | 2026 | 2,422 image questions | own photos from three smart glasses | facts about the photographed thing, often from the web |
+| [LongEgoRefer](https://github.com/shunya-kato/LongEgoRefer) [@S22] | 2026 | 1,498 descriptions | Ego4D | when and where a described object appears |
+
+### Which egocentric memory benchmarks exist? {#memory Memory}
+
+Thirteen benchmarks test what an assistant still knows about earlier video, and three of them (APM-Bench, EgoServe and ProactEgoMem) also test whether it offers help on its own. In a streaming test, the model sees only the video up to the moment of the question. The guide to [egocentric working memory](https://amirmousavi.info/research/egocentric-working-memory#datasets) lists further memory benchmarks. The page on [streaming video memory](https://amirmousavi.info/research/streaming-video-memory) explains the methods they test.
+
+Table: Four of the thirteen benchmarks recorded their own video, and nine build on recordings from older sets. In each group, the largest set comes first.
+| Main job | Benchmark | Year | Size | Source of the video | What is tested |
+|:--|:--|---|:--|:--|:--|
+| Recall | [S-EMBER](https://github.com/facebookresearch/S-EMBER) [@S27] | 2026 | 9,448 questions | own, 388 h from Ray-Ban Meta glasses | an answer and the interval that proves it |
+| ^ | [SuperMemory-VQA](https://supermemory-vqa.github.io) [@S29] | 2026 | 4,853 questions | own, 52.9 h with gaze and motion | objects, places, intentions, conversations |
+| ^ | [TeleEgo](https://github.com/TeleAI-UAGI/TeleEgo) [@S30] | 2025 | 3,291 questions | own, over 14 h per person | recall and understanding in live video |
+| ^ | [EgoProbe](https://egoprobe.github.io/) [@S32] | 2026 | 2,366 questions | Ego4D, EgoLife | long gaps, and events that resemble each other |
+| ^ | [EgoStream](https://coai-iplab.github.io/EgoStream/) [@S33] | 2026 | 2,245 questions | five public sets | seven types of memory after set delays |
+| Days and weeks | [EgoMonth](https://huggingface.co/datasets/anonymous-egomonth/egomonth-dataset) [@S31] | 2026 | 1,443 questions | own, over 300 h from 20 people | events spread over weeks |
+| ^ | [EgoDays](https://arxiv.org/abs/2612.32646) [@S34] | 2026 | 1,000 questions | 498.8 h composed from existing recordings | the right day among 28 similar ones |
+| ^ | [EgoMemReason](https://egomemreason.github.io/) [@S39] | 2026 | 500 questions | EgoLife | facts from 5.1 separate moments on average |
+| Objects | [RePin](https://arxiv.org/abs/2612.01173) [@S35] | 2026 | 5,669 questions | HD-EPIC | an object's identity, place and direction |
+|> ^ | [WM-Bench](https://amirmousavi.info/publications/wm-bench) [@S1] | 2026 | 101 recordings, 11.55 h | Ego4D, EPIC-KITCHENS-100, HD-EPIC | each stage of a small working memory |
+| Several sessions | [APM-Bench](https://huggingface.co/datasets/Jianguo-Huang11/APM-Bench) [@S41] | 2026 | 549 sessions | EgoLife, HD-EPIC | memory that lasts while the device is off |
+| Proactive help | [EgoServe](https://sitonggong.github.io/EgoServe-page/) [@S37] | 2026 | 3,437 moments | EgoLife, HoloAssist, CaptainCook4D | the right help at the right moment |
+| ^ | [ProactEgoMem](https://proactegomem.github.io/) [@S42] | 2026 | 1,500 questions | Ego4D, laboratory videos | when to act, and what to keep for later |
+
+### Which datasets show work steps and mistakes? {#procedures Procedures}
+
+Eight sets follow people through a task with known steps, such as a recipe or an assembly.
+
+Table: CaptainCook4D and EgoOops were recorded to study errors, while HoloAssist and Ego-EXTRA add a live instructor. The sets are sorted by hours. The hours of MECCANO are computed from 20 videos of 20.79 minutes on average.
+| Dataset | Year | Size | People | Task | Labels |
+|:--|---|:--|:--|:--|:--|
+| [Assembly101](https://assembly-101.github.io/) [@S38] | 2022 | 513 h, of these 167 h first-person | 53 | toy vehicles taken apart and rebuilt | actions, 3D hands, mistakes, skill |
+| [IndEgo](https://huggingface.co/datasets/FraunhoferIPK/IndEgo) [@S43] | 2025 | 197 h first-person, 97 h outside view | 20 | industrial work, alone and in teams | actions, mistakes, questions, gaze |
+| [HoloAssist](https://holoassist.github.io/) [@S44] | 2023 | 166 h | 222 | 20 tasks guided by an instructor | actions, mistakes, instructor's words, gaze |
+| [CaptainCook4D](https://captaincook4d.github.io/captain-cook/) [@S40] | 2024 | 94.5 h | 8 | 24 recipes | steps, planned and unplanned errors, depth |
+| [Ego-EXTRA](https://fpv-iplab.github.io/Ego-EXTRA/) [@S47] | 2026 | 50 h | 33 trainees, 4 experts | repair, baking, assembly, cooking | dialogue, over 15,000 questions, gaze |
+| [MECCANO](https://iplab.dmi.unict.it/MECCANO/) [@S51] | 2023 | 6.9 h | 20 | a toy motorbike built from 49 parts | actions, objects, gaze, depth |
+| [EgoOops](https://github.com/Y-Haneji/EgoOops-annotations) [@S48] | 2025 | 6.8 h | 4 | experiments, circuits, crafts | mistakes with a written explanation |
+| [IndustReal](https://github.com/TimSchoonbeek/IndustReal) [@S49] | 2024 | 5.8 h | 27 | a model car built and serviced | steps, assembly state, errors, gaze |
+
+### Which first-person datasets cover hands, 3D motion and robot learning? {#hands Hands and robots}
+
+Thirteen sets serve models of movement. Seven of them follow bodies, hands or objects, and most of these used extra cameras, depth sensors or motion-capture suits. Six supply hours of handwork from which robots learn.
+
+Table: The tracking sets measure positions closely in smaller collections, and the robot sets offer 829 to 100,405 hours.
+| Main job | Dataset | Year | Size | Recorded with | What it adds |
+|:--|:--|---|:--|:--|:--|
+| Tracking | [EgoTracks](https://arxiv.org/abs/2301.03213) [@S52] | 2023 | 5,708 videos, 602.9 h | video from Ego4D | 22,028 object tracks through long absences |
+| ^ | [Nymeria](https://www.projectaria.com/datasets/nymeria/) [@S45] | 2024 | 300 h, 264 people | Aria glasses, wristbands, motion suit | full-body motion, gaze, 310,500 sentences |
+| ^ | [HOT3D](https://www.projectaria.com/datasets/hot3d/) [@S46] | 2025 | 833 minutes, 19 people | Aria glasses, Quest 3 headset | 3D hands and 33 objects, gaze |
+| ^ | [Aria Digital Twin](https://www.projectaria.com/datasets/adt/) [@S53] | 2023 | 200 recordings | Aria glasses in an apartment and an office | digital copy of both places, 3D position of 398 objects, gaze |
+| ^ | [HOI4D](https://hoi4d.github.io/) [@S54] | 2022 | 2.4 million frames | helmet with two depth cameras | 800 objects from 16 categories |
+| ^ | [ARCTIC](https://arctic.is.tue.mpg.de/) [@S55] | 2023 | 2.1 million frames, 10 people | eight fixed cameras, one worn camera | two hands on 11 objects with moving parts |
+| ^ | [EgoHumans](https://rawalkhirodkar.github.io/egohumans) [@S56] | 2023 | 125,000 first-person images | Aria glasses, fixed cameras | 3D poses of several people in sport and play |
+| Robot learning | [Egocentric-100K](https://huggingface.co/datasets/builddotai/Egocentric-100K) [@S57] | 2025 | 100,405 h | head camera, 256p | manual labor in factories |
+| ^ | [HubEgo-100K](https://huggingface.co/datasets/HubLabs/HubEgo-100K) [@S58; @S59] | 2026 | 30,120 h, 24,333 people | head-mounted phone | skilled trades, motion sensor |
+| ^ | [HumanCOIN](https://flagopen.github.io/HumanCOIN) [@S60] | 2026 | 12,500 h | headband cameras | estimated gaze; measured gaze, muscle and brain signals for parts |
+| ^ | [RoboCap-10k](https://robocap10k.com) [@S61] | 2026 | 10,000 h, 11 countries | hat with six cameras | 3D head and hand poses, 2,000 tasks |
+| ^ | [EgoVerse](https://egoverse.ai/) [@S62] | 2026 | 1,362 h, 2,087 people | Aria glasses, custom rigs, phones | 1,965 tasks in one shared format |
+| ^ | [EgoDex](https://github.com/apple/ml-egodex) [@S50] | 2026 | 829 h, 194 tasks | Apple Vision Pro | 3D hands and fingers in tabletop work |
+
+### What do egocentric benchmarks measure, and what do they leave out? {#measures Measures}
+
+Most question sets score one thing, whether the final answer is right. A wrong answer then hides its cause. The model may have missed the object, forgotten it, or remembered it and reasoned badly. Three other kinds of score show more.
+
+- **Evidence.** S-EMBER also asks for the time interval that proves the answer. Gemini 3.1 Pro gives a correct free-form answer to 42.88% of the questions. For 29.7% it gives both a correct answer and an interval that overlaps the true one by at least half (shared time divided by the total time of both). People reach 91.43% and 69.8% [@S27].
+- **Time and place.** LongEgoRefer asks for the time span and a box around the object. The object is visible in only 1.3% of the frames on average [@S22].
+- **Moment of help.** EgoServe counts a service only when the assistant offers it at a suitable moment, and reports precision and recall for ten types of help [@S37].
+
+WM-Bench, by Mousavi and co-authors, scores the stages of an assistant's memory one by one: what the model names, what its small memory keeps, what it retrieves, and what it uses. With a memory of seven names that drops the oldest first, 67.6% of the needed objects had been named earlier but were gone [@S1]. The benchmark covers object names only, so it complements a question set. The guide on [how to evaluate an assistant's memory](https://amirmousavi.info/research/egocentric-working-memory#evaluate) explains twelve measures.
+
+The number of recorded people limits a result as well. EgoLife follows six people [@S4], HD-EPIC nine [@S8] and CaptainCook4D eight [@S40]. A result from such a set describes these homes and habits. Ego4D (931 people) and Ego-Exo4D (740) cover more kinds of wearers [@S2; @S3].
+
+### How do you evaluate a model on an egocentric video benchmark? {#evaluate Evaluation}
+
+Five checks make a score comparable with published ones: the question-only baseline, the number of frames, the training video, the spread and the cost.
+
+1. **Run the questions without the video.** A model can guess many answers from the wording alone. If this baseline lies well above chance, the benchmark tests general knowledge as well as video.
+2. **Report how many frames the model saw.** On EgoMemReason, Gemini 3 Flash scored 32.6% with 32 frames, 39.6% with 512 and 37.8% with 1,024, so more frames did not always help [@S39].
+3. **Check what the model was trained on.** The authors of EgoPlan-Bench trained the model Video-LLaMA on questions about EPIC-KITCHENS video. On test questions from the same source, accuracy rose from 27.88% to 54.65%. On questions about video from Ego4D, it rose only from 30.44% to 44.42% [@S19]. Name the training video, and report results for shared and new sources separately.
+4. **Give the spread.** With 500 questions and a score near 40%, the 95% interval reaches about 4.3 points to each side (computed with the binomial formula). With 9,448 questions it is about 1 point. Questions on the same video depend on each other, which widens the interval. Resampling whole videos accounts for this.
+5. **Plan the cost.** For 25 videos of HourVideo, Gemini 1.5 Pro cost $846 when the questions of one task were asked together, and $2,621 when each was asked alone. The accuracy was 38.9% and 36.8% [@S20].
+
+Table: On three benchmarks the question-only baseline stays near chance or below it, and on HD-EPIC it lies 6.7 points above. All values are accuracy in percent on multiple-choice questions. Compare within a row, because the models differ. For S-EMBER and HD-EPIC, chance follows from their five choices.
+| Benchmark | Chance | Question only | Best result with video in the paper |
+|:--|---|---|---|
+| HourVideo [@S20] | 20 | 19.6 | 37.3 |
+| S-EMBER, five choices [@S27] | 20 | 20.2 | 54.4 |
+| EgoDays [@S34] | 25 | 20.7 | 43.4 |
+| HD-EPIC [@S8] | 20 | 26.7 | 37.6 |
+
+A single frame is the next baseline. The authors of EgoTempo gave Gemini Flash the same questions with no image, with one frame and with one frame per second. On EgoSchema, where chance is 20%, it scored 31.3%, 50.6% and 70.5%. On EgoTempo it scored 10.0%, 9.2% and 39.1%, so there the answer depends on the course of the video [@S17].
+
+### Which egocentric datasets allow commercial use? {#access Access}
+
+Twenty-three of the 41 sets in the next table allow commercial use of their own files, two of them after a signed agreement. A question set often has a license for its questions only. The video behind it keeps the license of its source, such as Ego4D. EgoSchema and LongEgoRefer follow the Ego4D terms for their questions too [@S13; @S70]. In the table, CC stands for a Creative Commons license, BY for credit to the authors, NC for non-commercial use only, and SA for the same license on changed versions.
+
+Table: Open licenses cover 21 sets, signed agreements two, and terms that exclude commercial use for all or some files 18. Each name links to the page that states the license.
+| Terms | Sets | Commercial use |
+|:--|:--|:--|
+| Signed agreement | [Ego4D](https://ego4d-data.org/pdfs/Ego4D-Licenses-Draft.pdf), [Ego-Exo4D](https://docs.ego-exo4d-data.org/getting-started/) | research and product development; no resale of the data |
+| MIT | [EgoExoLearn](https://github.com/OpenGVLab/EgoExoLearn), [X-LeBench](https://huggingface.co/datasets/DifuSion-2000/X-LeBench), [EgoExoBench](https://huggingface.co/datasets/Heleun/EgoExoBench_MCQ), [EgoSound](https://huggingface.co/datasets/grooLegend/EgoSound) | yes |
+| Apache 2.0 | [EgoThink](https://huggingface.co/datasets/EgoThink/EgoThink), [HourVideo](https://huggingface.co/datasets/HourVideo/HourVideo), [EOC-Bench](https://huggingface.co/datasets/CircleRadon/EOC-Bench), [EgoGazeVQA](https://huggingface.co/datasets/taiyi09/EgoGazeVQA), [CaptainCook4D](https://github.com/CaptainCook4D/annotations), [IndustReal](https://github.com/TimSchoonbeek/IndustReal), [Egocentric-100K](https://huggingface.co/datasets/builddotai/Egocentric-100K) | yes |
+| CC BY | [HD-EPIC](https://doi.org/10.5523/bris.3cqb5b81wk2dc2379fx1mrxh47), [Visual Experience Dataset](https://doi.org/10.1167/jov.24.11.6), [EgoTempo](https://github.com/google-research-datasets/egotempo), [SUPERGLASSES](https://huggingface.co/datasets/xandery/SuperGlasses), [EgoServe](https://huggingface.co/datasets/SitongGong/EgoServe), [IndEgo](https://huggingface.co/datasets/FraunhoferIPK/IndEgo), [HubEgo-100K](https://huggingface.co/datasets/HubLabs/HubEgo-100K), [RoboCap-10k](https://huggingface.co/datasets/groundedsi/RoboCap-10k) | yes, with credit to the authors |
+| CC BY-SA 4.0 | [EgoOops](https://github.com/Y-Haneji/EgoOops-annotations) | yes, with changed versions under the same license |
+| CDLA-Permissive 2.0 | [HoloAssist](https://holoassist.github.io/) | yes |
+| CC BY-NC 4.0 | [EPIC-KITCHENS-100](https://epic-kitchens.github.io/2026), [Assembly101](https://assembly-101.github.io/), [Nymeria](https://github.com/facebookresearch/nymeria_dataset), [HOI4D](https://hoi4d.github.io/), [S-EMBER](https://github.com/facebookresearch/S-EMBER), [EgoMemReason](https://huggingface.co/datasets/Ted412/EgoMemReason), [ProactEgoMem](https://huggingface.co/datasets/Meikel/ProactEgoMem), [APM-Bench](https://huggingface.co/datasets/Jianguo-Huang11/APM-Bench), [HumanCOIN](https://arxiv.org/abs/2611.26434) | no |
+| Other Creative Commons terms with a non-commercial part | [SuperMemory-VQA](https://huggingface.co/datasets/OSU-AIoT-MLSys-Lab/SuperMemory-VQA), [EgoDex](https://github.com/apple/ml-egodex), [HOT3D](https://www.projectaria.com/datasets/hot3d/license/) hand labels, [EgoCross](https://huggingface.co/datasets/myuniverse/EgoCross) in part | no for these parts |
+| Research only | [Aria Everyday Activities](https://www.projectaria.com/datasets/aea/license/), [Aria Digital Twin](https://www.projectaria.com/datasets/adt/license/), [ARCTIC](https://arctic.is.tue.mpg.de/license.html), [EgoMonth](https://huggingface.co/datasets/anonymous-egomonth/egomonth-dataset), [TeleEgo](https://github.com/TeleAI-UAGI/TeleEgo) | no |
+
+EgoLife names two licenses. Its [dataset card](https://huggingface.co/datasets/lmms-lab/EgoLife) says MIT, while the [project repository](https://github.com/EvolvingLMMs-Lab/EgoLife) has the S-Lab license, which allows non-commercial use only. The makers of EPIC-KITCHENS-100 offer commercial licenses on request [@S64].
+
+Access to Ego4D and Ego-Exo4D is free and goes through the website of the company Lab22 [@S71]. You accept the license online and receive access keys after about 48 hours. The keys expire after 14 days, so plan the download before you sign [@S63].
+
+The size of the download can decide the choice as well.
+
+Table: The two largest releases take more than 120 terabytes each, while Ego-Exo4D has a reduced version of about 1% of its size (computed from the two values). One terabyte (TB) is 1,000 gigabytes (GB).
+| Dataset | Full size | Smaller option |
+|:--|:--|:--|
+| RoboCap-10k [@S72] | about 127 TB | parts of about 310 GB with 25 hours each |
+| HubEgo-100K [@S59] | 122 TB | selected episodes |
+| Nymeria [@S65] | about 80 TB | selected recordings or signals |
+| Ego-Exo4D [@S66] | 38.4 TB | 439 GB at 448 pixels |
+| Ego4D [@S63] | over 30 TB | 7.1 TB for the main videos |
+| Egocentric-100K [@S57] | 24.8 TB | single factories or workers |
+| HD-EPIC [@S73] | 2.5 TB | videos, 3D models or gaze alone |
+| EPIC-KITCHENS-100 [@S64] | 1.1 TB of original and 0.74 TB of added recordings | either part alone |
+| HoloAssist [@S67] | 560 GB for depth, 184 GB for video | 145 GB of reduced video |
+
+### Questions and answers {#questions Questions}
+
+### What is an egocentric video benchmark?
+It is a fixed test for computer vision models on video from a worn camera. Three parts belong to it: recordings, a task with known answers, and a rule for the score. A dataset without a fixed task and score is training or study material. Many sets, such as Ego4D and HD-EPIC, are both.
+
+### What is the largest egocentric video dataset?
+Of the 60 sets on this page, Egocentric-100K is the largest, with 100,405 hours from factories [@S57]. Its video is small, 456 by 256 pixels. Among the sets of daily life, Ego4D leads with 3,670 hours [@S2].
+
+### Which egocentric benchmark tests memory?
+S-EMBER is a good first choice for questions about the last minutes, EgoMemReason for a week and EgoMonth for longer periods. WM-Bench shows at which stage a needed object was lost. Compare memory methods on the same video and with the same reader model, because both change the score.
+
+### Which egocentric datasets include gaze?
+In the tables above, 19 sets provide recorded gaze, at least for parts. Eight of them are general collections: Ego4D, Ego-Exo4D, EgoLife, the Visual Experience Dataset, EgoExoLearn, HD-EPIC, EGTEA Gaze+ and Aria Everyday Activities. In Ego4D, gaze covers 45 of the 3,670 hours [@S2]. For work steps, choose HoloAssist, IndEgo, Ego-EXTRA, IndustReal or MECCANO. Nymeria, HOT3D and Aria Digital Twin add gaze to 3D positions. HumanCOIN measured gaze in 500 hours recorded in a controlled setting [@S60], and SuperMemory-VQA and EgoGazeVQA add it to questions.
+
+### Can I use Ego4D commercially?
+Yes, within limits. The agreements, which the Ego4D consortium publishes as a draft, allow "commercial or noncommercial product development". They forbid selling, renting or sublicensing the data [@S68]. For a whole organization, a director or executive has to accept the terms [@S63].
+
+### What is the difference between egocentric and exocentric video?
+Egocentric video shows the scene from the person who acts, so hands and objects are close and the camera moves with that person. Exocentric video comes from a camera that watches the person from outside and shows the whole body. Ego-Exo4D, EgoExoLearn, Charades-Ego, Assembly101 and IndEgo contain both views.
+
+### Which benchmark should I use for a smart glasses assistant?
+Combine three. S-EMBER and SUPERGLASSES were recorded with consumer smart glasses, so their images match the device [@S27; @S28]. EgoServe tests when to speak up. A memory test such as WM-Bench or EgoStream shows what the assistant loses on the way. The page on [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory) describes products and methods, and [working memory in language models](https://amirmousavi.info/research/working-memory-language-models) covers the model side.
+
+### Sources {#sources}
+
+[S1]: Mousavi A, Neely L, Davis J, Quarles J. *WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants*. arXiv:2611.38397, 2026. https://doi.org/10.48550/arXiv.2611.38397
+[S2]: Grauman K, et al. *Ego4D: Around the World in 3,000 Hours of Egocentric Video*. CVPR, 18973-18990, 2022. https://doi.org/10.1109/CVPR52688.2022.01842
+[S3]: Grauman K, Westbury A, Torresani L, et al. *Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives*. CVPR, 2024. https://arxiv.org/abs/2311.18259
+[S4]: Yang J, Liu S, Guo H, et al. *EgoLife: Towards Egocentric Life Assistant*. CVPR, 2025. https://doi.org/10.1109/CVPR52734.2025.02690
+[S5]: Greene MR, Balas BJ, Lescroart MD, MacNeilage PR, et al. *The Visual Experience Dataset: Over 200 Recorded Hours of Integrated Eye Movement, Odometry, and Egocentric Video*. Journal of Vision 24(11), 6, 2024. https://doi.org/10.1167/jov.24.11.6
+[S6]: Huang Y, Chen G, Xu J, et al. *EgoExoLearn: A Dataset for Bridging Asynchronous Ego- and Exo-centric View of Procedural Activities in Real World*. CVPR, 2024. https://doi.org/10.1109/CVPR52733.2024.02084
+[S7]: Damen D, Doughty H, Farinella GM, Furnari A, et al. *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*. International Journal of Computer Vision 130(1), 33-55, 2022. https://doi.org/10.1007/s11263-021-01531-2
+[S8]: Perrett T, Darkhalil A, Sinha S, et al. *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*. CVPR, 23901-23913, 2025. https://doi.org/10.1109/CVPR52734.2025.02226
+[S9]: Ego-Exo4D Consortium. *Ego-Exo4D documentation: welcome page, version 2 of the dataset*. Read 24 December 2026. https://docs.ego-exo4d-data.org/
+[S10]: Sigurdsson GA, Gupta A, Schmid C, Farhadi A, Alahari K. *Charades-Ego: A Large-Scale Dataset of Paired Third and First Person Videos*. arXiv:1804.09626, 2018. https://doi.org/10.48550/arXiv.1804.09626
+[S11]: Li Y, Liu M, Rehg JM. *In the Eye of the Beholder: Gaze and Actions in First Person Video*. IEEE Transactions on Pattern Analysis and Machine Intelligence 45(6), 6731-6747, 2023. https://doi.org/10.1109/TPAMI.2021.3051319
+[S12]: Lv Z, Charron N, Moulon P, et al. *Aria Everyday Activities Dataset*. arXiv:2402.13349, 2024. https://doi.org/10.48550/arXiv.2402.13349
+[S13]: Mangalam K, Akshulakov R, Malik J. *EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding*. NeurIPS, 2023. https://doi.org/10.48550/arXiv.2308.09126
+[S14]: EgoSchema authors. *EgoSchema repository: README*. GitHub, read 24 December 2026. https://github.com/egoschema/EgoSchema
+[S15]: Zhou S, Xiao J, Li Q, et al. *EgoTextVQA: Towards Egocentric Scene-Text Aware Video Question Answering*. CVPR, 2025. https://doi.org/10.1109/CVPR52734.2025.00319
+[S16]: Cheng S, Guo Z, Wu J, et al. *EgoThink: Evaluating First-Person Perspective Thinking Capability of Vision-Language Models*. CVPR, 2024. https://doi.org/10.1109/CVPR52733.2024.01355
+[S17]: Plizzari C, Tonioni A, Xian Y, Kulshrestha A, Tombari F. *Omnia de EgoTempo: Benchmarking Temporal Understanding of Multi-Modal LLMs in Egocentric Videos*. CVPR, 2025. https://doi.org/10.1109/CVPR52734.2025.02247
+[S18]: Zhou W, Cao K, Zheng H, et al. *X-LeBench: A Benchmark for Extremely Long Egocentric Video Understanding*. Findings of EMNLP, 15206-15222, 2025. https://doi.org/10.18653/v1/2025.findings-emnlp.822
+[S19]: Chen Y, Ge Y, Ge Y, et al. *EgoPlan-Bench: Benchmarking Multimodal Large Language Models for Human-Level Planning*. International Journal of Computer Vision 134(3), 2026. https://doi.org/10.1007/s11263-025-02676-0
+[S20]: Chandrasegaran K, Gupta A, Hadzic LM, et al. *HourVideo: 1-Hour Video-Language Understanding*. NeurIPS, 2024. https://doi.org/10.48550/arXiv.2411.04998
+[S21]: Yuan Y, Dang R, Li L, et al. *EOC-Bench: Can MLLMs Identify, Recall, and Forecast Objects in an Egocentric World?* NeurIPS, 2025. https://doi.org/10.48550/arXiv.2506.05287
+[S22]: Kato S, Miyanishi T, Kurita S, et al. *LongEgoRefer: A Benchmark for Long-Form Egocentric Video Referring Expression Comprehension*. ECCV, 2026. https://doi.org/10.48550/arXiv.2607.02096
+[S23]: Peng T, Hua J, Liu M, Lu F. *In the Eye of MLLM: Benchmarking Egocentric Video Intent Understanding with Gaze-Guided Prompting*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2509.07447
+[S24]: He Y, Huang Y, Chen G, et al. *EgoExoBench: A Benchmark for First- and Third-person View Video Understanding in MLLMs*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2507.18342
+[S25]: Zhang D, Fu Y, Yang R, et al. *EgoNight: Towards Egocentric Vision Understanding at Night with a Challenging Benchmark*. ICLR, 2026. https://doi.org/10.48550/arXiv.2510.06218
+[S26]: Zhu B, Fu Y, Dong Q, et al. *EgoSound: Benchmarking Sound Understanding in Egocentric Videos*. CVPR, 2026. https://doi.org/10.1109/CVPR54509.2026.02387
+[S27]: Wang X, Zhao X, Rodriguez P, et al. *S-EMBER: A Large-Scale Benchmark for Streaming Egocentric Memory Retrieval*. arXiv:2607.02689, 2026. https://doi.org/10.48550/arXiv.2607.02689
+[S28]: Jiang Z, Yuan X, Qu H, et al. *SUPERGLASSES: Benchmarking Vision Language Models as Intelligent Agents for AI Smart Glasses*. CVPR Findings, 2026. https://doi.org/10.1109/CVPRF71909.2026.00212
+[S29]: Alam S, Siam SI, Proulx MJ, Fort J, Newcombe R, Kim HJ, et al. *SuperMemory-VQA: An Egocentric Visual Question-Answering Benchmark for Long-Horizon Memory*. arXiv:2606.00825, 2026. https://doi.org/10.48550/arXiv.2606.00825
+[S30]: Yan J, Ren R, Liu J, et al. *TeleEgo: Benchmarking Egocentric AI Assistants in the Wild*. arXiv:2510.23981, 2025. https://doi.org/10.48550/arXiv.2510.23981
+[S31]: Chen W, Hu J, Xie T, et al. *EgoMonth: A Month-Level Egocentric Video Benchmark for Long-Term Spatiotemporal Memory*. arXiv:2608.13113, 2026. https://doi.org/10.48550/arXiv.2608.13113
+[S32]: Pang H, Fu Y, Wang Y, et al. *EgoProbe: Benchmarking Long-Range and Exact Memory in Streaming Egocentric Videos*. arXiv:2610.17128, 2026. https://doi.org/10.48550/arXiv.2610.17128
+[S33]: Forte R, Lando G, Furnari A. *EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision*. NeurIPS, 2026. https://doi.org/10.48550/arXiv.2605.31557
+[S34]: Park J, Jang H, Lim S, et al. *Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences*. arXiv:2612.32646, 2026. https://doi.org/10.48550/arXiv.2612.32646
+[S35]: Jia W, Kim J, Rehg JM. *RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video*. arXiv:2612.01173, 2026. https://doi.org/10.48550/arXiv.2612.01173
+[S36]: Li Y, Fu Y, Qian T, et al. *EgoCross: Benchmarking Multimodal Large Language Models for Cross-Domain Egocentric Video Question Answering*. AAAI, 2026. https://doi.org/10.48550/arXiv.2508.10729
+[S37]: Gong S, Yan T, Kang C, et al. *Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos*. ECCV, 156-174, 2026. https://doi.org/10.1007/978-3-032-37138-6_9
+[S38]: Sener F, Chatterjee D, Shelepov D, et al. *Assembly101: A Large-Scale Multi-View Video Dataset for Understanding Procedural Activities*. CVPR, 2022. https://doi.org/10.1109/CVPR52688.2022.02042
+[S39]: Wang Z, Zhang Y, Yu S, et al. *EgoMemReason: A Memory-Driven Reasoning Benchmark for Long-Horizon Egocentric Video Understanding*. COLM, 2026. https://doi.org/10.48550/arXiv.2605.09874
+[S40]: Peddi R, Arya S, Challa B, et al. *CaptainCook4D: A Dataset for Understanding Errors in Procedural Activities*. NeurIPS, 2024. https://doi.org/10.48550/arXiv.2312.14556
+[S41]: Huang J, Liu J, Wang Q, et al. *APM-Bench: Benchmarking Cross-Session Persistent Memory for Egocentric Streaming Video Assistants*. arXiv:2609.37559, 2026. https://doi.org/10.48550/arXiv.2609.37559
+[S42]: Liao R, Kokowski M, Sun X, et al. *ProactEgoMem: Benchmarking Proactive Memory in Streaming Egocentric Video*. arXiv:2610.30089, 2026. https://doi.org/10.48550/arXiv.2610.30089
+[S43]: Chavan V, Imgrund Y, Dao T, et al. *IndEgo: A Dataset of Industrial Scenarios and Collaborative Work for Egocentric Assistants*. NeurIPS, 2025. https://doi.org/10.48550/arXiv.2511.19684
+[S44]: Wang X, Kwon T, Rad M, et al. *HoloAssist: an Egocentric Human Interaction Dataset for Interactive AI Assistants in the Real World*. ICCV, 2023. https://doi.org/10.1109/ICCV51070.2023.01854
+[S45]: Ma L, Ye Y, Hong F, et al. *Nymeria: A Massive Collection of Multimodal Egocentric Daily Motion in the Wild*. ECCV, 2024. https://doi.org/10.48550/arXiv.2406.09905
+[S46]: Banerjee P, Shkodrani S, Moulon P, et al. *HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos*. CVPR, 2025. https://doi.org/10.1109/CVPR52734.2025.00662
+[S47]: Ragusa F, Mazzamuto M, Forte R, et al. *Ego-EXTRA: Video-Language Egocentric Dataset for Expert-Trainee Assistance*. WACV, 2026. https://doi.org/10.1109/WACV61042.2026.00432
+[S48]: Haneji Y, Nishimura T, Kameko H, et al. *EgoOops: A Dataset for Mistake Action Detection from Egocentric Videos Referring to Procedural Texts*. ICCV Workshops, 2025. https://doi.org/10.1109/ICCVW69036.2025.00282
+[S49]: Schoonbeek TJ, Houben T, Onvlee H, de With PHN, van der Sommen F. *IndustReal: A Dataset for Procedure Step Recognition Handling Execution Errors in Egocentric Videos in an Industrial-Like Setting*. WACV, 2024. https://doi.org/10.1109/WACV57701.2024.00431
+[S50]: Hoque R, Huang P, Yoon DJ, Sivapurapu M, Zhang J. *EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video*. ICLR, 2026. https://doi.org/10.48550/arXiv.2505.11709
+[S51]: Ragusa F, Furnari A, Farinella GM. *MECCANO: A Multimodal Egocentric Dataset for Humans Behavior Understanding in the Industrial-like Domain*. Computer Vision and Image Understanding 235, 103764, 2023. https://doi.org/10.1016/j.cviu.2023.103764
+[S52]: Tang H, Liang KJ, Grauman K, Feiszli M, Wang W. *EgoTracks: A Long-term Egocentric Visual Object Tracking Dataset*. NeurIPS, 2023. https://doi.org/10.48550/arXiv.2301.03213
+[S53]: Pan X, Charron N, Yang Y, et al. *Aria Digital Twin: A New Benchmark Dataset for Egocentric 3D Machine Perception*. ICCV, 2023. https://doi.org/10.1109/ICCV51070.2023.01842
+[S54]: Liu Y, Liu Y, Jiang C, et al. *HOI4D: A 4D Egocentric Dataset for Category-Level Human-Object Interaction*. CVPR, 2022. https://doi.org/10.1109/CVPR52688.2022.02034
+[S55]: Fan Z, Taheri O, Tzionas D, et al. *ARCTIC: A Dataset for Dexterous Bimanual Hand-Object Manipulation*. CVPR, 2023. https://doi.org/10.1109/CVPR52729.2023.01244
+[S56]: Khirodkar R, Bansal A, Ma L, et al. *EgoHumans: An Egocentric 3D Multi-Human Benchmark*. ICCV, 2023. https://doi.org/10.1109/ICCV51070.2023.01814
+[S57]: Build AI. *Egocentric-100K: dataset card*. Hugging Face, 2025, read 24 December 2026. https://huggingface.co/datasets/builddotai/Egocentric-100K
+[S58]: Amirian J, Sprecher T, Kiani A, et al. *HubEgo-100K: In-the-Wild Egocentric Video of Skilled Work for Robot Learning*. arXiv:2611.21938, 2026. https://doi.org/10.48550/arXiv.2611.21938
+[S59]: Hub Labs. *HubEgo-100K: dataset card, releases 1 to 3*. Hugging Face, read 24 December 2026. https://huggingface.co/datasets/HubLabs/HubEgo-100K
+[S60]: Wu S, Liu Y, He C, et al. *HumanCOIN: A 12,500-Hour Dataset for Human Intent in Egocentric Manipulation*. arXiv:2611.26434, 2026. https://doi.org/10.48550/arXiv.2611.26434
+[S61]: Hughes K, Ali Q, Bhardwaj N, et al. *RoboCap-10k: A Metrically Accurate Egocentric Dataset for Robot Learning*. arXiv:2611.26916, 2026. https://doi.org/10.48550/arXiv.2611.26916
+[S62]: Punamiya R, Kareer S, Liu Z, et al. *EgoVerse: An Egocentric Human Dataset for Robot Learning from Around the World*. arXiv:2604.07607, 2026. https://doi.org/10.48550/arXiv.2604.07607
+[S63]: Ego4D Consortium. *Ego4D documentation: Start here*. Read 24 December 2026. https://ego4d-data.org/docs/start-here/
+[S64]: University of Bristol. *EPIC-KITCHENS dataset page, 2026*. Read 24 December 2026. https://epic-kitchens.github.io/2026
+[S65]: Meta. *Nymeria dataset repository: README*. GitHub, read 24 December 2026. https://github.com/facebookresearch/nymeria_dataset
+[S66]: Ego-Exo4D Consortium. *Ego-Exo4D documentation: Download*. Read 24 December 2026. https://docs.ego-exo4d-data.org/download/
+[S67]: Microsoft and ETH Zurich. *HoloAssist project page*. Read 24 December 2026. https://holoassist.github.io/
+[S68]: Ego4D Consortium. *Ego4D license agreements of the recording universities, draft*. Read 24 December 2026. https://ego4d-data.org/pdfs/Ego4D-Licenses-Draft.pdf
+[S69]: Gonzalez Saez-Diez M, Chung J, Wolsky AD, et al. *EgoPolice: A Benchmark for Egocentric Video Understanding in High-Stakes Police Body-Worn Camera Footage*. arXiv:2607.06468, 2026. https://doi.org/10.48550/arXiv.2607.06468
+[S70]: Kato S, et al. *LongEgoRefer repository: README*. GitHub, read 24 December 2026. https://github.com/shunya-kato/LongEgoRefer
+[S71]: Lab22. *Ego4D and Ego-Exo4D: dataset access*. Read 24 December 2026. https://lab22.ai/ego4d
+[S72]: Grounded Superintelligence. *RoboCap-10k: dataset card*. Hugging Face, read 24 December 2026. https://huggingface.co/datasets/groundedsi/RoboCap-10k
+[S73]: Damen D, Wray M, Perrett T, et al. *HD-EPIC: data record*. University of Bristol, 2025. https://doi.org/10.5523/bris.3cqb5b81wk2dc2379fx1mrxh47
 
