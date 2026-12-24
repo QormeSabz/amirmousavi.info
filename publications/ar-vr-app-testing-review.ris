@@ -1,0 +1,17 @@
+TY  - RPRT
+AU  - Mousavi, Amir
+TI  - Augmented Reality (AR) and Virtual Reality (VR) App Testing: A Review of GUI Test Automation, Session Playback and Tools
+T2  - Technical report
+PY  - 2026
+DA  - 2026/12/24
+UR  - https://amirmousavi.info/publications/ar-vr-app-testing-review
+KW  - Augmented reality app testing
+KW  - Virtual reality testing
+KW  - GUI test automation
+KW  - Record and replay
+KW  - ARCore playback
+KW  - Extended reality (XR)
+KW  - Test oracle
+KW  - Software testing
+AB  - Augmented reality (AR) apps draw virtual objects over the real world, and virtual reality (VR) apps replace the view of it. Developers need automated tests that operate an app through its graphical user interface (GUI) after every change. Such tests are hard: the input includes a room or a moving body, phone test tools miss virtual objects, and no single picture is correct. This report compares nine frameworks that play recorded sessions, six test methods for AR and eleven for VR, seven kinds of checks for the result, nine datasets, and tools for nine platforms. Of 368 bugs in web-based AR and VR projects, 37 are crashes or exceptions, so a crash check misses most. Input that aims at known targets reaches more of an app than random input. The framework TARIPlay plays recorded sessions of AR apps and touches only surfaces that stay in view. On average over four apps, it reaches 55.8 percent of the branches (outcomes of decisions) in the AR-related code, against 42.0 percent for random input. In ten VR scenes, the method XRintTest performs 93 percent of 373 interactions, and random input 8 percent. Judging the result is less reliable: the model VOPA finds all badly placed objects in scenes known from its training and 66 percent in new scenes. In practice, tests are rare: 61 of 314 open-source VR projects have any. The field needs checks that hold in new scenes and, because most studies use their own apps, a shared benchmark.
+ER  - 

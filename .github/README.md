@@ -28,7 +28,10 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 - [Egocentric video benchmarks and datasets, compared by task](https://amirmousavi.info/research/egocentric-video-benchmarks)
 
 ## Papers
+- [Augmented Reality (AR) and Virtual Reality (VR) App Testing: A Review of GUI Test Automation, Session Playback and Tools](https://amirmousavi.info/publications/ar-vr-app-testing-review). Technical report, 2026.
 - [Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models](https://amirmousavi.info/publications/cognitive-load-ecg-review). Technical report, 2026.
+- [Working Memory for Egocentric Assistants on Smart Glasses: A Review of Video Benchmarks, Streaming Memory Methods and Vision-Language Models](https://amirmousavi.info/publications/egocentric-working-memory-review). Technical report, 2026.
+- [Cognitive Load and Mental Workload Assessment Using Eye Gaze Data: A Review of Eye-Tracking Measures, Public Datasets and Models](https://amirmousavi.info/publications/mental-workload-gaze-review). Technical report, 2026.
 - [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://amirmousavi.info/publications/wm-bench). arXiv preprint, 2026.
 - [Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods](https://amirmousavi.info/publications/llm-benchmark-contamination). Fifth Workshop on Generation, Evaluation and Metrics (GEM 2026), co-located with ACL 2026, 2026.
 - [CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment](https://amirmousavi.info/publications/cogadapt). IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI 2026), 2026.

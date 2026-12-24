@@ -8,6 +8,32 @@ Another part of the Ph.D. asks what smart glasses should remember: WM-Bench is a
 
 The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
 
+## Augmented Reality (AR) and Virtual Reality (VR) App Testing: A Review of GUI Test Automation, Session Playback and Tools
+Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/ar-vr-app-testing-review
+Cite: Mousavi, A. (2026). Augmented Reality (AR) and Virtual Reality (VR) App Testing: A Review of GUI Test Automation, Session Playback and Tools. Technical report. https://amirmousavi.info/publications/ar-vr-app-testing-review
+
+Augmented reality (AR) apps draw virtual objects over the real world, and virtual reality (VR) apps replace the view of it. Developers need automated tests that operate an app through its graphical user interface (GUI) after every change. Such tests are hard: the input includes a room or a moving body, phone test tools miss virtual objects, and no single picture is correct. This report compares nine frameworks that play recorded sessions, six test methods for AR and eleven for VR, seven kinds of checks for the result, nine datasets, and tools for nine platforms. Of 368 bugs in web-based AR and VR projects, 37 are crashes or exceptions, so a crash check misses most. Input that aims at known targets reaches more of an app than random input. The framework TARIPlay plays recorded sessions of AR apps and touches only surfaces that stay in view. On average over four apps, it reaches 55.8 percent of the branches (outcomes of decisions) in the AR-related code, against 42.0 percent for random input. In ten VR scenes, the method XRintTest performs 93 percent of 373 interactions, and random input 8 percent. Judging the result is less reliable: the model VOPA finds all badly placed objects in scenes known from its training and 66 percent in new scenes. In practice, tests are rare: 61 of 314 open-source VR projects have any. The field needs checks that hold in new scenes and, because most studies use their own apps, a shared benchmark.
+
+## What the report answers {#contents Contents}
+> Eleven sections lead from the ways in which AR and VR apps fail to the problems that are still open in their tests.
+
+Table: The eleven sections of the report.
+| Section | What you find there |
+|:--|:--|
+| 1. Introduction | What AR, VR, MR, XR and GUI mean, and three parts of a GUI test that are hard in an XR app |
+| 2. Failures of XR apps | What users see in 368 bugs, and a check that fits each kind |
+| 3. Limits of GUI test tools for phones | Which targets these tools miss, and four other ways to find a target |
+| 4. Recording and playback of AR sessions | Nine frameworks, what changes between two plays, and how long a surface can be touched |
+| 5. Automated GUI testing of AR apps | Six research methods with data, result and baseline, and the results of TARIPlay |
+| 6. Automated testing of VR apps | Eleven research methods, and five methods on the same ten apps |
+| 7. Checks for the result of a test step | Seven kinds of checks, and what each kind overlooks |
+| 8. Simulators and test tools by platform | Simulator, recorded input and scripted input for nine platforms |
+| 9. Measures, fair comparison and public data | What to measure, six conditions of a fair comparison, and nine public datasets |
+| 10. Testing practice in AR and VR projects | How many open-source VR projects have tests, and what these tests check |
+| 11. Open problems | Six problems, each with the published evidence behind it |
+
+The guide to [augmented reality app testing](https://amirmousavi.info/research/augmented-reality-app-testing) treats the same subject as a web page, with a checklist and ten steps for a test. Four more guides cover [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing), [AR playback](https://amirmousavi.info/research/ar-playback), [VR testing](https://amirmousavi.info/research/vr-testing) and [AR and VR testing side by side](https://amirmousavi.info/research/ar-vr-testing).
+
 ## Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models
 Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/cognitive-load-ecg-review
 Cite: Mousavi, A. (2026). Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models. Technical report. https://amirmousavi.info/publications/cognitive-load-ecg-review
@@ -30,6 +56,57 @@ Table: The eight sections of the report.
 | 8. Cognitive load versus stress | Why both look alike in the heart signal, and four datasets with labels for both |
 
 The guide to [cognitive load assessment using ECG](https://amirmousavi.info/research/cognitive-load-ecg) has the same review as a web page, with a link to each dataset and answers to common questions. Two related guides compare [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) and [foundation models for cognitive load](https://amirmousavi.info/research/cognitive-load-foundation-model).
+
+## Working Memory for Egocentric Assistants on Smart Glasses: A Review of Video Benchmarks, Streaming Memory Methods and Vision-Language Models
+Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/egocentric-working-memory-review
+Cite: Mousavi, A. (2026). Working Memory for Egocentric Assistants on Smart Glasses: A Review of Video Benchmarks, Streaming Memory Methods and Vision-Language Models. Technical report. https://amirmousavi.info/publications/egocentric-working-memory-review
+
+An assistant on smart glasses sees what its wearer sees, but many questions concern things no longer in view. To answer them, the assistant needs a working memory, a small store of what it keeps at hand. Such a memory is hard to build: battery and model input are limited, and the assistant must choose what to keep before the question comes. This report reviews 17 benchmarks on video from worn cameras, 11 that ask while the video runs, eight comparisons of memory methods with baselines, and tests of working memory in language models. For the present scene, a vision-language model that sees only the latest four or five frames scores as high as most methods with a memory. On past events in three benchmarks that need a memory, the same model scores at most 10.2 of 100, and systems for live video at most 50. In six of the eight comparisons, the memory method beats its baseline by 2.7 to 6.1 points. After three to seven updates to a number, 18 language models that answer without written steps give the right value in 31.7 percent of cases. In the benchmark WM-Bench, a memory for seven object names holds 21.0 percent of the objects that a model has named and the wearer needs next. It holds 36.9 percent when it admits only the first object named in each frame. Tests should therefore separate what an assistant sees, keeps, finds and uses, and score questions about the past on their own.
+
+## What the report answers {#contents Contents}
+> Eleven sections lead from the questions of a wearer to the problems that are still open in the memory of an assistant.
+
+Table: The eleven sections of the report.
+| Section | What you find there |
+|:--|:--|
+| 1. Introduction | Why an assistant on smart glasses needs a memory, and three reasons why keeping the right things is hard |
+| 2. Kinds of memory in assistants and models | What working memory means for people, models and assistants, and five stages from camera to answer |
+| 3. What an assistant has to remember | What each kind of question needs, and the storage for a day in six forms |
+| 4. Egocentric benchmarks that test memory | 17 benchmarks by year, size, video and what they test |
+| 5. Streaming video benchmarks | 11 benchmarks with the scores of the best model and of people, and what four or five recent frames achieve |
+| 6. Working memory of language and vision-language models | How accuracy falls with distance, updates, a model's own answers and images |
+| 7. Methods that give a model a memory | Seven methods in eight comparisons with a baseline, and how scores fall with time |
+| 8. WM-Bench: scores for each stage of a small memory | How a benchmark by Mousavi and co-authors scores 54 memory policies, and where objects are lost |
+| 9. Evaluation of an assistant's memory | Measures that show where a loss happens, three baselines, and how many questions a test needs |
+| 10. Use by people | Studies with people, what products store, and the people near the camera |
+| 11. Open problems | Six problems, each with the published evidence behind it |
+
+The guide to [working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory) treats the same subject as a web page, with steps to build and test a memory and answers to common questions. Four more guides cover [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks), [streaming video understanding](https://amirmousavi.info/research/streaming-video-memory), [working memory in language models](https://amirmousavi.info/research/working-memory-language-models) and [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory).
+
+## Cognitive Load and Mental Workload Assessment Using Eye Gaze Data: A Review of Eye-Tracking Measures, Public Datasets and Models
+Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/mental-workload-gaze-review
+Cite: Mousavi, A. (2026). Cognitive Load and Mental Workload Assessment Using Eye Gaze Data: A Review of Eye-Tracking Measures, Public Datasets and Models. Technical report. https://amirmousavi.info/publications/mental-workload-gaze-review
+
+Mental workload, often called cognitive load, is the share of a person's limited attention that a task takes up. Eye tracking can estimate it for drivers or air traffic controllers, because mental effort changes the pupil and eye movements. This is hard because light changes the pupil too, blinks leave gaps in the recording, and models lose accuracy on new people. This report compares 14 eye-tracking measures, 14 public datasets, four kinds of workload labels, six treatments of gaps and six families of models. The pupil grows with workload in 79 percent of pupil studies in one review, while seven of 14 measures have no usual direction. On the dataset CLARE, one neural network has 75 percent accuracy when training and test data share people, and 66 percent on new people. A constant answer, always the most frequent level, reaches 69 percent on CLARE. With two levels, models with eye data gain at most 14 points over this answer on new people when they predict how hard a task felt. On other datasets, they gain 34 to 40 points when they predict the task's difficulty level. Macro-F1, a score averaged equally over low and high workload, gives a constant answer at most 50 percent. On new people in CLARE and the driving dataset CL-Drive, MambaGaze, whose input marks the gaps, has the highest average macro-F1 of ten models, 55 percent. Studies should therefore name the kind of label, test on new people, and report gaps and a constant answer's score.
+
+## What the report answers {#contents Contents}
+> Ten sections lead from the signs of workload in the eyes to an estimate that is tested on new people.
+
+Table: The ten sections of the report.
+| Section | What you find there |
+|:--|:--|
+| 1. Introduction | What mental workload and cognitive load mean, and four reasons why the estimate is hard |
+| 2. How the eyes show workload | How the pupil and the gaze react to workload, and what else changes the pupil |
+| 3. Eye-tracking measures | 14 measures, the direction in which each one changes, and the studies behind it |
+| 4. Public datasets | 14 datasets by people, signals, task, workload label and access |
+| 5. Workload labels | Four kinds of labels, what each one captures, and when it fits |
+| 6. Blinks and missing gaze data | Six treatments of gaps in the recording, and what the gaps say about workload |
+| 7. Models for gaze data | Six families of models, and a test of ten models on the same data |
+| 8. Accuracy on new people | 14 published results, each one against a model that always gives the same answer |
+| 9. From raw gaze to an estimate | Ten steps, the delay during the work, and nine items that a study should report |
+| 10. Open problems | Six problems, each with the published evidence behind it |
+
+The guide to [mental workload from eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) treats the same subject as a web page, with a code example for the pupil and answers to common questions. Two related guides compare [29 published results on new people](https://amirmousavi.info/research/predicting-cognitive-load) and [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets).
 
 ## WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants
 Amir Mousavi, Leslie Neely, John Davis, John Quarles. arXiv preprint, 2026. https://amirmousavi.info/publications/wm-bench
@@ -1321,7 +1398,7 @@ Table: Voice, video, keyboard and mouse, and task performance need nothing on th
 | Walking | The motion of back and ankles changes, while the time of a stride stays the same [@S32] | Motion sensors on the back, chest, wrists and ankles | People walk in different ways [@S32] |
 | Task performance | Reaction times get longer [@S20] | Nothing | One part of a task can get better while another gets worse [@S20] |
 
-Comfort limits long recordings. The authors of the Tufts fNIRS dataset write that more than an hour per person is difficult, because the sensor becomes uncomfortable [@S3]. A review of driver studies says the same of eye trackers worn on the head [@S56].
+Comfort limits long recordings. The authors of the Tufts fNIRS dataset write that more than an hour per person is difficult, because the sensor becomes uncomfortable [@S3]. A review of driver studies says that eye trackers worn on the head cause discomfort, too [@S56].
 
 ### How accurate is cognitive load prediction on new people? {#accuracy Accuracy}
 
@@ -1363,7 +1440,7 @@ Table: On new people, 26 of 29 published results beat a model that always gives 
 | COLET [@S58] | 47 | Eye tracking | NASA-TLX rating below 50, or 50 and more | Five groups | 63.4 | 64.1 |
 | MAUS [@S7] | 22 | PPG at the wrist | 0-back, or 2-back and 3-back | One at a time | 59.9 | 66.7 |
 | Low against high load, AUC | < | < | < | < | < | < |
-| ADABase [@S9] | 51 | Eyes, heart, skin, muscles, breathing, face | Easy or hard parts of n-back and simulated driving | Ten groups | 90 | 50 |
+| ADABase [@S9] | up to 34 of 51 | Eyes, heart, skin, muscles, breathing, face | Easy or hard parts of n-back and simulated driving | Ten groups | 90 | 50 |
 | WAUC [@S11] | 48 | EEG, pulse, skin conductance, skin temperature | Easy or hard MATB-II, with no, medium and high exercise together | One at a time | 46.3 | 50 |
 | Three levels, accuracy | < | < | < | < | < | < |
 | HP Omnicept, virtual reality [@S5] | 738 | Eye tracking, PPG | Following a ball, alone or with one or two more tasks | 100 people | 78.8 | 33.3 |
@@ -1662,7 +1739,7 @@ Table: Heart rate usually rises and most HRV measures fall when cognitive load i
 | Mean RR | Mean time between beats | Falls | 13 of 19 studies |
 | SDNN | Overall spread of the RR intervals | Falls | 9 of 10 studies |
 | pNN50 | Share of successive RR intervals that differ by more than 50 ms | Falls | 7 of 11 studies |
-| RMSSD | Beat-to-beat variation, set mostly by the vagus nerve | Studies disagree | Rises in the review (7 of 9 studies), falls in an analysis of 12 datasets on load and stress [@S40], in three experiments [@S7; @S9; @D13] and, with 30-second windows, in two of three comparisons of a driving study [@S37] |
+| RMSSD | Beat-to-beat variation, set mostly by the vagus nerve | Studies disagree | Rises in the review (7 of 9 studies), falls in an analysis of 12 datasets on load and stress [@S40], in two experiments [@S7; @D13] and, with 30-second windows, in two of three comparisons of a driving study [@S37] |
 | HF power | HRV from 0.15 to 0.40 Hz, tied to breathing | Falls | 12 of 18 studies |
 | LF power | HRV from 0.04 to 0.15 Hz, influenced by both branches of the autonomic nervous system | Falls | 4 of 6 studies |
 | LF/HF ratio | LF power divided by HF power | Rises | 12 of 16 studies; its meaning is disputed [@S12; @S13] |
@@ -1746,7 +1823,7 @@ CogAdapt has two parts. LeadBridge, an adapter with 4,883 trainable parameters, 
 Table: Pretrained models for heart signals. ECG-FM is the model inside CogAdapt.
 | Model | Pretrained on | Input | License |
 |:--|:--|:--|:--|
-| [ECG-FM](https://github.com/bowang-lab/ECG-FM) [@S26] | 1.5 million ECGs | 12-lead ECG | MIT |
+| [ECG-FM](https://github.com/bowang-lab/ECG-FM) [@S26] | 1.4 million five-second ECG segments | 12-lead ECG | MIT |
 | [ECGFounder](https://github.com/PKUDigitalHealth/ECGFounder) [@S27] | Over 10 million ECGs | 12-lead or single-lead ECG | MIT |
 | [CLEF](https://github.com/Nokia-Bell-Labs/ecg-foundation-model) [@S28] | ECGs of 161,000 patients | Single-lead ECG | BSD-3-Clause-Clear |
 | [WildECG](https://github.com/klean2050/tiles_ecg_model) [@S25] | 275,000 ten-second recordings from daily life | Single-lead ECG | MIT |
@@ -1788,7 +1865,7 @@ Five common mistakes in ECG studies of cognitive load:
 
 ### Cognitive load versus stress in ECG {#stress Load versus stress}
 
-Cognitive load is the demand of a task on working memory; stress is a response to a threat or to pressure. Both can lower HRV [@S3; @S10], so a model that reads only ECG may confuse them. A study can separate them by changing task difficulty and pressure independently and by asking for both ratings. UNIVERSE [@D5], MultiPhysio-HRC [@D10], COVRD [@D19] and SWELL-KW [@D8] have labels for both. A second signal can add information: in 34 people, skin conductance (EDA) and HF power differed between a memory task and watching emotional pictures, and both were main predictors of the NASA-TLX score [@S36].
+Cognitive load is the demand of a task on working memory; stress is a response to a threat or to pressure. Both can lower HRV [@S3; @S10], so a model that reads only ECG may confuse them. A study can separate them by changing task difficulty and pressure independently and by asking for both ratings. UNIVERSE [@D5], MultiPhysio-HRC [@D10], COVRD [@D19] and SWELL-KW [@D8] have labels for both. A second signal can add information: in 34 people, skin conductance (EDA) and HF power, computed with a method that follows its changes over time, differed between a memory task and watching emotional pictures, and both were main predictors of the NASA-TLX score [@S36].
 
 ### Questions and answers {#questions}
 
@@ -1805,7 +1882,7 @@ Researchers use ratings, a second task or body signals [@S18]. The NASA-TLX ques
 Usually. In a review of 91 studies, heart rate rose with load and separated load levels in 25 of the 36 studies that tested it [@S3]. In 78 people, however, it did not change significantly with the difficulty of a digit span task [@S11].
 
 ### Does heart rate variability go down under cognitive load?
-For most measures, yes: SDNN, pNN50 and HF power usually fall [@S3]. RMSSD rises in the same review and falls in the HRV Atlas (12 datasets) [@S40] and in three experiments [@S7; @S9; @D13]. In 15 medical students, HRV rose together with intrinsic load, the part of load that comes from the material itself [@S8]. The [guide to gaze data](https://amirmousavi.info/research/mental-workload-gaze-data#definition) names the three types of load. Compare each person with their own rest recording.
+For most measures, yes: SDNN, pNN50 and HF power usually fall [@S3]. RMSSD rises in the same review and falls in the HRV Atlas (12 datasets) [@S40] and in two experiments [@S7; @D13]. In 15 medical students, HRV rose together with intrinsic load, the part of load that comes from the material itself [@S8]. The [guide to gaze data](https://amirmousavi.info/research/mental-workload-gaze-data#definition) names the three types of load. Compare each person with their own rest recording.
 
 ### Is ECG or EEG better for measuring cognitive load?
 On new people in CLARE the difference is small. The CLARE authors trained a Transformer, a neural network, on each signal separately. It has 67.8% accuracy with EEG (F1 score 0.570), 66.2% with ECG (0.542), 65.9% with gaze (0.517) and 63.7% with EDA (0.544). With all four signals, it reaches 72.7% (0.695) [@S18]. CogAdapt, with ECG alone, reaches 73.6% (macro-F1 0.626) [@S1]. About two thirds of the windows are high load [@S1], so compare the F1 scores too. ECG is easier to wear during other work: its few electrodes sit on the chest, EEG sensors on the head.
@@ -1823,7 +1900,7 @@ To a degree. Most watches record PPG all day and ECG only on request. CogAdapt n
 For a load rating every 10 seconds, use CLARE (multitasking) or CL-Drive (driving). For many participants, use the four-level n-back set (147 people) or ds008302 (124). AdVitam is larger (346 people), but only two of its six driving experiments, with 90 and 80 people, set load levels [@D15; @D17; @D18]. To compare ECG with PPG from the wrist, use MAUS. To study cognitive load together with physical activity, use WAUC or LOADX.
 
 ### Can an ECG foundation model estimate cognitive load?
-Yes, after training on cognitive load data. CogAdapt does this with ECG-FM, a model pretrained on 1.5 million recordings [@S26]; on new people, it scores higher than networks trained from scratch [@S1]. Cognitive load datasets are small, and a pretrained model needs fewer labels, because it has already learned what heartbeats look like.
+Yes, after training on cognitive load data. CogAdapt does this with ECG-FM, a model pretrained on 1.4 million five-second ECG segments [@S26]; on new people, it scores higher than networks trained from scratch [@S1]. Cognitive load datasets are small, and a pretrained model needs fewer labels, because it has already learned what heartbeats look like.
 
 ### Sources {#sources}
 
@@ -1923,7 +2000,7 @@ Start with pupil size, which a review of simulator and game studies calls the mo
 
 Gaze entropy describes how irregular the gaze is. Stationary gaze entropy measures the spread over the scene, and gaze transition entropy measures how unpredictable the next jump is.
 
-The Index of Pupillary Activity (IPA) measures how fast the pupil size oscillates, and its Low/High version (LHIPA) is the ratio of slow to fast oscillations. Duchowski and colleagues published the full calculation of both, so you can program them yourself [@R30; @R31]. The Index of Cognitive Activity (ICA) counts quick, small widenings of the pupil. Sandra Marshall patented it in 2000, and a commercial program computes it [@R55]. A change of light moves the pupil more slowly than mental effort does, so the ICA and the IPA are meant to separate the two [@R16; @R62]. In a 2024 study, however, screen brightness changed both indices, and neither separated the difficulty levels of mental arithmetic [@R62].
+The Index of Pupillary Activity (IPA) measures how fast the pupil size oscillates, and its Low/High version (LHIPA) is the ratio of slow to fast oscillations. Duchowski and colleagues published the full calculation of both, so you can program them yourself [@R30; @R31]. The Index of Cognitive Activity (ICA) counts quick, small widenings of the pupil. Sandra Marshall patented it in 2000, and a commercial program computes it [@R55]. The ICA and the IPA are meant to separate mental effort from light, because they look for quick changes of the pupil, while light is assumed to change it gradually [@R16; @R62]. In a 2024 study, however, screen brightness changed both indices, and neither separated the difficulty levels of mental arithmetic [@R62].
 
 Microsaccades are tiny jumps that the eye makes while it rests on one spot. The n-back memory test asks whether the current item matches the one shown n steps earlier, so a larger n means more load.
 
@@ -1965,7 +2042,7 @@ Table: Public datasets with eye data and workload ratings or set load levels, ch
 | [Arithmetic, ds007262](https://openneuro.org/datasets/ds007262) [@R67] | 18 | Gaze and pupil, about 250 Hz (two people 126 Hz); also EEG, ECG | Mental arithmetic, seven levels | Level | CC0 |
 | [Digit span, ds003838](https://openneuro.org/datasets/ds003838) [@R9] | 86 (84 with pupil data) | Pupil and gaze; also EEG, ECG, PPG | Remember 5, 9 or 13 digits | Number of digits | CC0 |
 | [Overload and rest, ds008302](https://openneuro.org/datasets/ds008302) [@R66] | 124 (122 with eye data) | Gaze and pupil, about 125 Hz; also EEG, ECG, PPG | Remember digit sequences that get longer or shorter with the person's success | Number of digits; mental demand rating from 100 people | CC0 |
-| [Distracted driving](https://osf.io/c42cn/) [@R11] | 68 | Gaze and pupil in 426 of 544 recordings; also EDA, heart rate | Driving simulator, four drives | NASA-TLX, distraction type | Open on osf.io |
+| [Distracted driving](https://osf.io/c42cn/) [@R11] | 68 | Gaze and pupil in 426 of 544 recordings; also EDA, heart rate | Driving simulator, rest and seven drives | NASA-TLX, distraction type | Open on osf.io |
 | EveLoad [@R12] | 15 (20 in the paper) | Event-camera recordings of the eye (changes in brightness) | n-back with on-screen targets | Six levels of memory load and speed | IEEE DataPort |
 | [MOCAS](https://doi.org/10.5281/zenodo.7023242) [@R10] | 21 | Eye openness from a webcam; also EEG, EDA, PPG | Watching camera feeds | NASA-TLX, self-rating | License form |
 
@@ -2767,7 +2844,7 @@ Table: NASA-TLX is the most common label: 17 of the 30 sets have it. AdVitam has
 | Eye tracking | < | < | < | < | < |
 | [HP Omnicept HPO-CLD](https://vhil.stanford.edu/publications/predictive-analytics/cognitive-load-inference-using-physiological-markers-virtual) | 100 (738 recorded) | Pupil size, gaze, PPG | Tasks in virtual reality | Mental effort rating | For researchers and developers |
 | [EM-COGLOAD](https://osf.io/zjtdq) [@S66] | 75 | Eye images | Following a target, with or without arithmetic | Low or high load | CC BY 4.0 |
-| [Distracted driving](https://osf.io/c42cn) [@S67] | 68 | Gaze, pupil size, EDA, heart rate | Four drives in a simulator | NASA-TLX, type of distraction | Open on OSF |
+| [Distracted driving](https://osf.io/c42cn) [@S67] | 68 | Gaze, pupil size, EDA, heart rate | Seven drives in a simulator, with and without distraction | NASA-TLX, type of distraction | Open on OSF |
 | [Takeover driving](https://doi.org/10.4121/e853b4e6-cba0-4e13-ac4b-506716ddd0fb) | 57 | Eye movements, heart rate | Taking over an automated car during 0-, 1- or 2-back | n-back level | CC BY 4.0 |
 | [COLET](https://doi.org/10.5281/zenodo.7766785) [@S68] | 47 | Gaze, pupil size, blinks | Visual search, with and without time pressure | NASA-TLX | CC BY 4.0 |
 | [VR intrinsic load](https://huggingface.co/datasets/TugaYousif/VR_Cognitive_Load_EyeTracking_Dataset) [@S69] | 35 | Gaze (90 Hz) | Memory, reasoning and attention tasks in VR | Right or wrong answer | CC BY 4.0 |
@@ -3999,7 +4076,7 @@ Table: Public data for testing AR and other XR apps.
 | [VOPA](https://sites.google.com/view/vopa-for-artesting/home) | 3,043 labeled screenshots from 21 AR apps | Find badly placed objects |
 | [RateAR](https://github.com/Duke-I3T-Lab/RateAR) | 321 AR images and 112 AR videos with ratings | Judge visual quality |
 | [Low-light tracking videos](https://doi.org/10.17632/8f5vy22p4c.1) | 36 videos at 10, 100 and 500 lux | Study tracking drift |
-| [WebXR bugs](https://doi.org/10.1109/ISSRE5003.2020.00025) | 368 bugs from 33 web-based XR projects | Study faults |
+| [WebXR bugs](https://doi.org/10.1109/ISSRE5003.2020.00025) | 368 bugs from 12 of 33 web-based XR projects | Study faults |
 | [Orienter](https://sites.google.com/view/gui-orienter) | 1,552 images from 100 XR apps | Find interactive elements |
 | [XRBench3D](https://github.com/ruizhengu/XRBench3D) | 10 VR scenes with 456 interactions | Compare VR testing tools |
 
@@ -4120,9 +4197,9 @@ Measure the distance between the object and the plane in code, then look at scre
 [T6]: Android Developers. *Test your app with ARCore test rules*. Jetpack XR documentation. https://developer.android.com/develop/xr/jetpack-xr-sdk/arcore/testing
 [T7]: Unity. *XR Simulation overview*. AR Foundation 6.0 documentation. https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/xr-simulation/simulation-overview.html
 [T8]: Unity. *Unity Test Framework*. Version 1.4 documentation. https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html
-[T9]: Unity. *Code Coverage package*. Version 1.2 documentation. https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.2/manual/index.html
+[T9]: Unity. *Code Coverage package: Technical details*. Version 1.2 documentation. https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.2/manual/TechnicalDetails.html
 [T10]: Unity. *Unity MARS*. Product page. https://unity.com/products/unity-mars
-[T11]: Meta. *Meta XR Simulator: Session Capture*. Meta documentation. https://developers.meta.com/vr/documentation/unity/xrsim-session-capture/
+[T11]: Meta. *Capture a Meta XR Simulator Session*. Meta documentation, September 2026. https://developers.meta.com/vr/documentation/unity/xrsim-session-capture/
 [T13]: Android Developers. *UI/Application Exerciser Monkey*. Android Studio documentation. https://developer.android.com/studio/test/other-testing-tools/monkey
 [T14]: JaCoCo. *Coverage counters*. JaCoCo documentation. https://www.jacoco.org/jacoco/trunk/doc/counters.html
 [T15]: Microsoft. *Testing your app on HoloLens*. Mixed Reality documentation. https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/testing-your-app-on-hololens
@@ -4358,7 +4435,7 @@ The table also shows what is specific to AR. TARIPlay decides **when** to touch,
 ### How does the GUI of an AR app fail? {#faults Faults}
 > In browser-based XR projects, two thirds of the bugs are functional: the app runs but does the wrong thing.
 
-Li and co-authors sorted 368 bugs from 33 open-source XR projects for the web by what the user sees [@S33].
+Li and co-authors searched 33 open-source XR projects for the web, found 368 bugs in 12 of them and sorted these bugs by what the user sees [@S33].
 
 Table: A crash check alone would miss most of these bugs, because 37 of 368 are crashes or exceptions. The last column gives the check that fits each kind.
 | What the user sees | Bugs | Share, % | Check in a GUI test |
@@ -4391,7 +4468,7 @@ Table: Every check overlooks something that another check sees.
 
 **Placement models** learn from screenshots that people have judged. VOPA reaches 100% recall when training and test screenshots come from the same apps and scenes. For apps absent from the training data its recall is 83.86%, and for new scenes 65.80%, so VOPA misses about one bad placement in three there [@S30]. Add training images from your own rooms.
 
-**Vision-language models** answer questions about an image. In a test with 298 AR images, Google's model Gemini noticed the virtual content in 93.3% of them when the question mentioned AR, and in 61.4% with a general question. With the general question, the rate of OpenAI's GPT-4o fell from 71.4% on easy images to 11.4% on images in which the content blends in [@S39]. So name the object and the expected place in the question: "Does the blue chair stand on the floor, left of the table?"
+**Vision-language models** answer questions about an image. In a test with 298 AR images, Google's model Gemini noticed the virtual content in 93.3% of them when the question asked for virtual content, and in 61.4% with a general question. With the general question, the rate of OpenAI's GPT-4o fell from 71.4% on easy images to 11.4% on images in which the content blends in [@S39]. So name the object and the expected place in the question: "Does the blue chair stand on the floor, left of the table?"
 
 A fifth check compares two runs by a rule, such as "when the camera moves closer to an object, the object looks larger". This is called metamorphic testing. In one study, a language model read the code of AR apps and proposed such rules. Tests made from five of the rules found 16 of 30 faults planted in the code; the other 14 faults broke none of the five rules [@S40].
 
@@ -4521,7 +4598,7 @@ In VR, the app creates everything the user sees. A test can read all objects fro
 [S24]: Unity. *AccessibilityNode.frameGetter*. Unity 6.3 Scripting API. https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Accessibility.AccessibilityNode-frameGetter.html
 [S25]: Google. *Add custom data while recording on Android*. ARCore documentation. https://developers.google.com/ar/develop/java/recording-and-playback/custom-data-track
 [S26]: Rivera M, Isais L, Wang X. *ARTRIP: Automatic AR Testing with Randomized Interaction Patterns*. ASE Workshops, 2025. https://doi.org/10.1109/ASEW67777.2025.00068
-[S27]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. arXiv, 2025. https://arxiv.org/abs/2508.12187
+[S27]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. USENIX Security Symposium, 7937-7955, 2025. https://www.usenix.org/conference/usenixsecurity25/presentation/kim-john
 [S28]: Gu R, Rojas JM, Shin D. *Automated Testing of Prevalent 3D User Interactions in Virtual Reality Applications*. arXiv, 2026. https://arxiv.org/abs/2601.23139
 [S29]: Rafi T, Zhang X, Wang X. *PredART: Towards Automatic Oracle Prediction of Object Placements in Augmented Reality Testing*. ASE, 2022. https://doi.org/10.1145/3551349.3561160
 [S30]: Yang X, Wang Y, Rafi T, Liu D, Wang X, Zhang X. *Towards Automatic Oracle Prediction for AR Testing: Assessing Virtual Object Placement Quality under Real-World Scenes*. ISSTA, 2024. https://doi.org/10.1145/3650212.3680315
@@ -4996,16 +5073,16 @@ Table: Five of the eleven tools need the Unity project, five work on the finishe
 | UltraInstinctVR, 2026 [@R9] | Follows a model of selecting, moving and grabbing, and checks the outcome after each step | 10 apps | 30 different failures; the best of four other tools 17 | [Archive](https://doi.org/10.5281/zenodo.19248284) |
 | **Works on the finished app** | < | < | < | < |
 | AutoVR, 2025 [@R5] | Reads the controls from the running Unity program and calls them directly | 366 Quest apps | 390 different transfers of sensitive data triggered; Android Monkey, which taps at random, 117 | [GitHub](https://github.com/OSUSecLab/AutoVR) |
-| Orienter, 2026 [@R10] | A language model that reads images finds the controls in a screenshot | 936 views from 77 apps | 83% of the controls hit in a simulated test of 60 min; random points 65% | [Project page](https://sites.google.com/view/gui-orienter) |
+| Orienter, 2026 [@R10] | A language model that reads images finds the controls in a screenshot | 1,552 images from 100 apps | Tests reach 103% more controls with its guidance than without | [Project page](https://sites.google.com/view/gui-orienter) |
 | VRScout, 2025 [@R24] | Learns to move and press from 3.5 hours of play by a person | 5 levels of the game Beat Saber | 81% to 96% of the hits were good; 32% to 84% when it planned a fixed number of steps ahead | [GitHub](https://github.com/wrainw/VRScout_Agent) |
-| GPT-4o study, 2025 [@R11] | Asks a language model to name the objects in view | 270 screenshots of one game | 71% of the objects found with a prompt that asks for steps; 42% with a plain prompt | [GitHub](https://github.com/qzydustin/LLM4VR) |
-| StereoID, 2024 [@R12] | Compares the pictures for the left and the right eye | 82 screenshots from bug reports, each with a wrong pair of eye pictures | Fault found in 65 of the 82 | [Project page](https://sites.google.com/view/stereoid) |
+| GPT-4o study, 2025 [@R11] | Asks a language model to name the objects in view | 216 objects in 27 screenshots of one game | 71% of the objects found with a prompt that asks for steps; 42% with a plain prompt | [GitHub](https://github.com/qzydustin/LLM4VR) |
+| StereoID, 2024 [@R12] | Compares the pictures for the left and the right eye | 82 screenshots from bug reports, each with a wrong pair of eye pictures | Fault found in 65 of the 82; in screenshots of other apps, 37% of the faults found | [Project page](https://sites.google.com/view/stereoid) |
 | **Needs an adapter for each app** | < | < | < | < |
 | iv4XR, 2021 [@R13] | Software agents solve a test task that is written in Java | The 3D game Lab Recruits | The tester names the goal, and the agent finds the way to it | [GitHub](https://github.com/iv4xr-project/aplib) |
 
 ### Which tool finds the most failures?
 
-The ranking depends on what a study counts. One study ran five tools on the same ten apps. UltraInstinctVR, the tool of its authors, found the most failures. The authors explain this mainly with its checks of the outcome [@R9]. The first three tools in the chart ran 30 times for 20 minutes per app. XRintTest and VRExplorer ran once for 10 minutes, their default, because they contain no random step [@R9].
+The ranking depends on what a study counts. One study ran five tools on the same ten apps. UltraInstinctVR, the tool of its authors, found the most failures. The authors explain this mainly with its checks of the outcome [@R9]. The first three tools in the chart ran 30 times for 20 minutes per app. XRintTest and VRExplorer ran once for 10 minutes, their default, because the authors treat both as free of random steps [@R9]. VRExplorer, however, chooses between a task and further exploration with a probability of 0.5 [@R7].
 
 ![Bar chart of different failures that five tools found in ten open-source VR apps: UltraInstinctVR 30, VRGreed 17, VRGuide 16, XRintTest 13, VRExplorer 8.](vr-testing/failures-by-tool)
 Caption: UltraInstinctVR found 30 different failures, almost twice as many as the next one. VRGreed is the nearest-object method of VRTest. Numbers from Longfils and co-authors, 2026 [@R9].
@@ -5178,11 +5255,11 @@ In VR, the app draws the whole world, so a test can start from the same scene ea
 [M5]: Meta. *Meta XR Simulator introduction*. Meta documentation, November 2026. https://developers.meta.com/vr/documentation/unity/xrsim-intro/
 [M6]: Meta. *Use scriptable testing services to enable E2E testing*. Meta documentation, October 2026. https://developers.meta.com/vr/documentation/unity/ts-scriptable-testing/
 [M7]: Meta. *Using AutoDriver to record inputs*. Meta documentation. https://developers.meta.com/vr/documentation/unity/ts-autodriver/
-[M8]: Meta. *Automated testing with Meta XR Simulator*. Meta documentation, September 2026. https://developers.meta.com/vr/documentation/native/xrsim-native-automated-testing/
+[M8]: Meta. *Meta XR Simulator No-Code Automation Testing*. Meta documentation, September 2026. https://developers.meta.com/vr/documentation/native/xrsim-native-automated-testing/
 [M9]: Meta. *OVR Metrics Tool*. Meta documentation, November 2026. https://developers.meta.com/vr/documentation/unity/ts-ovrmetricstool/
 [M10]: Meta. *OVR Metrics Tool stats definition guide*. Meta documentation. https://developers.meta.com/vr/documentation/unity/ts-ovrstats/
 [A1]: Android Developers. *Quality guidelines for immersive Android XR apps*. https://developer.android.com/docs/quality-guidelines/android-xr/immersive
-[A2]: Android Developers. *Run apps on the emulator for XR headsets and glasses*. https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses
+[A2]: Android Developers. *Run your app's immersive experiences on the emulator*. Jetpack XR documentation. https://developer.android.com/develop/xr/jetpack-xr-sdk/run/emulator/xr-headsets-glasses
 [A3]: Android Developers. *Plan a GPU frame budget*. https://developer.android.com/develop/xr/unity/performance/gpu-frame-budget
 [P1]: Apple. *Interacting with your visionOS app in Device Hub*. Xcode documentation. https://developer.apple.com/documentation/xcode/interacting-with-your-visionos-app-in-device-hub
 [P2]: Apple. *XCUIAutomation*. Documentation. https://developer.apple.com/documentation/xcuiautomation
@@ -5206,7 +5283,7 @@ In VR, the app draws the whole world, so a test can start from the same scene ea
 [R2]: Stauffert J-P, Niebling F, Latoschik ME. *Latency and Cybersickness: Impact, Causes, and Measures. A Review*. Frontiers in Virtual Reality, 2020. https://doi.org/10.3389/frvir.2020.582204
 [R3]: Rzig DE, Iqbal N, Attisano I, Qin X, Hassan F. *Virtual Reality (VR) Automated Testing in the Wild: A Case Study on Unity-Based VR Applications*. ISSTA, 2023. https://doi.org/10.1145/3597926.3598134
 [R4]: Wang X. *VRTest: An Extensible Framework for Automatic Testing of Virtual Reality Scenes*. ICSE Companion, 2022. https://doi.org/10.1145/3510454.3516870
-[R5]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. arXiv, 2025. https://doi.org/10.48550/arXiv.2508.12187
+[R5]: Kim JY, Zuo C, Zhao Y, Lin Z. *AutoVR: Automated UI Exploration for Detecting Sensitive Data Flow Exposures in Virtual Reality Apps*. USENIX Security Symposium, 7937-7955, 2025. https://www.usenix.org/conference/usenixsecurity25/presentation/kim-john
 [R6]: Wang X, Rafi T, Meng N. *VRGuide: Efficient Testing of Virtual Reality Scenes via Dynamic Cut Coverage*. ASE, 2023. https://doi.org/10.1109/ASE56229.2023.00197
 [R7]: Zhu Z, Dai H-N, Guo H, Liao Z, Zheng Z. *VRExplorer: A Model-based Approach for Semi-Automated Testing of Virtual Reality Scenes*. ASE, 2025. https://doi.org/10.1109/ASE63991.2025.00047
 [R8]: Gu R, Rojas JM, Shin D. *Automated testing of prevalent 3D user interactions in virtual reality applications*. Automated Software Engineering, 2026. https://doi.org/10.1007/s10515-026-00620-1
@@ -5225,7 +5302,7 @@ In VR, the app draws the whole world, so a test can start from the same scene ea
 [R21]: Andrade SA, Nunes FLS, Delamaro ME. *Towards the Systematic Testing of Virtual Reality Programs (extended version)*. arXiv, 2020. https://doi.org/10.48550/arXiv.2009.08930
 [R22]: Gu R, Rojas JM, Shin D. *Software testing for extended reality applications: a systematic mapping study*. Automated Software Engineering, 2025. https://doi.org/10.1007/s10515-025-00523-7
 [R23]: Mousavi SA, Wang X. *TARIPlay: A Test Framework for AR Applications based on Interactive Area Detection in Playback Videos*. ICSE, 2026. https://doi.org/10.1145/3744916.3787817
-[R24]: Wu Y, Sun Y, Wünsche B, Wang J, Wen E. *VRScout: Towards Real-Time, Autonomous Testing of Virtual Reality Games*. arXiv, 2025. https://doi.org/10.48550/arXiv.2511.00002
+[R24]: Wu Y, Sun Y, Wünsche B, Wang J, Wen E. *VRScout: Towards Real-Time, Autonomous Testing of Virtual Reality Games*. IVCNZ, 2025. arXiv:2511.00002. https://doi.org/10.48550/arXiv.2511.00002
 [R25]: Hogan J, Salo A, Rzig DE, Hassan F, Maxim B. *Analyzing Performance Issues of Virtual Reality Applications*. arXiv, 2022. https://doi.org/10.48550/arXiv.2211.02013
 
 ## Testing AR and VR apps: methods, tools and test cases
@@ -5369,10 +5446,10 @@ Table: Open-source VR projects have few tests, and tools that know where the use
 | **How teams test** | < | < |
 | Rzig and co-authors, 2023 [@R2] | 314 open-source VR projects made with Unity | 79% have no automated tests; of 370 tests that the authors sorted, 8 check the GUI |
 | Bose and Brown, 2024 [@R3] | Survey of 48 AR and VR developers | 19 test with a simulator, 15 with the tools of their development program, 14 on the real device |
-| Ashtari and co-authors, 2020 [@R4] | Interviews with 21 people who make AR and VR apps | They describe eight barriers; testing is one of them |
+| Ashtari and co-authors, 2020 [@R4] | Interviews with 21 people who make AR and VR apps | They describe eight barriers, and two of them concern testing |
 | **Which faults occur** | < | < |
 | Rafi and co-authors, 2026 [@P4] | User reviews and GitHub reports of Android AR apps | Hangs and crashes affect users most; the most common cause is wrong use of a programming interface |
-| Li and co-authors, 2020 [@R6] | 368 bugs from 33 WebXR projects | Some kinds of bugs occur only in WebXR apps |
+| Li and co-authors, 2020 [@R6] | 368 bugs from 12 of 33 WebXR projects | Some kinds of bugs occur only in WebXR apps |
 | Li and co-authors, 2025 [@R7] | 2,649 bug reports on XR apps that several users share | 34% describe critical failures, such as crashes and connections that break again and again |
 | Nusrat and co-authors, 2021 [@R5] | 183 speed improvements in 45 VR projects made with Unity | Simpler graphics are the most common remedy, 24.0% |
 | **What automated tools reach** | < | < |
@@ -5687,7 +5764,7 @@ Only in a loose sense, as the guide to [working memory in LLMs](https://amirmous
 No. Episodic memory is about past events: what happened, where and when [@S51]. Ego4D tests it with questions about the wearer's own earlier video [@S2]. Working memory is what the assistant holds now for the current task.
 
 ### Can smart glasses remember where I left my keys?
-Partly. The guide to [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory) shows what products keep today. In research, EMQA asks an assistant where an object was last seen [@S61], and OSNOM tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
+Partly. The guide to [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory) shows what products keep today. In research, EMQA asks an assistant where an object was last seen [@S61], and the method Lift, Match, and Keep tracks objects in 3D after they leave the view [@S12]. The task gets harder when the object has moved: in the benchmark RePin, eight of nine models then lost 13 to 34 points of accuracy in finding its place [@S63]. LightMem-Ego keeps a current, a short-term and a long-term memory of what the camera sees and the microphone hears, and it runs on smartphones and AI glasses [@S72].
 
 ### Why does an assistant not store everything?
 Space is limited, and a model makes poorer use of a list that contains many irrelevant names. WM-Bench built a good list of seven names from the user's future actions. With this list, the share of test moments at which the reader found the next object within three guesses was 0.388. After irrelevant names had filled the list to 192, the share was 0.085 [@S1].
@@ -5826,7 +5903,7 @@ Table: Models lead at repeating long lists. People lead at reversing short lists
 | Tell whether two objects share a place [@S24] | unrelated images in between | GPT-4o | 77.63% | **90.00%** |
 | Tell what happened in one of two videos [@S25] | shown side by side | Gemini 3.1 Pro | 62.50% | **89.58%** |
 | ^ | the videos swap sides ten times | Gemini 3.1 Pro | 37.50% | **81.25%** |
-| Track counts, places and attributes in video [@S28] | 834 clips | Gemini 3.1 Pro | 44.4% | **90.5%** |
+| Track counts, places and attributes in video [@S28] | 834 clips | Gemini 3.1 Pro | 44.4 | **90.5** |
 
 Forward and backward span show the pattern best. A model can copy a list from its context, so length costs it little. Reversing the list needs work on every item, and the 54 open models scored only 0.611 on average with three digits [@S17]. The two studies of operation span disagree. All six models of the first one, with 7 to 72 billion parameters, passed the estimated human score [@S14]. The second one averages over models from 0.36 to 141 billion parameters and uses measured human data [@S17].
 
@@ -5851,7 +5928,7 @@ Table: Models lose accuracy when they look further back, read their own mistakes
 
 In the shell game, a ball lies under one of three cups that change places, so guessing gives 33.3% [@S22]. Some models that reason before they answer solved the version with images: Gemini 2.5 Pro and Claude 4.5 Opus reached 100%, while Gemini 2.5 Flash stayed at 42.0% [@S22].
 
-Video remains hard. In VET-Bench, clips show identical cups or cards that swap five times, and Gemini 3 Pro found the right one of three in 36.4% of 500 clips. A version of the open model Molmo2, trained to write down the path of the object before it answers, reached 91.4% [@S27]. In VSTAT, the test with 834 clips in the first table, always giving the most frequent answer would score 37.8%, not far below the 44.4% of Gemini 3.1 Pro [@S28].
+Video remains hard. In VET-Bench, clips show identical cups or cards that swap five times, and Gemini 3 Pro found the right one of three in 36.4% of 500 clips. A version of the open model Molmo2, trained to write down the path of the object before it answers, reached 91.4% [@S27]. In VSTAT, the test with 834 clips in the first table, the best fixed answers would score 37.8 of 100, not far below the 44.4 of Gemini 3.1 Pro. The score gives part of the points for a number close to the right one [@S28].
 
 ![Line chart of the share of letters recalled correctly by eight language models. All reach 1.00 in the 1-back task. In the 2-back and 3-back tasks: Llama 3.1 70B 0.99 and 0.93, Qwen 2 72B 0.81 and 0.84, GPT-3.5 Turbo 0.51 and 0.43, Gemma 2 27B 0.57 and 0.36, Qwen 1.5 32B 0.14 and 0.22, Gemma 2 9B 0.15 and 0.20, Llama 3.1 8B 0.14 and 0.17, Qwen 1.5 14B 0.09 and 0.08.](working-memory-language-models/n-back-models)
 Caption: One more step back separates the models. Each model named the letter n steps back in sequences of 24 letters, with fifty sequences per task. Drawn from Table 1 of Hu and Lewis [@S12].
@@ -6202,7 +6279,7 @@ Good answers also need the *latest* place of an object. The benchmark RePin asks
 5. **Store.** The words go to an account in the cloud or to the phone app, as listed in the [product table](#products).
 6. **Answer.** A later question starts a search in the stored words. The answer comes back as speech or as text on a display.
 
-LightMem-Ego, a research system in which a phone or glasses send pictures and sound to a server, shows how long this takes. The median time from a question about recent events to the answer was 6.42 seconds on a phone and 6.95 seconds with a program that imitates glasses. Questions about older events took 10.57 and 8.61 seconds. In a separate test with 27 questions about 45.7 minutes of video, human judges accepted 55.6% of the answers, and the same share of the nine answers about finding objects [@S30].
+LightMem-Ego, a research system in which a phone or glasses send pictures and sound to a server, shows how long this takes. The median time from a question about recent events to the answer was 6.42 seconds on a phone and 6.95 seconds with its client for glasses. Questions about older events took 10.57 and 8.61 seconds. In a separate test with 27 questions about 45.7 minutes of video, human judges accepted 55.6% of the answers, and the same share of the nine answers about finding objects [@S30].
 
 ### Why don't the glasses record all day?
 
@@ -6228,7 +6305,7 @@ Table: Studies with people report better memory for events, conversations and ob
 |:--|:--|:--|
 | SenseCam pictures, reviewed twice a week [@S36] | 51 patients with mild Alzheimer's disease | After six weeks and again six months later, better memory of their own life than groups with a diary or a memory training |
 | Memoro, an audio assistant that answers during a conversation [@S34] | 20 adults | Confidence in recall 80.0 of 100 when they asked it, 43.1 without a system |
-| Encode-Store-Retrieve, a headset that stores descriptions of what it sees [@S35] | 12 adults | Answers after five to seven days rated 4.1 of 5, the people's own answers 2.5 |
+| Encode-Store-Retrieve, a system that stores descriptions of what the camera of a headset sees [@S35] | 12 adults | Answers after five to seven days rated 4.1 of 5, the people's own answers 2.5 |
 | MemPal, a worn camera and a voice assistant for lost objects [@S33] | 15 older adults, at home | Objects found: 97% with spoken help, 81% without, in searches where the system answered correctly |
 | CrossSense, glasses with an assistant that names objects [@S40] | 23 people with dementia, each with a carer | Household items named: 82% with the glasses, 46% without; a preliminary study before peer review |
 
@@ -6317,7 +6394,7 @@ It is an AI assistant that sees what its user sees, through a camera on the head
 [S25]: Rokid. *Frequently asked questions*. Read in December 2026. https://global.rokid.com/pages/faq
 [S26]: RayNeo. *RayNeo iO Smart Glasses*. Read in December 2026. https://www.rayneo.com/pages/rayneo-io-ai-glasses
 [S27]: Google. *YouTube recommended upload encoding settings*. Read in December 2026. https://support.google.com/youtube/answer/1722171
-[S28]: Zhou L, Gurrin C, Healy G, et al. *Overview of the NTCIR-17 Lifelog-5 Task*. NTCIR-17 Conference, 2023. https://doi.org/10.20736/0002001329
+[S28]: Zhou L, Healy G, Gurrin C, et al. *Overview of the NTCIR-17 Lifelog-5 Task*. NTCIR-17 Conference, 2023. https://doi.org/10.20736/0002001329
 [S29]: Radford A, Kim JW, Hallacy C, et al. *Learning Transferable Visual Models From Natural Language Supervision*. arXiv:2103.00020, 2021. Size of the embedding: https://huggingface.co/openai/clip-vit-large-patch14
 [S30]: Chen Y, Xiao B, Zhao Y, et al. *LightMem-Ego: Your AI Memory for Everyday Life*. arXiv:2607.11487, 2026. https://arxiv.org/abs/2607.11487
 [S31]: Paruchuri A, Hersek S, Aggarwal L, Yang Q, Liu X, Kulshrestha A, et al. *EgoTrigger: Toward Audio-Driven Image Capture for Human Memory Enhancement in All-Day Energy-Efficient Smart Glasses*. IEEE Transactions on Visualization and Computer Graphics 31(11), 9720-9729, 2025. https://doi.org/10.1109/TVCG.2025.3616866
@@ -6331,7 +6408,7 @@ It is an AI assistant that sees what its user sees, through a camera on the head
 [S39]: Alzheimer's Society. *A friend in the house: a personalised AI assistant for people with early-stage dementia to use with smart glasses*. 2026. https://www.alzheimers.org.uk/cy/node/289341
 [S40]: Big Issue. *Meet the AI assistant helping people living with dementia*. 2026. https://www.bigissue.com/life/health/ai-assistant-dementia/
 [S41]: European Data Protection Board. *Statement 01/2026 on Smart Glasses*. 2026. https://www.edpb.europa.eu/system/files/2026-10/20261310_edpb_statement_smart-glasses_en.pdf
-[S42]: University of Glasgow. *News on the study "LED Astray" about recording lights on smart glasses*. 2026. https://www.gla.ac.uk/news/headline_1308052_en.html
+[S42]: University of Glasgow. *Smart glasses aren't doing enough to preserve privacy, new research suggests*. November 2026. https://www.gla.ac.uk/news/headline_1308052_en.html
 [S43]: HTC. *HTC Unveils VIVE Eagle AI Glasses*. 2025. https://www.vive.com/us/newsroom/2025-08-14/
 [S44]: Berry E, Kapur N, Williams L, Hodges S, et al. *The use of a wearable camera, SenseCam, as a pictorial diary to improve autobiographical memory in a patient with limbic encephalitis: A preliminary report*. Neuropsychological Rehabilitation 17(4-5), 582-601, 2007. https://doi.org/10.1080/09602010601029780
 [S45]: Jia W, Kim J, Rehg JM. *RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video*. arXiv:2612.01173, 2026. https://arxiv.org/abs/2612.01173
@@ -6378,7 +6455,7 @@ Table: People lead in ten of eleven rows. In ProactiveVideoQA, whose score also 
 |:--|:--|---|:--|:--|:--|---|---|
 | [StreamingBench](https://arxiv.org/abs/2411.03628) 2024 [@S4] | 900, from 3 seconds to 24 minutes | 4,500 | five times in each video | linked questions that refer to earlier ones | Gemini 1.5 Pro | 67.1 | 91.7 |
 | [OVO-Bench](https://arxiv.org/abs/2501.05510) 2025 [@S2] | 644, up to half an hour | 2,814 | after 7.1 minutes on average | backward tracing | Gemini 1.5 Pro | 63.0 | 92.8 |
-| [SVBench](https://arxiv.org/abs/2502.10810) 2025 [@S5] | 200, mostly 1 to 4 minutes | 7,374 | in chains that follow the video | questions that build on earlier ones | GPT-4o | 58.2 | 80.2 |
+| [SVBench](https://arxiv.org/abs/2502.10810) 2025 [@S5] | 200 of 1,353, which mostly last 1 to 4 minutes | 7,374 | in chains that follow the video | questions that build on earlier ones | GPT-4o | 58.2 | 80.2 |
 | [StreamBench](https://arxiv.org/abs/2501.13468) 2025 [@S6] | 306, 4.5 minutes on average | about 1,800 | six types, once each per video | recall after more than one minute | GPT-4o | 71.0 | 79.4 |
 | [ProactiveVideoQA](https://arxiv.org/abs/2507.09313) 2025 [@S7] | 1,377 | 1,427 | at the start; the model picks the time to answer | holding the question until its answer appears | GPT-4.1 mini | 65.8 | 38.2 |
 | [StreamGaze](https://arxiv.org/abs/2512.01707) 2026 [@S8] | 285, 13.6 minutes on average | 8,521 | after, during or before the event | objects that the camera wearer looked at before | Claude Opus 4.8 | 59.8 | 82.7 |
@@ -6429,7 +6506,7 @@ The past group of OVO-Bench hides a part of the effect. One of its three tasks a
 
 Many questions also need no memory. The authors of TwinPast showed people 1,200 benchmark questions with only three or four recent frames. Those frames were enough for 54.8% of the OVO-Bench sample and 61.0% of the StreamingBench sample. In a separate sample from tasks labeled as history, they were enough for 32.0%. Qwen3-VL-8B also answered 40.8% of 4,276 benchmark questions from the question and the options alone, without any video [@S12]. A right answer on such a question says nothing about memory.
 
-A streaming system in this table is a model or method that takes in the video piece by piece.
+A streaming system in this table is a model or method that takes in the video piece by piece. Each row names the best one in the paper cited there. A later comparison by the authors of TwinPast gave the streaming system OneStreamer 86.9 on StreamingBench and 77.9 on the past questions of OVO-Bench, against 81.8 and 51.3 for four recent frames [@S12].
 
 Table: With the same model and four or five recent frames, the score is high for the present. It falls to 10.2 or less when a benchmark removes questions that need no memory. All rows use Qwen3-VL-8B for the recent frames.
 | Benchmark and part | Frames | Recent frames only | Best streaming system | Its score |
@@ -6480,7 +6557,7 @@ Caption: All four scores fall with the delay, but AsyncMemFlow stays near 42 fro
 
 Other tests agree. On StreamArena, the system AURA answered 25.4% of the questions about the last five minutes and 10.5% of those more than 30 minutes back [@S11]. The authors of TwinPast put ten minutes of neutral video before the question. ReKV fell from 27.4% to 21.7% of the pairs and StreamForest from 35.1% to 21.7%. Qwen3-VL-4B, which could still read the whole video, stayed between 41.1% and 44.3% [@S12].
 
-EgoStream compares ways to shorten the KV cache on one model, Qwen3-VL, with first-person video. Right after the evidence, the best way gave 61.8% right answers. More than eight hours later, none gave more than 30.3%, and guessing gives 24.3% [@S43].
+EgoStream compares ways to shorten the KV cache on one model, Qwen3-VL, with first-person video. Right after the evidence, the best way gave 61.8% right answers. More than eight hours later, on 76 questions, none gave more than 30.3%, and guessing gives 25% [@S43].
 
 ### How fast does a context window fill up? {#window Context window}
 
@@ -6756,11 +6833,11 @@ Table: The tracking sets measure positions closely in smaller collections, and t
 
 Most question sets score one thing, whether the final answer is right. A wrong answer then hides its cause. The model may have missed the object, forgotten it, or remembered it and reasoned badly. Three other kinds of score show more.
 
-- **Evidence.** S-EMBER also asks for the time interval that proves the answer. Gemini 3.1 Pro gives a correct free-form answer to 42.88% of the questions. For 29.7% it gives both a correct answer and an interval that overlaps the true one by at least half (shared time divided by the total time of both). People reach 91.43% and 69.8% [@S27].
+- **Evidence.** S-EMBER also asks for the time interval that proves the answer. For 42.88% of the questions, the free-form answer of Gemini 3.1 Pro is correct and contains nothing invented. For 29.7% the model gives both a correct answer and an interval that overlaps the true one by at least half (shared time divided by the total time of both). People reach 91.43% and 69.8% [@S27].
 - **Time and place.** LongEgoRefer asks for the time span and a box around the object. The object is visible in only 1.3% of the frames on average [@S22].
 - **Moment of help.** EgoServe counts a service only when the assistant offers it at a suitable moment, and reports precision and recall for ten types of help [@S37].
 
-WM-Bench, by Mousavi and co-authors, scores the stages of an assistant's memory one by one: what the model names, what its small memory keeps, what it retrieves, and what it uses. With a memory of seven names that drops the oldest first, 67.6% of the needed objects had been named earlier but were gone [@S1]. The benchmark covers object names only, so it complements a question set. The guide on [how to evaluate an assistant's memory](https://amirmousavi.info/research/egocentric-working-memory#evaluate) explains twelve measures.
+WM-Bench, by Mousavi and co-authors, scores the stages of an assistant's memory one by one: what the model names, what its small memory keeps, what it retrieves, and what it uses. With a memory of seven names that drops the oldest first, 67.6% of all objects used next, first uses included, had been named earlier but were gone [@S1]. The benchmark covers object names only, so it complements a question set. The guide on [how to evaluate an assistant's memory](https://amirmousavi.info/research/egocentric-working-memory#evaluate) explains twelve measures.
 
 The number of recorded people limits a result as well. EgoLife follows six people [@S4], HD-EPIC nine [@S8] and CaptainCook4D eight [@S40]. A result from such a set describes these homes and habits. Ego4D (931 people) and Ego-Exo4D (740) cover more kinds of wearers [@S2; @S3].
 

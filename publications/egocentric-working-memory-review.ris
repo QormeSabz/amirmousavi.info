@@ -1,0 +1,17 @@
+TY  - RPRT
+AU  - Mousavi, Amir
+TI  - Working Memory for Egocentric Assistants on Smart Glasses: A Review of Video Benchmarks, Streaming Memory Methods and Vision-Language Models
+T2  - Technical report
+PY  - 2026
+DA  - 2026/12/24
+UR  - https://amirmousavi.info/publications/egocentric-working-memory-review
+KW  - Egocentric vision
+KW  - Working memory
+KW  - Smart glasses
+KW  - Streaming video understanding
+KW  - Vision-language models
+KW  - Egocentric video benchmark
+KW  - Episodic memory
+KW  - Large language models
+AB  - An assistant on smart glasses sees what its wearer sees, but many questions concern things no longer in view. To answer them, the assistant needs a working memory, a small store of what it keeps at hand. Such a memory is hard to build: battery and model input are limited, and the assistant must choose what to keep before the question comes. This report reviews 17 benchmarks on video from worn cameras, 11 that ask while the video runs, eight comparisons of memory methods with baselines, and tests of working memory in language models. For the present scene, a vision-language model that sees only the latest four or five frames scores as high as most methods with a memory. On past events in three benchmarks that need a memory, the same model scores at most 10.2 of 100, and systems for live video at most 50. In six of the eight comparisons, the memory method beats its baseline by 2.7 to 6.1 points. After three to seven updates to a number, 18 language models that answer without written steps give the right value in 31.7 percent of cases. In the benchmark WM-Bench, a memory for seven object names holds 21.0 percent of the objects that a model has named and the wearer needs next. It holds 36.9 percent when it admits only the first object named in each frame. Tests should therefore separate what an assistant sees, keeps, finds and uses, and score questions about the past on their own.
+ER  - 

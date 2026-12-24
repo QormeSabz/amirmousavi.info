@@ -1,0 +1,17 @@
+TY  - RPRT
+AU  - Mousavi, Amir
+TI  - Cognitive Load and Mental Workload Assessment Using Eye Gaze Data: A Review of Eye-Tracking Measures, Public Datasets and Models
+T2  - Technical report
+PY  - 2026
+DA  - 2026/12/24
+UR  - https://amirmousavi.info/publications/mental-workload-gaze-review
+KW  - Mental workload
+KW  - Cognitive load
+KW  - Eye tracking
+KW  - Pupillometry
+KW  - Gaze entropy
+KW  - Missing gaze data
+KW  - Eye-tracking datasets
+KW  - Cross-subject evaluation
+AB  - Mental workload, often called cognitive load, is the share of a person's limited attention that a task takes up. Eye tracking can estimate it for drivers or air traffic controllers, because mental effort changes the pupil and eye movements. This is hard because light changes the pupil too, blinks leave gaps in the recording, and models lose accuracy on new people. This report compares 14 eye-tracking measures, 14 public datasets, four kinds of workload labels, six treatments of gaps and six families of models. The pupil grows with workload in 79 percent of pupil studies in one review, while seven of 14 measures have no usual direction. On the dataset CLARE, one neural network has 75 percent accuracy when training and test data share people, and 66 percent on new people. A constant answer, always the most frequent level, reaches 69 percent on CLARE. With two levels, models with eye data gain at most 14 points over this answer on new people when they predict how hard a task felt. On other datasets, they gain 34 to 40 points when they predict the task's difficulty level. Macro-F1, a score averaged equally over low and high workload, gives a constant answer at most 50 percent. On new people in CLARE and the driving dataset CL-Drive, MambaGaze, whose input marks the gaps, has the highest average macro-F1 of ten models, 55 percent. Studies should therefore name the kind of label, test on new people, and report gaps and a constant answer's score.
+ER  - 
