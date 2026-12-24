@@ -4,7 +4,7 @@ Amir Mousavi (also spelled Amir Moosavi) is a Ph.D. candidate in Computer Scienc
 
 In the Ph.D., Amir studies when smart glasses should help a person who is learning a hands-on task. One part is about predicting cognitive load, also called mental workload: how hard the person is thinking. CogAdapt estimates cognitive load from ECG, the electrical signal of the heart, with a foundation model that learned from hospital recordings. MambaGaze estimates mental workload from eye gaze data. Both were tested on new people in two public cognitive load datasets, CLARE and CL-Drive.
 
-Another part of the Ph.D. asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods. It appeared at ICSE 2026, the International Conference on Software Engineering.
+Another part of the Ph.D. asks what an assistant in the glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods.
 
 The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
 
@@ -4960,7 +4960,7 @@ The choice matters. In five Unity projects with a limit of 100 seconds, VRTest t
 ### Which research tools automate VR testing? {#research Research tools}
 > The tools differ in what they need from you: the Unity project, the finished app, or an adapter, which is code that connects the tool to your app.
 
-The eleven tools and studies below explore VR scenes, find controls in pictures or look for one kind of fault. Xiaoyin Wang of The University of Texas at San Antonio wrote VRTest and led the work on VRGuide. He is also co-author of [TARIPlay](https://amirmousavi.info/publications/tariplay), a framework by Mousavi and Wang that tests AR apps with recorded sessions [@R23].
+The eleven tools and studies below explore VR scenes, find controls in pictures or look for one kind of fault. Xiaoyin Wang of The University of Texas at San Antonio wrote VRTest and led the work on VRGuide. Wang is also co-author of [TARIPlay](https://amirmousavi.info/publications/tariplay), a framework by Mousavi and Wang that tests AR apps with recorded sessions [@R23].
 
 Table: Five of the eleven tools need the Unity project, five work on the finished app, and one needs an adapter. Each result belongs to its own set of apps, so compare numbers only within a row.
 | Tool | Idea | Tried on | Result | Code |
