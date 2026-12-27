@@ -32,7 +32,7 @@ Table: The eleven sections of the report.
 | 10. Testing practice in AR and VR projects | How many open-source VR projects have tests, and what these tests check |
 | 11. Open problems | Six problems, each with the published evidence behind it |
 
-The guide to [augmented reality app testing](https://amirmousavi.info/research/augmented-reality-app-testing) treats the same subject as a web page, with a checklist and ten steps for a test. Four more guides cover [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing), [AR playback](https://amirmousavi.info/research/ar-playback), [VR testing](https://amirmousavi.info/research/vr-testing) and [AR and VR testing side by side](https://amirmousavi.info/research/ar-vr-testing).
+The guide to [augmented reality testing](https://amirmousavi.info/research/augmented-reality-app-testing) gives a checklist and ten steps for a test. Four more guides cover [AR GUI testing](https://amirmousavi.info/research/ar-gui-testing), [AR playback](https://amirmousavi.info/research/ar-playback), [VR testing](https://amirmousavi.info/research/vr-testing) and [AR and VR testing side by side](https://amirmousavi.info/research/ar-vr-testing).
 
 ## Cognitive Load Assessment Using ECG: A Review of Measures, Public Datasets and Models
 Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/cognitive-load-ecg-review
@@ -55,7 +55,7 @@ Table: The eight sections of the report.
 | 7. Building a detector in eight steps | From the choice of the output to the test on a second dataset |
 | 8. Cognitive load versus stress | Why both look alike in the heart signal, and four datasets with labels for both |
 
-The guide to [cognitive load assessment using ECG](https://amirmousavi.info/research/cognitive-load-ecg) has the same review as a web page, with a link to each dataset and answers to common questions. Two related guides compare [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) and [foundation models for cognitive load](https://amirmousavi.info/research/cognitive-load-foundation-model).
+The guide to [cognitive load via ECG](https://amirmousavi.info/research/cognitive-load-ecg) helps while you build a detector: it links to each dataset and answers common questions. Two related guides compare [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) and [foundation models for cognitive load](https://amirmousavi.info/research/cognitive-load-foundation-model).
 
 ## Working Memory for Egocentric Assistants on Smart Glasses: A Review of Video Benchmarks, Streaming Memory Methods and Vision-Language Models
 Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/egocentric-working-memory-review
@@ -81,7 +81,7 @@ Table: The eleven sections of the report.
 | 10. Use by people | Studies with people, what products store, and the people near the camera |
 | 11. Open problems | Six problems, each with the published evidence behind it |
 
-The guide to [working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory) treats the same subject as a web page, with steps to build and test a memory and answers to common questions. Four more guides cover [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks), [streaming video understanding](https://amirmousavi.info/research/streaming-video-memory), [working memory in language models](https://amirmousavi.info/research/working-memory-language-models) and [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory).
+The guide to [egocentric working memory](https://amirmousavi.info/research/egocentric-working-memory) gives steps to build and test a memory and answers common questions. Four more guides cover [egocentric video benchmarks](https://amirmousavi.info/research/egocentric-video-benchmarks), [streaming video understanding](https://amirmousavi.info/research/streaming-video-memory), [working memory in language models](https://amirmousavi.info/research/working-memory-language-models) and [smart glasses memory](https://amirmousavi.info/research/smart-glasses-memory).
 
 ## Cognitive Load and Mental Workload Assessment Using Eye Gaze Data: A Review of Eye-Tracking Measures, Public Datasets and Models
 Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/mental-workload-gaze-review
@@ -106,7 +106,7 @@ Table: The ten sections of the report.
 | 9. From raw gaze to an estimate | Ten steps, the delay during the work, and nine items that a study should report |
 | 10. Open problems | Six problems, each with the published evidence behind it |
 
-The guide to [mental workload from eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) treats the same subject as a web page, with a code example for the pupil and answers to common questions. Two related guides compare [29 published results on new people](https://amirmousavi.info/research/predicting-cognitive-load) and [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets).
+The guide to [mental workload using gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) gives a code example for the pupil and answers common questions. Two related guides compare [29 published results on new people](https://amirmousavi.info/research/predicting-cognitive-load) and [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets).
 
 ## WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants
 Amir Mousavi, Leslie Neely, John Davis, John Quarles. arXiv preprint, 2026. https://amirmousavi.info/publications/wm-bench
@@ -1699,7 +1699,7 @@ No signal wins everywhere. On new people, EEG is the best single signal in three
 [S71]: Sokol M, Hejda J, Volf P, Kutilek P. *The HRV Atlas: a standardized cross-dataset scorecard of heart rate variability parameters for cognitive load and stress*. GitHub, 2026. https://github.com/sokolmarek/hrv-atlas
 [S72]: Sibisanu R, Leba M, Ionica A. *High Accuracy Is Not Generalization: Evaluation Design in EEG Mental Arithmetic Classification*. Entropy 28(11):1275, 2026. https://doi.org/10.3390/e28111275
 
-## Cognitive load assessment using ECG: measures, public datasets and models
+## Cognitive load via ECG: HRV measures, 31 datasets and a detector in eight steps
 https://amirmousavi.info/research/cognitive-load-ecg
 
 You can estimate cognitive load via ECG (electrocardiogram), the electrical signal of the heart. When a person thinks harder, the heart rate usually rises, and most measures of heart rate variability (HRV, how much the time between beats varies) fall [@S3]. A model can learn from ECG recordings to tell low from high cognitive load, or mental workload, as many papers call it. CogAdapt, for example, adapts a foundation model, a network pretrained on a large collection of hospital ECGs. On people who were not in its training data, it has a macro-F1 of 0.626 on the multitasking dataset CLARE and 0.768 on the driving dataset CL-Drive [@S1]. Macro-F1 is the average of the scores for low and for high load, and 1 is perfect.
@@ -5575,7 +5575,7 @@ Yes, before each release. Apple and Meta advise measuring speed on the device [@
 [D9]: IEC. *IEC 63145-21-20:2022, Eyewear display, Part 21-20: Specific measurement methods for VR image quality, Screen door effect*. Preview by iTeh Standards. https://cdn.standards.iteh.ai/samples/102410/2423757c85fa41c680d2f62f15662f7a/IEC-63145-21-20-2022.pdf
 [D10]: IEC. *IEC 63145-22-20:2024, Eyewear display, Part 22-20: Specific measurement methods for AR type, Image quality*. Preview by iTeh Standards. https://cdn.standards.iteh.ai/samples/103426/27503141c4084e39834ca5731d90dddb/IEC-63145-22-20-2024.pdf
 
-## Working memory for egocentric visual assistants
+## Egocentric working memory for visual assistants: benchmarks and datasets
 https://amirmousavi.info/research/egocentric-working-memory
 
 An egocentric visual assistant sees through a camera that its user wears, for example on smart glasses. Its working memory is the small store of what it keeps at hand, such as the names of the last objects it saw. A small store can keep more of what the user needs when the assistant selects what enters. In one test of the benchmark WM-Bench, a model lists the objects in each video frame, and the memory has room for seven names. When the memory admits only the first name of each list, the share of the named objects that it still holds when the user needs them is 0.369. When it admits every name, the share is 0.210 [@S1].

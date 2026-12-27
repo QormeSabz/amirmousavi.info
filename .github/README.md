@@ -5,7 +5,7 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 ## Research guides
 ### Cognitive load
 - [Predicting cognitive load: which signals work, and how well on new people](https://amirmousavi.info/research/predicting-cognitive-load)
-- [Cognitive load assessment using ECG: measures, public datasets and models](https://amirmousavi.info/research/cognitive-load-ecg)
+- [Cognitive load via ECG: HRV measures, 31 datasets and a detector in eight steps](https://amirmousavi.info/research/cognitive-load-ecg)
 - [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
 - [How to choose and adapt a cognitive load foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model)
 - [120 public cognitive load datasets: signals, labels, people and licenses](https://amirmousavi.info/research/cognitive-load-datasets)
@@ -21,7 +21,7 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 - [Testing AR and VR apps: methods, tools and test cases](https://amirmousavi.info/research/ar-vr-testing)
 
 ### Memory for visual assistants
-- [Working memory for egocentric visual assistants](https://amirmousavi.info/research/egocentric-working-memory)
+- [Egocentric working memory for visual assistants: benchmarks and datasets](https://amirmousavi.info/research/egocentric-working-memory)
 - [Working memory in large language models and vision-language models](https://amirmousavi.info/research/working-memory-language-models)
 - [How smart glasses memory works: what AI assistants keep](https://amirmousavi.info/research/smart-glasses-memory)
 - [Streaming video understanding: memory benchmarks and results](https://amirmousavi.info/research/streaming-video-memory)
