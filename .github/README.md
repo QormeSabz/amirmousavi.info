@@ -5,20 +5,19 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 ## Research guides
 ### Cognitive load
 - [Predicting cognitive load: which signals work, and how well on new people](https://amirmousavi.info/research/predicting-cognitive-load)
-- [Cognitive load via ECG: HRV measures, 31 datasets and a detector in eight steps](https://amirmousavi.info/research/cognitive-load-ecg)
+- [How to detect cognitive load using ECG, and how accurate it is](https://amirmousavi.info/research/cognitive-load-ecg)
 - [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
 - [How to choose and adapt a cognitive load foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model)
 - [120 public cognitive load datasets: signals, labels, people and licenses](https://amirmousavi.info/research/cognitive-load-datasets)
 - [The CLARE dataset for cognitive load: what the files hold and how to use them](https://amirmousavi.info/research/clare-dataset)
 - [The CL-Drive dataset: driver cognitive load in nine simulated drives](https://amirmousavi.info/research/cl-drive-dataset)
-- [CLARE vs CL-Drive: two datasets for cognitive load compared](https://amirmousavi.info/research/clare-cl-drive-datasets)
 
 ### AR and VR testing
 - [Augmented reality app testing: tools, checklist and ten steps](https://amirmousavi.info/research/augmented-reality-app-testing)
 - [AR GUI testing: automated tests through the interface of an AR app](https://amirmousavi.info/research/ar-gui-testing)
 - [AR playback: how to record and replay AR sessions](https://amirmousavi.info/research/ar-playback)
 - [VR testing: how to test virtual reality apps and their GUI](https://amirmousavi.info/research/vr-testing)
-- [Testing AR and VR apps: methods, tools and test cases](https://amirmousavi.info/research/ar-vr-testing)
+- [AR/VR testing: methods, tools and 24 test cases](https://amirmousavi.info/research/ar-vr-testing)
 
 ### Memory for visual assistants
 - [Egocentric working memory for visual assistants: benchmarks and datasets](https://amirmousavi.info/research/egocentric-working-memory)

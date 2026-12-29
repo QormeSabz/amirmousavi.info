@@ -1,12 +1,10 @@
 # Amir Mousavi
 
-Amir Mousavi (also spelled Amir Moosavi) is a Ph.D. candidate in Computer Science at The University of Texas at San Antonio and works in the San Antonio Virtual Environment Lab with Dr. John Quarles. Amir earned a B.Sc. in Computer Engineering at Ferdowsi University of Mashhad and did research on software architecture in its Software Quality Lab.
+Amir Mousavi is a Ph.D. candidate in Computer Science at The University of Texas at San Antonio and a graduate researcher in the San Antonio Virtual Environment Lab, advised by Dr. John Quarles. Amir holds a B.Sc. in Computer Engineering from Ferdowsi University of Mashhad.
 
-In the Ph.D., Amir studies when smart glasses should help a person who is learning a hands-on task. One part is about predicting cognitive load, also called mental workload: how hard the person is thinking. CogAdapt estimates cognitive load from ECG, the electrical signal of the heart, with a foundation model that learned from hospital recordings. MambaGaze estimates mental workload from eye gaze data. Both were tested on new people in two public cognitive load datasets, CLARE and CL-Drive.
+Amir's research is on smart glasses that support people during hands-on tasks. It covers cognitive load detection from ECG and eye gaze, working memory for egocentric visual assistants, and automated testing of augmented reality apps. Parts of it were presented at ICSE 2026 and IEEE-EMBS BHI 2026.
 
-Another part of the Ph.D. asks what smart glasses should remember: WM-Bench is a benchmark for working memory in egocentric visual assistants, which see through a camera that the user wears. A third part is about testing augmented reality apps: TARIPlay finds the areas of a recorded scene that an automated test can touch. It appeared at ICSE 2026, the International Conference on Software Engineering. The guides to AR GUI testing, AR playback, VR testing and AR/VR testing compare the tools and methods.
-
-The co-authored paper Are LLM Benchmarks Already Contaminated? on large language models (LLMs) received the Outstanding Paper Award at GEM 2026, the workshop on Generation, Evaluation and Metrics at ACL 2026. With team FloNeur, Amir won the Fan Favorite Award at the Draper Data Science Business Plan Competition for smart glasses designed for neurodivergent adults. Service includes reviewing for IJCAI 2026 and membership in IEEE and ACM.
+Amir shares the Outstanding Paper Award of the GEM workshop at ACL 2026 with six co-authors, won the Fan Favorite Award at the Draper Data Science Business Plan Competition with team FloNeur, and reviews for IJCAI.
 
 ## Augmented Reality (AR) and Virtual Reality (VR) App Testing: A Review of GUI Test Automation, Session Playback and Tools
 Amir Mousavi. Technical report, 2026. https://amirmousavi.info/publications/ar-vr-app-testing-review
@@ -1457,7 +1455,7 @@ Table: On new people, 26 of 29 published results beat a model that always gives 
 | Tufts fNIRS2MW [@S4] | 68 | fNIRS | 0-back, 1-back, 2-back or 3-back | Five groups | 34.5 | 25 |
 | Mental arithmetic, ds007262 [@S12] | 12 | EEG, ECG, pupil | Rest and seven levels of arithmetic | Two at a time | 21.6<sup>b</sup> | 12.5 |
 
-The page on [public cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) says where to get the data and under which license. For [CLARE](https://amirmousavi.info/research/clare-dataset) and [CL-Drive](https://amirmousavi.info/research/cl-drive-dataset), two pages list more results on new people, and a third [compares the two datasets](https://amirmousavi.info/research/clare-cl-drive-datasets).
+The page on [public cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) says where to get the data and under which license. For [CLARE](https://amirmousavi.info/research/clare-dataset) and [CL-Drive](https://amirmousavi.info/research/cl-drive-dataset), two pages list more results on new people, and the first one [compares the two datasets](https://amirmousavi.info/research/clare-dataset#cl-drive).
 
 ### What does the table show?
 
@@ -1699,38 +1697,48 @@ No signal wins everywhere. On new people, EEG is the best single signal in three
 [S71]: Sokol M, Hejda J, Volf P, Kutilek P. *The HRV Atlas: a standardized cross-dataset scorecard of heart rate variability parameters for cognitive load and stress*. GitHub, 2026. https://github.com/sokolmarek/hrv-atlas
 [S72]: Sibisanu R, Leba M, Ionica A. *High Accuracy Is Not Generalization: Evaluation Design in EEG Mental Arithmetic Classification*. Entropy 28(11):1275, 2026. https://doi.org/10.3390/e28111275
 
-## Cognitive load via ECG: HRV measures, 31 datasets and a detector in eight steps
+## How to detect cognitive load using ECG, and how accurate it is
 https://amirmousavi.info/research/cognitive-load-ecg
 
-You can estimate cognitive load via ECG (electrocardiogram), the electrical signal of the heart. When a person thinks harder, the heart rate usually rises, and most measures of heart rate variability (HRV, how much the time between beats varies) fall [@S3]. A model can learn from ECG recordings to tell low from high cognitive load, or mental workload, as many papers call it. CogAdapt, for example, adapts a foundation model, a network pretrained on a large collection of hospital ECGs. On people who were not in its training data, it has a macro-F1 of 0.626 on the multitasking dataset CLARE and 0.768 on the driving dataset CL-Drive [@S1]. Macro-F1 is the average of the scores for low and for high load, and 1 is perfect.
+Cognitive load detection using ECG (electrocardiogram, the electrical signal of the heart) works on people the model has never seen, though not perfectly. [CogAdapt](https://amirmousavi.info/publications/cogadapt), built by the author of this guide and co-authors, tells low from high load in 5-second windows. On new people, its accuracy is 83.1% in simulated driving and 73.6% in multitasking, where always answering "high" would reach 58.5% and 66.7% [@S1]. Detection is possible because a higher cognitive load (mental workload) usually raises the heart rate and lowers most measures of heart rate variability (HRV), the variation of the time between beats [@S3]. This page shows what to measure, which of 31 public datasets to use, and how to build and test a detector.
 
-### What is cognitive load from ECG? {#definition Definition}
+### How accurate is cognitive load detection using ECG? {#accuracy Accuracy}
 
-Cognitive load from ECG, also called mental workload from ECG, means using the electrical signal of the heart to estimate how hard a person is thinking. Mental effort changes the timing and shape of heartbeats. Studies use the heart rate, HRV or the raw signal, and a model gives one answer for each short piece (window) of the recording.
+The answer depends most on the test. The table has scores on new people, whose data the model has never seen.
 
-Researchers use this estimate for drivers [@S16], pilots [@S5] and programmers [@S14], because a wearable can record the heart while the person keeps working. The estimate is hard for three reasons: movement [@S9] and stress [@S10] change the same signal, hearts differ between people, and public datasets are small.
+Table: On new people, CogAdapt detects cognitive load better than HRV features or a network trained from scratch; in CLARE, accuracy alone hides the difference. Low against high load from 5-second windows of ECG, 20 people in CLARE (multitasking) and 21 in CL-Drive (driving) [@S1]. Shaded row: model by Mousavi and co-authors.
+| Detector | CLARE | < | CL-Drive | < |
+| ^ | Accuracy | Macro-F1 | Accuracy | Macro-F1 |
+|:--|---|---|---|---|
+| Always answers "high" | 0.667 | 0.40 | 0.585 | 0.37 |
+| Random forest on 35 HRV features | 0.668 | 0.444 | 0.594 | 0.533 |
+| Best network trained from scratch | 0.735 | 0.514 | 0.716 | 0.607 |
+|> CogAdapt | 0.736 | 0.626 | 0.831 | 0.768 |
 
-Cognitive load is the demand that a task puts on working memory [@S2], the limited store of what a person keeps in mind at one moment. The ECG shows it indirectly, through mental effort. Mental workload is a closely related idea, and this page says cognitive load for both.
+Macro-F1 is the average of the F1 scores for low and for high load, and 1 is perfect; both missed cases and false alarms lower an F1 score. Read it together with accuracy: two thirds of the windows in CLARE are high load, so a model that never says "low" is right in 66.7% of them [@S1]. The first row is computed from the shares of high-load windows. HRV features usually need longer windows than 5 seconds [@S12].
 
-[CogAdapt](https://amirmousavi.info/publications/cogadapt), a method by Mousavi and co-authors, adapts a model pretrained on hospital ECG to the ECG of a wearable. The two scores above come from 20 of the 24 people in CLARE and from the 21 people in CL-Drive. The best comparison model, a network trained on the same data without pretraining, scores 0.112 and 0.161 lower [@S1]. Macro-F1 averages the F1 scores of the two load levels, and both missed cases and false alarms lower an F1 score. Always answering "high" would score 0.40 and 0.37, computed from the shares of high-load windows (66.7% and 58.5%) [@S1].
+With ECG alone, other models reach 66.2% accuracy on new people in CLARE (a Transformer, which is a neural network [@S18]) and 71.6% in the dataset MAUS (a model on HRV features from two-minute windows [@S34]). When training and test share people, the numbers look better than they are: one convolutional network has 78.45% accuracy in CLARE on known people and 63.28% on new people [@S18; @S1]. Compare accuracies only on the same dataset and kind of test, because MAUS labels are task levels and CLARE labels self-ratings. Xiong et al. list which earlier studies tested on new people [@S35].
+
+### What is cognitive load, and what does an ECG show of it? {#definition Definition}
+
+Cognitive load is the demand that a task puts on working memory [@S2], the small store of what a person keeps in mind at one moment. Mental workload is a closely related idea, and this page says cognitive load for both. An ECG does not record thinking. It records the heart, whose pace changes with the effort that a task takes. To find cognitive load via ECG, a program cuts the signal into short windows, measures or learns what effort does to the heartbeat, and gives one answer per window, such as low or high.
+
+Drivers [@S16], pilots [@S5] and programmers [@S14] have been studied this way, because a chest sensor does not interrupt their work. Three things make detection hard: movement [@S9] and stress [@S10] change the same signal, hearts differ from person to person, and labeled recordings are few.
 
 ### How mental effort changes the ECG signal {#signal How it works}
 
-The ECG shows a sharp spike at every heartbeat, the R peak. The time between two R peaks is the RR interval. The autonomic nervous system, which works without conscious control, sets the pace of the heart. Under mental effort, the calming branch of this system, which reaches the heart through the vagus nerve, usually has less influence [@S1]. Beats then tend to come faster and at more even intervals [@S3].
+Each heartbeat appears in the ECG as a sharp spike, the R peak, and the time from one R peak to the next is the RR interval. The autonomic nervous system sets this pace without conscious control. Its calming branch reaches the heart through the vagus nerve, and mental effort usually weakens its influence [@S1]. The RR intervals then tend to become shorter and more even [@S3].
 
 ![Two ECG drawings of about five seconds. In the easy task, six heartbeats come at uneven intervals of 0.84 to 1.00 seconds, 65 beats per minute. In the hard task, seven heartbeats come at nearly equal intervals of 0.79 to 0.83 seconds, 74 beats per minute.](cognitive-load-ecg/heartbeats)
 Caption: Under mental effort, the heart tends to beat faster and at more even intervals. The drawing uses example values; an RR interval is the time between two R peaks.
 
-Two routes lead from the signal to an estimate:
+A detector can use this in two ways. It can find the R peaks [@S20], compute heart rate and HRV, and pass these few numbers to a simple model. Or it can give the raw signal to a neural network, which also sees the shape of each beat [@S1; @S21].
 
-1. **Heart rate measures.** Software finds the R peaks [@S20] and computes heart rate and HRV. A statistical test or a simple model compares them between low and high load.
-2. **Raw waveform.** A neural network reads the signal itself and can also use the shape of each beat [@S1; @S21].
-
-Other causes change the heartbeat too. When people combined a memory task with arm exercise, the exercise changed the same measures and was the dominant factor [@S9]. Stress also lowers the high-frequency part of HRV (HF power in the table below) [@S10].
+The body causes the same changes for other reasons. When people combined a memory task with arm exercise, the exercise was the dominant factor [@S9]. Stress lowers the high-frequency part of HRV (HF power in the table below) as well [@S10].
 
 ### Which heart rate and HRV measures change with cognitive load? {#measures Measures}
 
-The counts in the table come from a review of 91 studies [@S3]. A count of 25 of 36 means that 36 studies tested the measure and 25 of them found a significant difference between load levels. The third column gives the review's direction; other evidence has its source in the row.
+The counts come from a review of 91 studies [@S3]: "25 of 36" means that 36 studies tested the measure and 25 of them found a significant difference between load levels. Other evidence has its source in the row.
 
 Table: Heart rate usually rises and most HRV measures fall when cognitive load increases.
 | Measure | What it is | When load rises | Evidence |
@@ -1746,19 +1754,25 @@ Table: Heart rate usually rises and most HRV measures fall when cognitive load i
 | Correlation dimension (D2) | Complexity of the series of RR intervals | Falls | One study of 24 people [@S7] |
 | Sample entropy | How irregular the series of RR intervals is | Rises | In the analysis of 12 datasets, by a small amount [@S40]; unchanged in a one-hour task [@S7], mixed in the driving study [@S37] |
 | Permutation entropy | How irregular the order of longer and shorter RR intervals is | Rises | In all three comparisons of the driving study, by a small amount [@S37] |
-| Pulse wave amplitude | Height of the pulse at the finger | Falls | More sensitive than heart rate in 78 people; reverses direction when the task exceeds memory capacity [@S11] |
 
-These directions are tendencies, and for RMSSD the sources disagree. A meta-analysis finds that several heart measures respond to task load, HRV among them [@S4]. A review of 58 articles finds no single measure that clearly separates load levels [@S6]. The size of the effect also depends on the task. For mean RR, low and high load differ by 0.65 standard deviations (Cohen's d) in the driving data of CL-Drive and by 0.21 in the multitasking data of CLARE [@S1].
+**One measure is a weak detector.** A review of 58 articles finds none that clearly separates load levels [@S6], although a meta-analysis confirms that several heart measures, HRV among them, respond to task load [@S4]. The heart rate shows what to expect. A driving study compared pairs of 30-second windows from 892 people, one from an easier and one from a harder part of a simulated drive [@S37]. For the median person, the heart was faster in the harder part in 60% of the pairs when a memory task was added to city driving, and in 93% when city driving replaced highway driving.
 
-The HRV Atlas, a preliminary 2026 analysis, computes all measures with one method from the raw ECG of 12 datasets [@S40]. It compares rest or an easy task with load or stress, in about 330 people from 11 of the datasets. In 60-second windows, SDNN falls by 0.52, RMSSD by 0.44, HF power by 0.37 and mean RR by 0.34 standard deviations of the person's own values. On a new dataset, the heart rate separates the two conditions best, but only a little better than chance. A faster heart explains part of the fall in RMSSD.
+**Compare each person with their own easy recording.** When the two windows came from different people, the shares in this study were only 52% and 63% [@S37]. The HRV Atlas, a preliminary 2026 analysis of 12 datasets, points the same way: on a new dataset, the heart rate separates the two conditions best, but only a little better than chance [@S40].
 
-A driving study of 892 people shows how much the heart rate alone can tell [@S37]. It took pairs of 30-second windows, one from an easier and one from a harder part of a simulated drive, and counted how often the heart was faster in the harder part. For the median person, this was so in 60% of the pairs when a memory task was added to city driving, in 85% when it was added to highway driving, and in 93% when city driving replaced highway driving. Longer windows help: with 100 seconds, the shares are 64%, 99% and 100%. When the two windows come from different people, the shares are only 52%, 57% and 63%. Therefore compare each person with their own easy recording. HF power does not change significantly in this study, and with 100-second windows SDNN is higher in the city than on the highway, although city driving is harder. RMSSD also falls with age, and the mean time between beats does not.
+**The task decides how large the change is.** The mean time between beats differs between low and high load by 0.65 standard deviations in the driving data of CL-Drive and by 0.21 in the multitasking data of CLARE [@S1].
 
-### Public ECG and PPG datasets with cognitive load labels {#datasets Datasets}
+### Which public ECG and PPG datasets have cognitive load labels? {#datasets Datasets}
 
-The table groups public datasets by heart signal and label. PPG is the optical pulse signal that a smartwatch or finger clip records. EDA is the electrical response of the skin to sweat, EEG the electrical activity of the brain and EMG that of muscles; fNIRS measures blood flow in the brain with light. In an n-back task, people compare each item with the one shown n steps earlier (0-back, the easiest level, needs no earlier item); in a Stroop test, they name the ink color of a color word. MATB-II is a multitasking test, and NASA-TLX is a workload questionnaire. The list of [cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets) covers the other body signals.
+Choose a dataset whose task and labels match the output you want:
 
-Table: Public datasets with a heart signal and labels for cognitive load (mental workload) or stress, checked in December 2026. Years are those of the first paper or data record; names link to the data or its paper. Level means the difficulty of the task; a plus sign joins two separate groups of people. In the last column, BY means that you name the authors, NC excludes commercial use, SA asks you to share changes under the same license, and CC0 means public domain. ODC-BY and ODbL are the matching licenses for databases, and ODbL also asks you to share changes.
+- **A load rating every 10 seconds:** CLARE (multitasking) or CL-Drive (driving)
+- **Many people:** the four-level n-back set (147 people) or ds008302 (124); AdVitam is larger (346), but only two of its six driving experiments, with 90 and 80 people, set load levels [@D15; @D17; @D18]
+- **ECG against PPG from the wrist:** MAUS
+- **Cognitive load together with physical activity:** WAUC or LOADX
+
+In the table, PPG is the optical pulse signal of a smartwatch or finger clip, EDA the electrical response of the skin to sweat, EEG the electrical activity of the brain, EMG that of muscles, and fNIRS an optical measure of blood flow in the brain. In an n-back task, people compare each item with the one shown n steps earlier (0-back needs no earlier item); in a Stroop test, they name the ink color of a color word. MATB-II is a multitasking test, and NASA-TLX a workload questionnaire.
+
+Table: 31 public datasets with a heart signal and labels for cognitive load (mental workload) or stress, checked in December 2026. Years are those of the first paper or data record; names link to the data or its paper. Level means the difficulty of the task; a plus sign joins two separate groups of people. BY asks you to name the authors, NC excludes commercial use, SA asks for the same license, and CC0 means public domain; ODC-BY and ODbL are the matching licenses for databases.
 | Dataset | Year | People | Signals | Task | Labels | Access |
 |:--|---|---|:--|:--|:--|:--|
 | ECG with cognitive load labels | < | < | < | < | < | < |
@@ -1796,13 +1810,9 @@ Table: Public datasets with a heart signal and labels for cognitive load (mental
 | [StressID](https://project.inria.fr/stressid/) [@D9] | 2023 | 65 | ECG, EDA, breathing, video | 11 tasks, such as speaking | Stress rating | Signed form, research use |
 | [Stress resilience](https://doi.org/10.13026/x3vc-p627) | 2026 | 35 | PPG, EDA, EEG, fNIRS, eye tracking | MATB-II under stress, with rest and recovery | Phase of the session | ODbL 1.0 |
 
-CLARE and CL-Drive are the two wearable ECG datasets here with a load rating every 10 seconds; both used a Shimmer sensor with five electrodes on the chest and abdomen [@S18; @S19]. The guides to the [CLARE dataset](https://amirmousavi.info/research/clare-dataset) and the [CL-Drive dataset](https://amirmousavi.info/research/cl-drive-dataset) list files, sampling rates, gaps and published results. Both also record gaze; the guide to [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) and the [MambaGaze paper](https://amirmousavi.info/publications/mambagaze) cover that signal.
+CLARE and CL-Drive both used a Shimmer sensor with five electrodes on the chest and abdomen [@S18; @S19]. Their files, gaps and published results are on the pages for [CLARE](https://amirmousavi.info/research/clare-dataset) and [CL-Drive](https://amirmousavi.info/research/cl-drive-dataset); the guide to [mental workload from gaze data](https://amirmousavi.info/research/mental-workload-gaze-data) covers their eye tracking. In COG-BCI (version 4), take out the copies before you split the data: person 27 has the same recordings as person 17, and person 28 the same first session as person 25 [@D14]. Sets without a heart signal are in the list of [120 cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets).
 
-An audit of COG-BCI (version 4) found that person 27 has the same recordings as person 17, and person 28 the same first session as person 25 [@D14]. Remove the copies before you choose training and test people.
-
-### Methods: from HRV features to ECG foundation models {#methods Methods}
-
-Six families of methods estimate cognitive load from the heart. The last one starts from a [foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model), a large network pretrained on many recordings, and fine-tunes it: the training continues on data from the new task. Leads are electrical views of the heart: hospital ECG has 12, and wearables usually have one to three [@S1].
+### Detection methods: from HRV features to ECG foundation models {#methods Methods}
 
 Table: Six families of methods for estimating cognitive load from ECG, from statistics to foundation models.
 | Family | How it works | Good for | Examples |
@@ -1814,9 +1824,7 @@ Table: Six families of methods for estimating cognitive load from ECG, from stat
 | Self-supervised pretraining | Learns from unlabeled ECG first and from labels second | Few labels | Emotion [@S24]; daily life [@S25] |
 |> Adapted clinical foundation model | Connects wearable leads to a model pretrained on hospital ECG and fine-tunes it | New people, with about 20 people in the training data | CogAdapt [@S1] |
 
-The CogAdapt paper compares three of these families on the same 5-second windows and splits. On new people in CLARE and CL-Drive, a random forest on 35 HRV features, which usually need longer windows [@S12], reaches macro-F1 0.444 and 0.533. The best neural network trained from scratch reaches 0.514 and 0.607, and CogAdapt 0.626 and 0.768 [@S1].
-
-CogAdapt has two parts. LeadBridge, an adapter with 4,883 trainable parameters, turns three wearable leads into the 12 that the clinical model ECG-FM reads. ProFine, a training procedure, then fine-tunes ECG-FM on cognitive load data. The [CogAdapt paper page](https://amirmousavi.info/publications/cogadapt) compares the method with three other models and shows what each part adds.
+CogAdapt belongs to the last family. A [foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model) is a large network pretrained on many recordings; CogAdapt uses ECG-FM, which reads the 12 leads (electrical views of the heart) of a hospital ECG. An adapter with 4,883 trainable parameters, LeadBridge, produces these 12 leads from the three of a wearable. A training procedure, ProFine, then continues the training of ECG-FM on cognitive load data [@S1]. The [CogAdapt page](https://amirmousavi.info/publications/cogadapt) shows what each part adds.
 
 ### Pretrained ECG and PPG models with public code
 
@@ -1832,45 +1840,42 @@ Table: Pretrained models for heart signals. ECG-FM is the model inside CogAdapt.
 
 In a benchmark of eight ECG foundation models on clinical tasks, a compact model led in five of seven task groups [@S31], so size alone is a poor guide.
 
-### How to test a cognitive load model on new people {#evaluation Evaluation}
+### How to test cognitive load detection on new people {#evaluation Evaluation}
 
-**Split by person.** A test on people outside the training data is called subject-independent. In leave-one-subject-out cross-validation, each person is the test set once and the model trains on all others. A split that ignores the person, so that data from one person is in both the training and the test set, can strongly overstate accuracy [@S32]. In the CLARE paper, a convolutional neural network on ECG has 78.45% accuracy in 10-fold cross-validation, which does not separate people, and 63.28% with leave-one-subject-out [@S18; @S1]. In the MOCAS paper, which uses no ECG, the best accuracy for three load levels is 72.33% when training and test share people and 46.13% on new people [@S23].
+**Split by person.** Train on some people and test on others. In leave-one-subject-out cross-validation, each person is the test set once. If pieces of one person's recording are on both sides, the score can be far too high [@S32]; the [accuracy section](#accuracy) has an example from CLARE.
 
-**Report more than accuracy.** In CLARE, 66.7% of the 5-second windows are high load, a self-rating of 5 to 9 on the 9-point scale [@S1], so a model that always answers "high" has 66.7% accuracy. Its macro-F1 is 0.40, computed from the same share, because its F1 score for low load is 0. Report macro-F1 with its spread over people, together with AUROC, which measures how well a model ranks high load above low load (0.5 is chance).
+**Report macro-F1 and AUROC beside accuracy,** with their spread over people. AUROC measures how well a model ranks high load above low load, and 0.5 is chance.
 
-**Add a second dataset.** In stress detection, deep networks on ECG score higher than HRV models when training and test data come from one dataset, and lower when they come from two [@S17]. CogAdapt trained on CL-Drive reaches macro-F1 0.451 and AUROC 0.483 on CLARE; trained on CLARE itself, it reaches 0.626 and 0.799 [@S1].
+**Add a second dataset.** CogAdapt trained on CL-Drive reaches macro-F1 0.451 and AUROC 0.483 on CLARE; trained on CLARE itself, it reaches 0.626 and 0.799 [@S1]. In stress detection, deep networks on ECG beat HRV models when training and test data come from one dataset, and they lose to them when the data come from two [@S17].
 
-**Compare models on a fixed split.** NeuralBench, test software by Meta, has an ECG task on COG-BCI [@S41]. It keeps all 29 people, the copies included, and fixes who is in the training and the test data. From 30 seconds of ECG, a model names one of the three MATB-II levels. The score is balanced accuracy, the average share of correct answers per level; chance is 33.3%.
+**Test significance per person.** Windows of one person resemble each other, so a significance test needs one score per person [@S1].
 
-**Test significance per person.** Windows from one person resemble each other, so a significance test needs one score per person [@S1].
+**Use a fixed benchmark where one exists.** NeuralBench, test software by Meta, has an ECG task on COG-BCI [@S41]. A model names one of three MATB-II levels from 30 seconds of ECG, and the groups of people for training and test are fixed. The score is balanced accuracy, the average share of correct answers per level; chance is 33.3%.
 
-Five common mistakes in ECG studies of cognitive load:
+Look for these five mistakes in a study, your own included:
 
-- Overlapping windows are cut before the split, so near-copies land in training and test data.
-- Scaling uses the whole recording of the test person, including the part after the current window. Scale inside each window [@S1], or use a separate baseline recording of that person, such as rest or an easy task, and report it as calibration [@S16].
-- RMSSD or LF/HF is computed from a few seconds of signal [@S12; @S14].
-- Movement, talking or task order changes together with the load level [@S9].
-- Scores are compared across papers with different windows, thresholds or splits.
+- Overlapping windows were cut before the split, so near-copies are in both training and test data.
+- The scaling used the whole recording of the test person. Scale inside each window [@S1], or use a separate baseline recording of that person [@S16].
+- RMSSD or LF/HF came from a few seconds of signal [@S12; @S14].
+- Movement, talking or task order changed together with the load [@S9].
+- Scores were compared across different windows, thresholds or splits.
 
 ### How to build an ECG cognitive load detector, step by step {#steps Step by step}
 
-1. **Define the output.** Choose two load levels or a scale, how often you need an answer, and for whom.
-2. **Start with public data** whose task and labels match your output.
-3. **Record new data if needed.** Use chest ECG at 250 to 512 Hz and a motion sensor. Plan a rest baseline, at least two difficulty levels in balanced order and a short rating during the task.
-4. **Split by person,** then clean the signal. CogAdapt keeps 0.5 to 40 Hz [@S1]. Drop windows without sensor contact.
-5. **Find the beats** with a tested detector such as Pan-Tompkins [@S20] or the toolbox NeuroKit2 [@S33], and check a sample by eye.
-6. **Build a simple comparison model.** Compute heart rate, mean RR, SDNN, RMSSD and pNN50, and train a random forest. The conventional minimum for RMSSD is 5 minutes [@S12]. For faster answers, use heart rate or mean RR: in a study of programmers, windows of 30 seconds were enough for mean RR, but 60 seconds were too short for RMSSD [@S14].
-7. **Fine-tune a pretrained model.** Match its sampling rate, leads and scaling. Train all layers, with smaller learning rates in the lower ones: in CogAdapt, this scores higher than leaving all or only the lower layers unchanged [@S1].
-8. **Test** on new people, on a second dataset and on data with movement. Report the window length, the rule that turns ratings into low or high load, the number of people and the share of each load level.
+1. **Decide on the output:** two levels or a scale, how often an answer is needed, and for whom.
+2. **Take a public dataset** whose task and labels match this output.
+3. **Record your own data if none fits.** Use chest ECG at 250 to 512 Hz and a motion sensor, with a rest baseline, at least two difficulty levels in balanced order and a short rating during the task.
+4. **Split by person, then clean the signal.** CogAdapt keeps 0.5 to 40 Hz [@S1]. Drop windows without sensor contact.
+5. **Find the beats** with the Pan-Tompkins algorithm [@S20] or the Python toolbox NeuroKit2 [@S33], and look at a sample yourself.
+6. **Build the simple detector first:** heart rate, mean RR, SDNN, RMSSD and pNN50 in a random forest (many decision trees combined). The conventional minimum for RMSSD is 5 minutes [@S12]. For faster answers, use heart rate or mean RR: in a study of programmers, 30 seconds were enough for mean RR, and 60 seconds were too short for RMSSD [@S14].
+7. **Fine-tune a pretrained model** with its own sampling rate, leads and scaling. Train all layers, with smaller learning rates in the lower ones; in CogAdapt, this scores higher than leaving all or only the lower layers unchanged [@S1].
+8. **Test** on new people, on a second dataset and on data with movement. State the window length, the rule that turns ratings into low and high, the number of people and the share of each level.
 
 ### Cognitive load versus stress in ECG {#stress Load versus stress}
 
-Cognitive load is the demand of a task on working memory; stress is a response to a threat or to pressure. Both can lower HRV [@S3; @S10], so a model that reads only ECG may confuse them. A study can separate them by changing task difficulty and pressure independently and by asking for both ratings. UNIVERSE [@D5], MultiPhysio-HRC [@D10], COVRD [@D19] and SWELL-KW [@D8] have labels for both. A second signal can add information: in 34 people, skin conductance (EDA) and HF power, computed with a method that follows its changes over time, differed between a memory task and watching emotional pictures, and both were main predictors of the NASA-TLX score [@S36].
+A model that reads only the heart can take stress for cognitive load, because both can lower HRV [@S3; @S10]. Cognitive load comes from the task; stress is a response to a threat or to pressure. To tell them apart, change difficulty and pressure independently and ask for both ratings. UNIVERSE [@D5], MultiPhysio-HRC [@D10], COVRD [@D19] and SWELL-KW [@D8] have labels for both. A second signal helps: in 34 people, skin conductance (EDA) and HF power, computed with a method that follows its changes over time, differed between a memory task and watching emotional pictures [@S36].
 
 ### Questions and answers {#questions}
-
-### Can an ECG measure cognitive load?
-It gives an estimate. Heart rate and HRV change with mental effort in most studies [@S3], and models can tell low from high load in new people: CogAdapt reaches macro-F1 0.626 on CLARE and 0.768 on CL-Drive [@S1].
 
 ### What is an example of cognitive load?
 Remembering a phone number while someone talks to you: the digits take up working memory, so less is left for the conversation. Experiments set the load in the same way. In the digit span task, people memorize 5, 9 or 13 digits [@D4]; in the n-back task, a larger n means more items to hold in mind.
@@ -1887,17 +1892,11 @@ For most measures, yes: SDNN, pNN50 and HF power usually fall [@S3]. RMSSD rises
 ### Is ECG or EEG better for measuring cognitive load?
 On new people in CLARE the difference is small. The CLARE authors trained a Transformer, a neural network, on each signal separately. It has 67.8% accuracy with EEG (F1 score 0.570), 66.2% with ECG (0.542), 65.9% with gaze (0.517) and 63.7% with EDA (0.544). With all four signals, it reaches 72.7% (0.695) [@S18]. CogAdapt, with ECG alone, reaches 73.6% (macro-F1 0.626) [@S1]. About two thirds of the windows are high load [@S1], so compare the F1 scores too. ECG is easier to wear during other work: its few electrodes sit on the chest, EEG sensors on the head.
 
-### How accurate is cognitive load detection from ECG?
-The answer depends most on the test. In CLARE, one convolutional network has 78.45% accuracy when training and test share people and 63.28% on new people [@S18; @S1]. On new people, a Transformer has 66.2% in CLARE [@S18], and always answering "high" would have 66.7% [@S1]. A model on HRV features from two-minute windows has 71.6% in MAUS [@S34], and CogAdapt has 73.6% in CLARE and 83.1% in CL-Drive [@S1]. All four models use ECG alone for binary classification: low or high load. Compare accuracies only on the same dataset and kind of test: MAUS labels are task levels, CLARE labels self-ratings. Xiong et al. list which earlier studies tested on new people [@S35].
-
-### How long must an ECG recording be to estimate cognitive load?
+### How long must an ECG window be to detect cognitive load?
 It depends on the measure. The conventional minimum is 5 minutes for RMSSD, 2 minutes for LF power and 1 minute for HF power [@S12]. In a study of programmers, the shortest reliable window was 30 seconds for HF power and mean RR, and longer than 60 seconds for RMSSD [@S14]. In the HRV Atlas, SDNN and RMSSD change most in windows of 30 to 60 seconds and hardly in 5-minute windows, which average over the whole task [@S40]. Neural networks on the raw signal use shorter windows; CogAdapt uses 5 seconds [@S1].
 
 ### Can a smartwatch measure cognitive load?
 To a degree. Most watches record PPG all day and ECG only on request. CogAdapt needs three ECG leads; ECGFounder, CLEF and WildECG read single-lead ECG. In the MAUS dataset, a model that separates two load levels (0-back from 2- and 3-back) has 71.6% accuracy on new people with ECG (F1 score 0.719) and 59.9% with PPG from the wrist (0.580) [@S34]. In a separate PPG analysis of 171 people in the HRV Atlas, the heart rate rises with load or stress, and RMSSD shows no clear change [@S40]. CogWear and UNIVERSE offer PPG with load labels.
-
-### Which public ECG dataset should I use for cognitive load?
-For a load rating every 10 seconds, use CLARE (multitasking) or CL-Drive (driving). For many participants, use the four-level n-back set (147 people) or ds008302 (124). AdVitam is larger (346 people), but only two of its six driving experiments, with 90 and 80 people, set load levels [@D15; @D17; @D18]. To compare ECG with PPG from the wrist, use MAUS. To study cognitive load together with physical activity, use WAUC or LOADX.
 
 ### Can an ECG foundation model estimate cognitive load?
 Yes, after training on cognitive load data. CogAdapt does this with ECG-FM, a model pretrained on 1.4 million five-second ECG segments [@S26]; on new people, it scores higher than networks trained from scratch [@S1]. Cognitive load datasets are small, and a pretrained model needs fewer labels, because it has already learned what heartbeats look like.
@@ -2698,7 +2697,7 @@ Table: No set fits every need. The two sets with a rating every 10 seconds have 
 | Commercial use | [Digit span](https://doi.org/10.18112/openneuro.ds003838.v1.0.6) | Its CC0 license sets no conditions [@S9]; EEG of 65 people at three levels |
 | A very easy start | [Single-channel math EEG](https://doi.org/10.17632/gy4sbnn389) | One CSV file of 19 MB holds 50 people |
 
-The pages on [the CLARE dataset](https://amirmousavi.info/research/clare-dataset) and [the CL-Drive dataset](https://amirmousavi.info/research/cl-drive-dataset) show the files, their gaps and the published results, and a third page [compares the two](https://amirmousavi.info/research/clare-cl-drive-datasets). For driver cognitive load, this page has 17 sets: ten in the table of EEG and fNIRS sets, six in the table of heart and eye sets, and SimCoachCorpus, recordings of people who learn to drive in a race car simulator.
+The pages on [the CLARE dataset](https://amirmousavi.info/research/clare-dataset) and [the CL-Drive dataset](https://amirmousavi.info/research/cl-drive-dataset) show the files, their gaps and the published results, and the first one [compares the two](https://amirmousavi.info/research/clare-dataset#cl-drive). For driver cognitive load, this page has 17 sets: ten in the table of EEG and fNIRS sets, six in the table of heart and eye sets, and SimCoachCorpus, recordings of people who learn to drive in a race car simulator.
 
 ### EEG and fNIRS datasets for cognitive load and mental workload {#eeg-fnirs EEG and fNIRS}
 
@@ -3313,7 +3312,7 @@ Table: With the usual cut, a program that always answers "high" is right for 71.
 
 One person has 25.5% high ratings (5 to 9), the median person 71.1%, and person 1026 never says less than 5. A model that has seen a person in training can learn this habit, so a test on known people is easier.
 
-Ratings also change in small steps. A rating differs from the one 10 seconds earlier in 57.6% of the cases, but by more than one point in only 17.2%. In a random split, the neighbors of a test interval are mostly in the training data. So keep all sessions of a person on one side of the split. The comparison of CLARE and CL-Drive explains [how to test on new people](https://amirmousavi.info/research/clare-cl-drive-datasets#testing).
+Ratings also change in small steps. A rating differs from the one 10 seconds earlier in 57.6% of the cases, but by more than one point in only 17.2%. In a random split, the neighbors of a test interval are mostly in the training data. So keep all sessions of a person on one side of the split. The guide to ECG explains [how to test on new people](https://amirmousavi.info/research/cognitive-load-ecg#evaluation).
 
 ### What is missing or repeated in the CLARE files? {#gaps Gaps}
 
@@ -3388,6 +3387,54 @@ Four points help you to read the table:
 
 Mousavi and co-authors tested two models on the public files. [CogAdapt](https://amirmousavi.info/publications/cogadapt) adapts a network that was trained on clinical ECGs, and [MambaGaze](https://amirmousavi.info/publications/mambagaze) reads gaze and tells the network which samples are missing.
 
+### CLARE or CL-Drive: which one fits? {#cl-drive CLARE or CL-Drive}
+
+[CL-Drive](https://amirmousavi.info/research/cl-drive-dataset) comes from the same group and has the same sensors, scale and rating interval, but its 21 people drive a car simulator [@S18; @S19]. Let your goal decide.
+
+Table: CL-Drive fits driving, heart signals and a known difficulty; CLARE fits a load that changes fast. Study design from the papers [@S1; @S18].
+| Your goal | Take | Reason |
+|:--|:--|:--|
+| Study drivers | CL-Drive | It records driving |
+| Follow a load that changes fast | CLARE | The difficulty changes every minute, in CL-Drive only from drive to drive |
+| Estimate load from the heart | CL-Drive | Between low and high load, the mean time between heartbeats differs by 0.65 standard deviations, in CLARE by 0.21 [@S3] |
+| Know the difficulty of each recording | CL-Drive | Every file name gives the level; in CLARE, it is known only for the first of four sessions |
+| Compare a task with the rest before it | CL-Drive | Two minutes of rest are recorded before every drive |
+| Show that a method works for two tasks | Both | Sensors, scale and rating interval are the same |
+
+Table: Sensors, sampling rates and rating scale are the same; the task, the length of a recording and the place of the EDA sensor differ. Design from the papers [@S1; @S18]; ratings, gaze and sizes from the public records [@S2; @S19]; recordings with all four signals from an audit of both archives [@S12].
+| Property | CLARE | CL-Drive |
+|:--|:--|:--|
+| Task | Monitoring, tracking, radio calls and fuel control on one screen (NASA's MATB-II) | Driving, from a highway to a narrow alley |
+| People in the public files | 20 of the 24 in the study | All 21 |
+| Recordings per person | Four sessions of nine minutes | Nine drives of three minutes |
+| Difficulty | Nine levels in each session, one minute each | Nine levels, one for each drive |
+| Rest | Three minutes before the first session | Two minutes before each drive |
+| Recordings with all four signals | 72 of 80 | 172 of 189 |
+| Ratings from 1 to 9 | 4,254 | 3,312 |
+| Mean rating | 5.47 | 4.90 |
+| Rating differs from the one 10 seconds before | 57.6% | 34.5% |
+| EDA | 128 samples per second, two fingers | 128 samples per second, left side of the abdomen |
+| Lost gaze samples, median recording | 1.5% | 3.9% |
+| Download | 840 MB | 1.2 GB |
+
+With low as 1 to 4 and high as 5 to 9, 71.1% of the ratings are high load in CLARE and 58.9% in CL-Drive (computed from the label files [@S2; @S19]). The same accuracy therefore means less in CLARE. Compare each score with the constant answer of its own dataset.
+
+In all six comparisons of the next table, a model trained on the other dataset has a lower macro-F1 than a model trained on the test dataset itself.
+
+Table: An ECG model keeps part of its skill from CLARE to CL-Drive (58.9% macro-F1); in the other direction, little is left. Macro-F1 on new people in percent. CogLoadBench: mean of the five models with both tests, computed from its result file [@S11]. Shaded rows: models by Mousavi and co-authors.
+| Model | Signal and classes | Trained on the other dataset | Trained on the test dataset |
+|:--|:--|---|---|
+| Trained on CLARE, tested on CL-Drive | < | < | < |
+|> CogAdapt [@S3] | ECG, two | 58.9 | 76.8 |
+| ShallowConvNet, GeorgeMihaylov [@S12] | EEG, three | 22.0 | 28.8 |
+| CogLoadBench, five models [@S11] | EEG, three | 21.1 | 29.3 |
+| Trained on CL-Drive, tested on CLARE | < | < | < |
+|> CogAdapt [@S3] | ECG, two | 45.1 | 62.6 |
+| ShallowConvNet, GeorgeMihaylov [@S12] | EEG, three | 18.9 | 21.8 |
+| CogLoadBench, five models [@S11] | EEG, three | 20.2 | 21.7 |
+
+Seven folder numbers occur in both datasets: 1106, 1337, 1544, 1629, 1717, 1892 and 1953 [@S2; @S19]. Treat equal numbers as one person and keep them on one side of the split, as GeorgeMihaylov does [@S12].
+
 ### Questions and answers {#questions Questions}
 
 ### What is the CLARE dataset?
@@ -3452,6 +3499,8 @@ Cite the paper and the data record:
 [S15]: Pavlov I. *7-Zip*. Program for packed files; its page lists RAR under the formats that it unpacks. https://www.7-zip.org/
 [S16]: Tobii. *Pupil diameter*. Tobii Pro SDK documentation. https://developer.tobiipro.com/commonconcepts/pupildiameter.html
 [S17]: MacPaw. *Unar and Lsar*. Command line tools of The Unarchiver. https://theunarchiver.com/command-line
+[S18]: Angkan P, Behinaein B, Mahmud Z, et al. *Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines*. IEEE Transactions on Intelligent Transportation Systems, 2024. Preprint, version 2. https://arxiv.org/abs/2304.04273
+[S19]: Angkan P. *CL-Drive*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/JJ2YZZ
 
 ## The CL-Drive dataset: driver cognitive load in nine simulated drives
 https://amirmousavi.info/research/cl-drive-dataset
@@ -3629,7 +3678,7 @@ The class shares differ as well. High load (5 to 9) has 61.9% in Fig. 4 of the p
 
 Very different. The share of ratings from 5 to 9 is 14.2% for driver 1717, 69.4% for the median driver and 92.6% for driver 1417.
 
-Within a drive, the rating changes slowly: 5.9 times in three minutes on average, and mostly by one point. In half of the drives (92 of 184), it never crosses the line between 4 and 5. A test must therefore never put pieces of one drive into both training and test data. The comparison page explains [how to test on new people](https://amirmousavi.info/research/clare-cl-drive-datasets#testing).
+Within a drive, the rating changes slowly: 5.9 times in three minutes on average, and mostly by one point. In half of the drives (92 of 184), it never crosses the line between 4 and 5. A test must therefore never put pieces of one drive into both training and test data. The guide to ECG explains [how to test on new people](https://amirmousavi.info/research/cognitive-load-ecg#evaluation).
 
 ### Which CL-Drive recordings have gaps? {#gaps Gaps}
 
@@ -3729,7 +3778,7 @@ Mousavi and co-authors tested one signal at a time. [CogAdapt](https://amirmousa
 ### Questions and answers {#questions Questions}
 
 ### What is the CL-Drive dataset?
-A public driving dataset for research on mental effort, recorded at Queen's University in Canada [@S1]. The same group later made [CLARE](https://amirmousavi.info/research/clare-dataset), with four computer tasks at once in place of driving. Several studies test on both [@S12; @S13; @S14; @S15; @S20], and the [comparison of CLARE and CL-Drive](https://amirmousavi.info/research/clare-cl-drive-datasets) shows which one fits your question.
+A public driving dataset for research on mental effort, recorded at Queen's University in Canada [@S1]. The same group later made [CLARE](https://amirmousavi.info/research/clare-dataset), with four computer tasks at once in place of driving. Several studies test on both [@S12; @S13; @S14; @S15; @S20], and the [comparison of CLARE and CL-Drive](https://amirmousavi.info/research/clare-dataset#cl-drive) shows which one fits your question.
 
 ### How do I download CL-Drive?
 Go to [doi.org/10.5683/SP3/JJ2YZZ](https://doi.org/10.5683/SP3/JJ2YZZ) and click "Access Dataset". No request to the authors is needed [@S2]. For a first look, `Labels.rar` and `Gaze.rar` (285 MB) are enough; for heart signals, add `ECG.rar`.
@@ -3792,163 +3841,10 @@ Name the paper for the study and the record for the files:
 [S22]: Wang S, Liu T, Li Y, Li M, Wen K, Yang P, Ji W, Yu M, Liu Y-J. *EEGDM: Learning EEG Representation with Latent Diffusion Model*. IEEE Transactions on Biomedical Engineering, 2026. https://doi.org/10.1109/tbme.2026.3740193
 [S23]: Park S, Wang S, Jeong CY. *Efficient Modality Fusion Framework for Driver Cognitive Load Classification*. ICTC, pages 990-995, 2025. https://doi.org/10.1109/ICTC66702.2025.11388819
 
-## CLARE vs CL-Drive: two datasets for cognitive load compared
-https://amirmousavi.info/research/clare-cl-drive-datasets
-
-CLARE vs CL-Drive is a choice between two kinds of work. In the CLARE dataset, 20 people handle four computer tasks at once [@S3]; in the CL-Drive dataset, 21 people drive a car simulator [@S4]. Both serve to estimate cognitive load, the demand that a task puts on working memory (also called mental workload). Both record the heart (ECG), the brain (EEG), the skin (EDA) and eye gaze, and in both, people rate their mental effort every 10 seconds [@S1; @S2]. Take CL-Drive for driving or for heart signals. Take CLARE to see how signals follow a load that changes every minute. Take both to show that a method works for more than one task.
-
-### Should I use CLARE or CL-Drive? {#choose Comparison}
-
-Let your goal decide. The first table matches six common goals with a dataset, and the second one compares the two point by point.
-
-Table: CL-Drive fits driving, heart signals and a known difficulty; CLARE fits a load that changes fast. Study design from the papers [@S1; @S2].
-| Your goal | Take | Reason |
-|:--|:--|:--|
-| Study drivers | CL-Drive | It records driving |
-| Follow a load that changes fast | CLARE | The difficulty changes every minute, in CL-Drive only from drive to drive |
-| Estimate load from the heart | CL-Drive | Between low and high load, the mean time between heartbeats differs by 0.65 standard deviations, in CLARE by 0.21 [@S5] |
-| Know the difficulty of each recording | CL-Drive | Every file name gives the level; in CLARE, it is known only for the first of four sessions |
-| Compare a task with the rest before it | CL-Drive | Two minutes of rest are recorded before every drive |
-| Show that a method works for two tasks | Both | Sensors, scale and rating interval are the same |
-
-Table: Sensors, sampling rates and rating scale are the same; the task, the length of a recording and the place of the EDA sensor differ. Design from the papers [@S1; @S2]; ratings, gaze and sizes from the public records [@S3; @S4]; recordings with all four signals from an audit of both archives [@S11].
-| Property | CLARE | CL-Drive |
-|:--|:--|:--|
-| Task | Monitoring, tracking, radio calls and fuel control on one screen (NASA's MATB-II) | Driving, from a highway to a narrow alley |
-| People in the public files | 20 of the 24 in the study | All 21 |
-| Recordings per person | Four sessions of nine minutes | Nine drives of three minutes |
-| Difficulty | Nine levels in each session, one minute each | Nine levels, one for each drive |
-| Rest | Three minutes before the first session | Two minutes before each drive |
-| Recordings with all four signals | 72 of 80 | 172 of 189 |
-| Ratings from 1 to 9 | 4,254 | 3,312 |
-| Mean rating | 5.47 | 4.90 |
-| Rating differs from the one 10 seconds before | 57.6% | 34.5% |
-| ECG | 512 samples per second, five electrodes on chest and abdomen | Same |
-| EEG | 256 samples per second, four channels | Same |
-| EDA | 128 samples per second, two fingers | 128 samples per second, left side of the abdomen |
-| Eye gaze | 50 samples per second, glasses | Same |
-| Lost gaze samples, median recording | 1.5% | 3.9% |
-| Ratings that repeat another person's | Four sessions | All drives of one person |
-| Download | 840 MB | 1.2 GB |
-| License | CC BY-NC 4.0 (non-commercial) | Same |
-
-Each dataset has its own page with the files, the gaps and a short program that loads them: [CLARE dataset](https://amirmousavi.info/research/clare-dataset) and [CL-Drive dataset](https://amirmousavi.info/research/cl-drive-dataset). If neither fits, compare [other cognitive load datasets](https://amirmousavi.info/research/cognitive-load-datasets).
-
-### How do ratings become classes in both datasets? {#ratings Ratings}
-
-Researchers cut the scale into two or three groups of ratings, and a model learns to name the group. The same cut gives different shares of high load, because the ratings in CLARE are higher.
-
-Table: Every cut gives CLARE 8 to 13 percentage points more high load than CL-Drive. Computed from the label files [@S3; @S4].
-| Cut | High load in CLARE | High load in CL-Drive | Used, for example, in |
-|:--|---|---|:--|
-| Low 1 to 4, high 5 to 9 | 71.1% | 58.9% | Dataset papers [@S1; @S2], CogAdapt [@S5], MambaGaze [@S6] |
-| Low 1 to 5, high 6 to 9 | 52.2% | 39.0% | Later EEG papers of the same group [@S7; @S8] |
-| Low 1 to 3, medium 4 to 6, high 7 to 9 | 30.2% | 22.0% | CL-Drive paper [@S2], CogLoadBench [@S10] |
-
-Two things follow from this table:
-
-- **The same accuracy means less in CLARE.** With the first cut, a program that always answers "high" is right for 71.1% of the ratings in CLARE and 58.9% in CL-Drive. A model with 75% accuracy is 4 points better than this program in CLARE and 16 points better in CL-Drive.
-- **Balanced classes need two cuts.** The classes come closest to equal size with the second cut in CLARE (52.2% high) and with the first cut in CL-Drive (58.9% high). If you use both cuts, name them, because "high" then means something else in each dataset.
-
-### How do I test a model on new people? {#testing New people}
-
-Put each person on one side of the split only: the model learns from some people and is tested on others. The usual form is leave-one-subject-out, in which every person is the test person once.
-
-If recordings of one person are on both sides, a model can recognize the person instead of measuring the load. Published models therefore score higher when they already know the test people. A common test of this kind is 10-fold: the data are cut into ten parts, and each part is tested once. In CogAdapt, for example, the parts share people [@S5]. The next table has three kinds of models besides CogAdapt: CNN and Transformer are neural networks, and XGBoost combines decision trees.
-
-Table: In five comparisons, accuracy falls by 3 to 15 points when the test people are new. Values in percent, low 1 to 4 and high 5 to 9. Shaded rows: models by Mousavi and co-authors.
-| Model | Signals | 10-fold | New people | Lost points |
-|:--|:--|---|---|---|
-| CLARE | < | < | < | < |
-| CNN [@S1] | ECG | 78.45 | 63.28 | 15.17 |
-| Transformer [@S1] | All four | 85.58 | 72.70 | 12.88 |
-|> CogAdapt [@S5] | ECG | 81.3 | 73.6 | 7.7 |
-| CL-Drive | < | < | < | < |
-| XGBoost [@S2] | All four | 83.67 | 71.48 | 12.19 |
-|> CogAdapt [@S5] | ECG | 86.2 | 83.1 | 3.1 |
-
-Five rules keep a test fair on both datasets:
-
-1. **Compare with a constant answer.** With ratings from 5 to 9 as "high", always answering "high" is right for 71.1% of the intervals in CLARE and 58.9% in CL-Drive (computed from the label files [@S3; @S4]).
-2. **Report macro-F1 beside accuracy.** Macro-F1 is the mean of the F1 scores of the classes, and an F1 score falls with missed cases and with false alarms. Always answering "high" gets a macro-F1 of only 41.6% in CLARE and 37.1% in CL-Drive.
-3. **Keep the test person out of every choice:** which measures to compute, how long to train, and which threshold separates "low" from "high".
-4. **Scale each person's signals with the recording at rest.** Heart rate or pupil size differ between people even at rest, and scaling takes this difference out. On CL-Drive, it raises a random forest from 66.9% to 75.2% accuracy on new people, with three groups of levels as classes [@S12]. The mean of the whole recording is no substitute, because it contains later data that a model in live use does not have.
-5. **Never cut a recording in two.** If you test on known people, put whole sessions or drives on one side of the split, because neighboring ratings are often equal or one point apart.
-
-### Which models were tested on both datasets? {#results Results}
-
-Four models with two classes have scores on new people for both. By F1, the ECG model CogAdapt does better on CL-Drive, the gaze model MambaGaze does better on CLARE, and the two EEG models are about 4 points higher on CL-Drive.
-
-Table: CogAdapt on CL-Drive gains most over the constant answer: 24 points of accuracy. Values in percent. F1 is macro-F1, except in [@S7; @S8], which do not name the kind. Shaded rows: models by Mousavi and co-authors. Constant answers: computed from the label files [@S3; @S4].
-| Model | Signal | CLARE | < | CL-Drive | < |
-| ^ | ^ | Accuracy | F1 | Accuracy | F1 |
-|:--|:--|---|---|---|---|
-| Low 1 to 4, high 5 to 9 | < | < | < | < | < |
-| Constant answer | None | 71.1 | 41.6 | 58.9 | 37.1 |
-|> CogAdapt [@S5] | ECG | 73.6 | 62.6 | 83.1 | 76.8 |
-|> MambaGaze [@S6] | Gaze | 77.1 | 59.2 | 69.4 | 51.5 |
-| Low 1 to 5, high 6 to 9 | < | < | < | < | < |
-| Constant answer | None | 52.2 | 34.3 | 61.0 | 37.9 |
-| Angkan et al., 2026 [@S7] | EEG | 74.96 | 61.62 | 75.40 | 66.00 |
-| GEEGA [@S8] | EEG | 73.29 | 60.68 | 74.64 | 64.53 |
-
-Averaged over the two datasets, [MambaGaze](https://amirmousavi.info/publications/mambagaze) has the highest macro-F1 of the ten models in its paper (55.3%, the next model 54.3%); on CL-Drive alone, a CNN is ahead with 54.6% [@S6]. [CogAdapt](https://amirmousavi.info/publications/cogadapt) was tested on all 20 and 21 people with public files [@S5], MambaGaze on 20 and 15 of them [@S6].
-
-With three classes, CogLoadBench tested 17 EEG models on groups of unseen people. The best macro-F1 is 26.6% on CLARE and 36.0% on CL-Drive [@S10]; always answering "medium" gets 23.5% and 23.0% (computed from the label files [@S3; @S4]). The full lists of published scores are on the pages for [CLARE](https://amirmousavi.info/research/clare-dataset#results) and [CL-Drive](https://amirmousavi.info/research/cl-drive-dataset#results).
-
-### Can I train on one dataset and test on the other? {#transfer Transfer}
-
-You can, but expect a loss. In all six comparisons of the next table, a model trained on the other dataset has a lower macro-F1 than a model trained on the test dataset itself.
-
-Table: An ECG model keeps part of its skill from CLARE to CL-Drive (58.9% macro-F1); in the other direction, little is left. Macro-F1 on new people in percent. CogLoadBench: mean of the five models with both tests, computed from its result file [@S10]. Shaded rows: models by Mousavi and co-authors.
-| Model | Signal and classes | Trained on the other dataset | Trained on the test dataset |
-|:--|:--|---|---|
-| Trained on CLARE, tested on CL-Drive | < | < | < |
-|> CogAdapt [@S5] | ECG, two | 58.9 | 76.8 |
-| ShallowConvNet, GeorgeMihaylov [@S11] | EEG, three | 22.0 | 28.8 |
-| CogLoadBench, five models [@S10] | EEG, three | 21.1 | 29.3 |
-| Trained on CL-Drive, tested on CLARE | < | < | < |
-|> CogAdapt [@S5] | ECG, two | 45.1 | 62.6 |
-| ShallowConvNet, GeorgeMihaylov [@S11] | EEG, three | 18.9 | 21.8 |
-| CogLoadBench, five models [@S10] | EEG, three | 20.2 | 21.7 |
-
-Compare these numbers with a constant answer. In the 5-second windows of CogAdapt, always answering "high" gets a macro-F1 of 37% on CL-Drive and 40% on CLARE (computed from the class shares in the paper [@S5]; the label files give 37.1% and 41.6%). With three classes, always answering "medium" gets about 23% on both. So only the step from CLARE to CL-Drive with ECG carries over clearly. For a task of your own, train with recordings of this task.
-
-Three details matter when you mix the datasets:
-
-- **Seven folder numbers occur in both:** 1106, 1337, 1544, 1629, 1717, 1892 and 1953 [@S3; @S4]. Treat equal numbers as one person and keep them on one side of the split, as GeorgeMihaylov does [@S11].
-- **File names and label tables differ.** The last digit of a CLARE file name counts the sessions, and in CL-Drive it gives the difficulty. A label table has 54 rows for a session in CLARE and 18 rows for a drive in CL-Drive [@S3; @S4].
-- **EDA comes from different skin,** the fingers in CLARE and the abdomen in CL-Drive [@S1; @S2]. Compare its changes within a person, not its level.
-
-### Questions and answers {#questions Questions}
-
-### Which dataset is larger?
-CLARE has more ratings, 4,254 against 3,312 [@S3; @S4], and more time per person: 36 minutes of work against 27 [@S1; @S2]. CL-Drive has one more person in the files, more separate recordings and the larger download.
-
-### Can I compare a score on CLARE with a score on CL-Drive?
-Not directly, since the shares of high load differ. Compare the gain over the constant answer instead. CogAdapt has 73.6% accuracy on CLARE and 83.1% on CL-Drive. In the 5-second windows of this study, always answering "high" is right for 66.7% and 58.5%, so the gains are 6.9 and 24.6 points [@S5].
-
-### Do I need both datasets for a paper?
-For a claim about driving alone, CL-Drive is enough. For a claim about cognitive load in general, use both, because a result on one task can depend on that task. Report each dataset on its own, with the same cut and the same test on new people.
-
-### Sources {#sources}
-
-[S1]: Bhatti A, Angkan P, Behinaein B, et al. *CLARE: Cognitive Load Assessment in Real-Time With Multimodal Data*. IEEE Transactions on Cognitive and Developmental Systems, 2025. Preprint, version 2. https://arxiv.org/abs/2404.17098
-[S2]: Angkan P, Behinaein B, Mahmud Z, et al. *Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset and Baselines*. IEEE Transactions on Intelligent Transportation Systems, 2024. Preprint, version 2. https://arxiv.org/abs/2304.04273
-[S3]: Angkan P. *CLARE*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/H0AELT
-[S4]: Angkan P. *CL-Drive*. Data record with label and gaze files. Borealis, V1, 2025. https://doi.org/10.5683/SP3/JJ2YZZ
-[S5]: Mousavi A, Nourbakhsh E, Sirjani MS, et al. *CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment*. arXiv, 2026. https://doi.org/10.48550/arXiv.2605.22774
-[S6]: Mousavi A, Sirjani MS, Nourbakhsh E, et al. *MambaGaze: Bidirectional Mamba with Explicit Missing Data Modeling for Cognitive Load Assessment from Eye-Gaze Tracking Data*. arXiv, version 3, 2026. https://doi.org/10.48550/arXiv.2605.22775
-[S7]: Angkan P, Jalali A, Hungler P, Etemad A. *Multidomain EEG Representation Learning With Orthogonal Mapping and Attention-Based Fusion for Cognitive Load Classification*. IEEE Transactions on Human-Machine Systems, 2026. Preprint. https://arxiv.org/abs/2511.12394
-[S8]: Angkan P, Jalali A, Hungler P, Etemad A. *Graph-Based Learning of Spectro-Topographical EEG Representations with Gradient Alignment for Brain-Computer Interfaces* (GEEGA). ICASSP, 2026. https://arxiv.org/abs/2512.07820
-[S10]: 2001cmm. *CogLoadBench*. Benchmark of EEG models with tests from one dataset to another. GitHub, 2026. https://github.com/2001cmm/CogLoadBench
-[S11]: GeorgeMihaylov. *eeg-cognitive-state-nir*. Audits of both archives and tests from one dataset to the other (in Russian). GitHub. https://github.com/GeorgeMihaylov/eeg-cognitive-state-nir
-[S12]: tanayp-code. *load-or-the-clock*. Tests on CL-Drive with new people and rest recordings. GitHub. https://github.com/tanayp-code/load-or-the-clock
-
 ## Augmented reality app testing: tools, checklist and ten steps
 https://amirmousavi.info/research/augmented-reality-app-testing
 
-To test an augmented reality (AR) app, use a simulator for quick checks, replay recorded AR sessions for the tests that you repeat after each change, and use real phones before a release. ARCore, Google's AR framework, can record a session as camera video with motion sensor data and play it to the app in place of the live camera [@T1]. The test framework TARIPlay finds the screen areas in which a surface stays stable while such a recording plays, and sends taps and drags only there [@P1].
+To test an augmented reality (AR) app, use a simulator for quick checks, replay recorded AR sessions for the tests that you repeat after each change, and use real phones before a release. ARCore, Google's AR framework, can record a session as camera video with motion sensor data and play it to the app in place of the live camera [@T1]. [TARIPlay](https://amirmousavi.info/publications/tariplay), a test framework by the author of this guide and Xiaoyin Wang, finds the screen areas in which a surface stays stable while such a recording plays, and sends taps and drags only there. On four open-source apps, it covers 55.80% of the branches in AR-related code on average, against 41.98% with random input [@P1]. A virtual reality (VR) app needs recorded head and hand movement in place of a recorded room; the guide to [AR/VR testing](https://amirmousavi.info/research/ar-vr-testing) compares the two.
 
 ### What is augmented reality app testing? {#definition Definition}
 > An AR app reacts to the room around the user. A test therefore has to control the room as well as the screen.
@@ -5005,7 +4901,7 @@ Use the video component of your platform and attach it to an anchor or a detecte
 ## VR testing: how to test virtual reality apps and their GUI
 https://amirmousavi.info/research/vr-testing
 
-VR testing checks that a virtual reality (VR) app works, stays fast and feels comfortable while the user looks around and acts inside a computer-made 3D scene. A VR test has to supply what a headset supplies: the direction of the head, the position of the hands and the press of a button. A simulator can do this on a computer, so most function tests run without a headset. Frame rate, heat and comfort still need the real device. This guide is for people who build VR apps. To check whether a PC or a browser is ready for VR, start with the first table.
+VR testing checks that a virtual reality (VR) app works, stays fast and feels comfortable while the user looks around and acts inside a computer-made 3D scene. A VR test has to supply what a headset supplies: the direction of the head, the position of the hands and the press of a button. A virtual reality GUI test does this from code: it points at the buttons, menus and objects of the scene, triggers them and checks the result. A simulator can do this on a computer, so most function tests run without a headset. Frame rate, heat and comfort still need the real device. This guide is for people who build VR apps. To check whether a PC or a browser is ready for VR, start with the first table.
 
 ### What is a VR test, and which one do you need? {#definition VR test}
 > People use the words "VR test" for a check of a computer, of a headset's browser, of an app or of a person.
@@ -5305,7 +5201,7 @@ In VR, the app draws the whole world, so a test can start from the same scene ea
 [R24]: Wu Y, Sun Y, Wünsche B, Wang J, Wen E. *VRScout: Towards Real-Time, Autonomous Testing of Virtual Reality Games*. IVCNZ, 2025. arXiv:2511.00002. https://doi.org/10.48550/arXiv.2511.00002
 [R25]: Hogan J, Salo A, Rzig DE, Hassan F, Maxim B. *Analyzing Performance Issues of Virtual Reality Applications*. arXiv, 2022. https://doi.org/10.48550/arXiv.2211.02013
 
-## Testing AR and VR apps: methods, tools and test cases
+## AR/VR testing: methods, tools and 24 test cases
 https://amirmousavi.info/research/ar-vr-testing
 
 AR/VR testing checks that an augmented reality (AR) or virtual reality (VR) app works while the user moves, looks and acts in three dimensions. AR adds virtual objects to the real room, so an AR test has to control the room. VR replaces the room, so a VR test has to control the movement of head and hands. Both kinds of app need three methods. A simulator, which imitates the device and a room, serves for quick checks. A replay of a recorded session repeats the same input after each change. A real phone or headset shows speed, heat and comfort. This page compares AR, VR and mixed reality, names the tools for nine platforms and gives 24 test cases to copy.
