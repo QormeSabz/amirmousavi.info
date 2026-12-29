@@ -5,7 +5,7 @@ The pages of [amirmousavi.info](https://amirmousavi.info/), the website of Amir 
 ## Research guides
 ### Cognitive load
 - [Predicting cognitive load: which signals work, and how well on new people](https://amirmousavi.info/research/predicting-cognitive-load)
-- [How to detect cognitive load using ECG, and how accurate it is](https://amirmousavi.info/research/cognitive-load-ecg)
+- [How to detect cognitive load using ECG: methods and accuracy](https://amirmousavi.info/research/cognitive-load-ecg)
 - [How to estimate mental workload and cognitive load using eye gaze data](https://amirmousavi.info/research/mental-workload-gaze-data)
 - [How to choose and adapt a cognitive load foundation model](https://amirmousavi.info/research/cognitive-load-foundation-model)
 - [120 public cognitive load datasets: signals, labels, people and licenses](https://amirmousavi.info/research/cognitive-load-datasets)
