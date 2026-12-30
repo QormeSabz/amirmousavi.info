@@ -29,7 +29,8 @@ const themeButton = one('[data-theme-button]');
 function setTheme(t, keep) {
   root.dataset.theme = t;
   if (keep) try { localStorage.theme = t; } catch {}
-  one('meta[name=theme-color]').content = t == 'dark' ? '#20252b' : '#f4f2ed';
+  const m = one('meta[name=theme-color]');
+  m.content = m.dataset[t];
   nameTheme();
 }
 function nameTheme() {
