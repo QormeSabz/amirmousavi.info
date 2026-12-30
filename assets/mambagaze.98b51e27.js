@@ -28,7 +28,7 @@ const ink = {};
 const themed = [];
 function readInk() {
   const s = getComputedStyle(root);
-  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim();
+  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim().replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3');   // #fff becomes #ffffff for blend()
 }
 readInk();
 $('.theme').onclick = () => {
@@ -94,6 +94,15 @@ function text(c, words, x, y, size, { weight = 400, color = ink.ink, align = 'le
   const wide = c.measureText(words).width;
   c.restore();
   return wide;
+}
+// Text that shrinks until it fits into "most" units
+function fit(c, words, x, y, size, most, options = {}) {
+  c.save();
+  c.font = `${options.weight || 400} ${size}px DM,DM-fallback,sans-serif`;
+  c.letterSpacing = `${(options.space || 0) * size}px`;
+  const wide = c.measureText(words).width;
+  c.restore();
+  return text(c, words, x, y, size * Math.min(1, most / wide), options);
 }
 function box(c, x, y, w, h, r = 8, { fill, stroke, width = 1.5, dash } = {}) {
   c.beginPath();
@@ -423,11 +432,11 @@ recorded.then((windows) => {
   const w = windows[1], ZOOM = [45, 265], [from, long] = w.gaps[0], END = 18;
   teaser((c, time, small) => {
     const t = time % END, W = small ? 720 : 1200, mid = W / 2, head = small ? 42 : 50, note = small ? 25 : 26, left = small ? 172 : 330, wide = small ? 516 : 806;
-    const say = (a, b) => { text(c, a, mid, small ? 122 : 118, head, { weight: 700, align: 'center', space: -0.02 }); text(c, b, mid, 164, note, { color: ink.dim, align: 'center' }); };
+    const say = (a, b) => { fit(c, a, mid, small ? 122 : 118, head, mid * 2 - (small ? 40 : 90), { weight: 700, align: 'center', space: -0.02 }); fit(c, b, mid, 164, note, mid * 2 - (small ? 40 : 90), { color: ink.dim, align: 'center' }); };
     const scene = (a, b, draw) => { const on = fade(t, a, b, 0.45); if (on) { c.globalAlpha = on; draw(t - a, on); c.globalAlpha = 1; } };
     label(c, 'Mamba', 'Gaze', 'arXiv 2026');
     scene(0, 4.6, (s) => {                                     // a blink breaks the curve off, at real speed
-      say('A blink leaves a gap', 'Pupil size from eye-tracking glasses');
+      say('Blinks leave gaps in eye-tracking data', 'Pupil size from eye-tracking glasses');
       const at = Math.min(45 + s * RATE, 264), m = moment(w, at), box4 = small ? [100, 442, 580, 150] : [640, 262, 500, 300];
       if (small) eye(c, 360, 302, 300, m.look); else eye(c, 292, 414, 430, m.look);
       for (const v of [350, 400]) { const y = box4[1] + box4[3] - ((v - w.mm[0]) / (w.mm[1] - w.mm[0])) * box4[3]; c.beginPath(); c.moveTo(box4[0], y); c.lineTo(box4[0] + box4[2], y); pen(c, ink.line, 2); c.stroke(); text(c, `${v / 100} mm`, box4[0] - 12, y + 7, 21, { align: 'right', color: ink.dim }); }
@@ -450,7 +459,7 @@ recorded.then((windows) => {
       return { X, M, D, mid: spot(from + long / 2 - 0.5, ZOOM, X), end: spot(from + long, ZOOM, X) };
     };
     scene(4.6, 10.2, (s) => {                                  // value, mask and time gap
-      say('XMD keeps the gap visible', 'Value, mask and time since the last measurement');
+      say('XMD marks filled samples and their age', 'Value, mask and time since the last measurement');
       const on = [ease(part(s, 0.7, 1.3)), ease(part(s, 1.6, 2.1)), ease(part(s, 2.5, 2.9)), part(s, 2.6, 3.7)], y = [214, 150, 404, 56, 506, 112];
       const p = rows(y, on);
       letter('X', 'value', y[0], y[1], ink.c1, 1); letter('M', 'measured?', y[2], y[3], ink.c2, on[1]); letter('D', 'time gap', y[4], y[5], ink.pop, on[2]);
@@ -459,7 +468,7 @@ recorded.then((windows) => {
       text(c, `${(long / RATE).toFixed(2)} s`, p.end + 16, y[4] + 24, 30, { weight: 700, color: ink.pop, alpha: ease(part(s, 3.1, 3.5)) });
     });
     scene(10.2, 13.6, (s) => {                                 // two readers
-      say('Read forward and backward', 'Two stacks of Mamba-2, one from each end');
+      say('Mamba-2 reads the window in both directions', 'Two separate stacks, one from each end');
       const go = ease(part(s, 0.5, 2.7)), y = [318, 80, 414, 30, 460, 50], n = small ? 26 : 40, x0 = left, x1 = left + wide;
       c.fillStyle = see(ink.pop, 0.09); c.fillRect(x0, y[0] - 14, wide * go, 214); c.fillRect(x1 - wide * go, y[0] - 14, wide * go, 214);
       rows(y, [1, 1, 1, 1], 3);
@@ -470,7 +479,7 @@ recorded.then((windows) => {
       text(c, 'backward', x1, 614, 25, { weight: 700, align: 'right' }); arrow(c, x1 - 130, 606, x1 - 190, 606, { color: ink.ink, width: 3.5, head: 11 });
     });
     scene(13.6, END, (s) => {                                  // the result
-      say('Higher scores on new people', 'Macro-F1 in CLARE, low against high load');
+      say('Higher macro-F1 on new people', 'Low against high cognitive load, CLARE');
       const x = small ? 40 : 90, unit = small ? 7.4 : 13.6, u = [ease(part(s, 0.4, 1.4)), ease(part(s, 0.9, 2.1))];
       text(c, 'Filled values only', x, 252, 29, { weight: 600, color: ink.dim }); box(c, x, 270, 44.7 * unit * u[0], 62, 10, { fill: ink.base });
       text(c, '44.7%', x + 44.7 * unit + 20, 318, 50, { weight: 700, color: ink.base, alpha: ease(part(s, 1.1, 1.5)) });

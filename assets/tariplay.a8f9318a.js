@@ -28,7 +28,7 @@ const ink = {};
 const themed = [];
 function readInk() {
   const s = getComputedStyle(root);
-  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim();
+  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim().replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3');   // #fff becomes #ffffff for blend()
 }
 readInk();
 $('.theme').onclick = () => {
@@ -94,6 +94,15 @@ function text(c, words, x, y, size, { weight = 400, color = ink.ink, align = 'le
   const wide = c.measureText(words).width;
   c.restore();
   return wide;
+}
+// Text that shrinks until it fits into "most" units
+function fit(c, words, x, y, size, most, options = {}) {
+  c.save();
+  c.font = `${options.weight || 400} ${size}px DM,DM-fallback,sans-serif`;
+  c.letterSpacing = `${(options.space || 0) * size}px`;
+  const wide = c.measureText(words).width;
+  c.restore();
+  return text(c, words, x, y, size * Math.min(1, most / wide), options);
 }
 function box(c, x, y, w, h, r = 8, { fill, stroke, width = 1.5, dash } = {}) {
   c.beginPath();
@@ -423,11 +432,11 @@ all.then((places) => {
       });
       const y = small ? 224 : 246;
       c.globalAlpha = a * (1 - second);
-      rows(c, ['Random taps', 'fall everywhere'], L, y, big, big * 1.12, { weight: 700, space: -0.03 });
+      rows(c, ['Random input', 'misses surfaces'], L, y, big, big * 1.12, { weight: 700, space: -0.03 });
       rows(c, small ? ['Monkey, Android\'s tool', 'for random input, does', 'not know where the', 'table is'] : ['Monkey, Android\'s tool for random input,', 'does not know where the table is'], L, y + big * 1.12 + 56, low, low * 1.36, { color: ink.dim });
       c.globalAlpha = a * second;
-      rows(c, ['TARIPlay finds', 'where and when'], L, y, big, big * 1.12, { weight: 700, space: -0.03, color: ink.ink });
-      rows(c, small ? ['Each area has a start', 'and an end. All taps', 'land inside.'] : ['Each area has a start and an end.', 'All taps land inside.'], L, y + big * 1.12 + 56, low, low * 1.36, { color: ink.dim });
+      rows(c, ['TARIPlay taps', 'stable surfaces'], L, y, big, big * 1.12, { weight: 700, space: -0.03, color: ink.ink });
+      rows(c, small ? ['It finds where and', 'when each surface', 'can be touched.'] : ['It finds where and when each surface', 'can be touched.'], L, y + big * 1.12 + 56, low, low * 1.36, { color: ink.dim });
       const g = small ? [66, 660, 640, 84] : [78, 486, 640, 118], X = (s) => g[0] + (s / RESULT) * g[2];
       bands(c, areas, RESULT, now, ...g, 20);
       dots(c, ours, now, X, g[1] + g[3] + 22, ink.pop, 6);
@@ -437,8 +446,8 @@ all.then((places) => {
     if (a) {
       c.globalAlpha = a;
       const wide = small ? 500 : 830, k = small ? 0.72 : 1, y = small ? 170 : 178;
-      if (small) rows(c, ['More of the AR code', 'is tested'], L, y, 58, 64, { weight: 700, space: -0.03 }); else text(c, 'More of the AR code is tested', L, y, 62, { weight: 700, space: -0.03 });
-      text(c, small ? 'Branch coverage, four apps, nine recordings' : 'Branch coverage on four apps and nine recordings', L, y + (small ? 116 : 48), 28, { color: ink.dim });
+      if (small) rows(c, ['Higher branch', 'coverage of AR code'], L, y, 58, 64, { weight: 700, space: -0.03 }); else text(c, 'Higher branch coverage of AR code', L, y, 62, { weight: 700, space: -0.03 });
+      text(c, 'Mean over four apps and nine recordings', L, y + (small ? 116 : 48), 28, { color: ink.dim });
       [['Enhanced Monkey', 41.98, 74, 27, 42, ink.base], ['TARIPlay', 55.8, 112, 38, 78, ink.pop]].forEach(([name, value, high, own, number, color], i) => {
         const u = ease(part(t, RESULT + 0.5 + i * 0.35, RESULT + 1.7 + i * 0.35)), top = (small ? 350 : 286) + i * 96, long = (wide * value * u) / 60;
         box(c, L, top, long, high, 14, { fill: color });

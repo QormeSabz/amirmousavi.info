@@ -28,7 +28,7 @@ const ink = {};
 const themed = [];
 function readInk() {
   const s = getComputedStyle(root);
-  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim();
+  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim().replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3');   // #fff becomes #ffffff for blend()
 }
 readInk();
 $('.theme').onclick = () => {
@@ -94,6 +94,15 @@ function text(c, words, x, y, size, { weight = 400, color = ink.ink, align = 'le
   const wide = c.measureText(words).width;
   c.restore();
   return wide;
+}
+// Text that shrinks until it fits into "most" units
+function fit(c, words, x, y, size, most, options = {}) {
+  c.save();
+  c.font = `${options.weight || 400} ${size}px DM,DM-fallback,sans-serif`;
+  c.letterSpacing = `${(options.space || 0) * size}px`;
+  const wide = c.measureText(words).width;
+  c.restore();
+  return text(c, words, x, y, size * Math.min(1, most / wide), options);
 }
 function box(c, x, y, w, h, r = 8, { fill, stroke, width = 1.5, dash } = {}) {
   c.beginPath();
@@ -341,7 +350,7 @@ function grid(c, x, y, w, h, mm) {
 // ---- moving picture beside the title ----
 rows('/data/cogadapt/clare.c58ddabc.bin', 8).then((r) => {
   const all = twelve(r, r.slice(3)), LONG = r[0].length, END = 15;
-  const heading = (c, a, b, s) => { const w1 = 0; text(c, a, 600, 118, 50, { weight: 700, align: 'center', space: -0.02, alpha: s }); if (b) text(c, b, 600, 164, 26, { color: ink.dim, align: 'center', alpha: s }); return w1; };
+  const heading = (c, a, b, s) => { const w1 = 0; fit(c, a, 600, 118, 50, 1110, { weight: 700, align: 'center', space: -0.02, alpha: s }); if (b) fit(c, b, 600, 164, 26, 1110, { color: ink.dim, align: 'center', alpha: s }); return w1; };
   const wave = (c, s, t, x, y, w, tall, color, width) => {          // endless signal with a head that moves
     const seen = 1.9 * RATE, end = (t * RATE) % LONG, a = end - seen;
     for (const shift of [0, -LONG]) { c.save(); c.beginPath(); c.rect(x, y - 90, w, 180); c.clip(); trace(c, s, a - shift, end - shift, x, y, w, tall, color, width); c.restore(); }
@@ -355,7 +364,7 @@ rows('/data/cogadapt/clare.c58ddabc.bin', 8).then((r) => {
     let a = fade(t, 0, 5.6, 0.5);
     if (a) {
       c.globalAlpha = a;
-      heading(c, '3 leads in, 12 leads out', 'LeadBridge adds what the wearable lacks', 1);
+      heading(c, 'A wearable records 3 ECG leads, the model needs 12', 'LeadBridge computes 4 of the missing leads and predicts 5', 1);
       [0, 1, 6].forEach((k, i) => { const y = 290 + i * 125; wave(c, all[k], time, 86, y, 270, 11, ink.c1, 3); text(c, LEADS[k], 40, y + 7, 22, { weight: 700, color: ink.c1 }); });
       const grow = ease(part(t, 0.7, 1.7));
       box(c, 432, 345, 178, 140, 20, { fill: ink.tint, stroke: ink.pop, width: 3 });
@@ -377,7 +386,7 @@ rows('/data/cogadapt/clare.c58ddabc.bin', 8).then((r) => {
     a = fade(t, 5.6, 10.4, 0.5);
     if (a) {
       c.globalAlpha = a;
-      heading(c, 'Then the encoder learns, layer by layer', 'Macro-F1 on new people, driving', 1);
+      heading(c, 'ProFine fine-tunes the pretrained encoder in stages', 'Macro-F1 on new people in driving (CL-Drive)', 1);
       const n = 2 * ease(part(t, 6.6, 7.4)) + 10 * ease(part(t, 8, 9.2)), score = 0.578 + (0.704 - 0.578) * ease(part(t, 6.6, 7.4)) + (0.768 - 0.704) * ease(part(t, 8, 9.2));
       for (let k = 0; k < 12; k++) {
         const y = 600 - k * 33, on = clamp(n - (11 - k));
@@ -392,7 +401,7 @@ rows('/data/cogadapt/clare.c58ddabc.bin', 8).then((r) => {
     a = fade(t, 10.4, END, 0.5);
     if (a) {
       c.globalAlpha = a;
-      heading(c, 'Higher scores on people it has never seen', 'Macro-F1, tested on one new person at a time', 1);
+      heading(c, 'Higher macro-F1 than training from scratch', 'Tested on people who were not in the training data', 1);
       [['Driving', 0.607, 0.768], ['Multitasking', 0.514, 0.626]].forEach(([name, low, high], i) => {
         const y = 250 + i * 200, u = ease(part(t, 10.9 + i * 0.3, 12 + i * 0.3)), W = 760;
         text(c, name, 60, y + 62, 30, { weight: 600 });

@@ -28,7 +28,7 @@ const ink = {};
 const themed = [];
 function readInk() {
   const s = getComputedStyle(root);
-  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim();
+  for (const n of ['ink', 'dim', 'line', 'bg', 'panel', 'raised', 'accent', 'pop', 'pill', 'on-pill', 'base', 'tint', 'c1', 'c2', 'c3']) ink[n.replace('-p', 'P')] = s.getPropertyValue('--' + n).trim().replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3');   // #fff becomes #ffffff for blend()
 }
 readInk();
 $('.theme').onclick = () => {
@@ -94,6 +94,15 @@ function text(c, words, x, y, size, { weight = 400, color = ink.ink, align = 'le
   const wide = c.measureText(words).width;
   c.restore();
   return wide;
+}
+// Text that shrinks until it fits into "most" units
+function fit(c, words, x, y, size, most, options = {}) {
+  c.save();
+  c.font = `${options.weight || 400} ${size}px DM,DM-fallback,sans-serif`;
+  c.letterSpacing = `${(options.space || 0) * size}px`;
+  const wide = c.measureText(words).width;
+  c.restore();
+  return text(c, words, x, y, size * Math.min(1, most / wide), options);
 }
 function box(c, x, y, w, h, r = 8, { fill, stroke, width = 1.5, dash } = {}) {
   c.beginPath();
@@ -401,12 +410,12 @@ for (const p of pieces) { if (p.wide == 1) p.start = whole++; else { p.start = 9
 teaser((c, time, small) => {
   const t = time % 17.6, W = small ? 720 : 1200, left = small ? 24 : 60;
   label(c, 'WM', '-Bench', 'arXiv 2026', left, small ? 48 : 54);
-  const head = (a, b) => { text(c, a, W / 2, small ? 106 : 120, small ? 37 : 50, { weight: 700, align: 'center', space: -0.02 }); text(c, b, W / 2, small ? 141 : 164, small ? 22 : 26, { color: ink.dim, align: 'center' }); };
+  const head = (a, b) => { fit(c, a, W / 2, small ? 106 : 120, small ? 37 : 50, W - 80, { weight: 700, align: 'center', space: -0.02 }); fit(c, b, W / 2, small ? 141 : 164, small ? 22 : 26, W - 80, { color: ink.dim, align: 'center' }); };
   // 1. the bag falls out of a small memory
   let a = fade(t, 0, 7.6, 0.5);
   if (a) {
     c.globalAlpha = a;
-    head('The bag is gone before it is needed', 'A memory of seven names, first in, first out');
+    head('A small memory drops the bag before it is needed', 'First-in, first-out memory of seven object names');
     const now = 2 + 3.32 * part(t, 0.5, 6.4), m = moment(BAG, HELD.fifo, now), k = FILM.findLastIndex((f) => f.at <= now), wide = small ? 344 : 610, y = small ? 172 : 196;
     photo(c, k, left, y, wide);
     stamp(c, `${FILM[k].at.toFixed(2)} s`, left + 12, y + 12, small ? 20 : 21);
@@ -423,7 +432,7 @@ teaser((c, time, small) => {
   a = fade(t, 7.6, 12.6, 0.5);
   if (a) {
     c.globalAlpha = a;
-    head('Most needed objects were named, then dropped', small ? 'All needed objects, memory of seven names' : 'Each square is 1% of the needed objects, in the same kind of memory');
+    head('67.6% of needed objects were named, then dropped', small ? 'All needed objects, memory of seven names' : 'Each square is 1% of the needed objects, in the same kind of memory');
     const cell = small ? 23 : 35, gap = small ? 4 : 6, step = cell + gap, rows = small ? 10 : 8, foot = small ? 452 : 520, col = small ? [24, 288, 432, 580] : [60, 540, 760, 970];
     for (const p of pieces) {
       const go = ease(part(t, 8.5 + p.k * 0.12 + p.i * 0.012, 9.5 + p.k * 0.12 + p.i * 0.012));
@@ -443,7 +452,7 @@ teaser((c, time, small) => {
   a = fade(t, 12.6, 17.6, 0.5);
   if (a) {
     c.globalAlpha = a;
-    head('Let in only the first name of each frame', small ? 'Share of named, needed objects still held' : 'and a small memory keeps more of what is needed');
+    head('Admitting one name per frame raises retention', small ? 'Share of named, needed objects still held' : 'Retention of an LRU memory of seven names');
     const shut = ease(part(t, 13.6, 14.5)), h = small ? 38 : 46, w = small ? 162 : 176;
     BAG.slice(8, small ? 12 : 13).forEach(([, ...names], i) => names.slice(0, 3).forEach((n, j) => {
       chip(c, n, left + j * (w + 12), (small ? 174 : 220) + i * (h + (small ? 9 : 20)), w, h, small ? 20 : 22, { alpha: j ? 1 - 0.8 * shut : 1, fill: j ? ink.panel : tone(ink.panel, ink.pop, shut), color: j ? ink.ink : tone(ink.ink, ink.bg, shut), weight: j ? 500 : 650 });
