@@ -1,5 +1,5 @@
 // Keeps the site usable offline and opens saved pages without waiting for the network.
-const NAME = 'site-ee744733cf';
+const NAME = 'site-131d7af310';
 const PAGES = ["/","/research","/publications","/teaching","/service","/education","/awards","/news","/gallery","/about","/offline","/assets/app.1d9cdcda.js","/assets/plex-sans.b8fb3171.woff2","/assets/literata.208c3964.woff2"];
 
 self.addEventListener('install', (e) => {
